@@ -8,7 +8,46 @@ The same values are in `configs/`. If they ever differ, stop and correct them be
 Measure the effect of memory hop count on multi-fact QA accuracy under varying distractor counts, and separate the effect of **distracting content** from the effect of **changed sentence ages**.
 
 ## Hypotheses
-**TO WRITE by the team** (Lab 09, Challenge 1), before any final run. For each hypothesis: the conditions compared, the metric, the prediction, and the result that would refute it. Also name the **one primary comparison** of the paper.
+Written on 2026-12-26, before any final run and before the test set was opened. The same definitions are in `experiments/lab09/analyze.py`, which was also written before.
+
+**What we already knew.** On QA1 validation data we had seen the age effect and the effect of random-age training: hypotheses about QA1 are **confirmations**. On clean QA2 and QA3 validation data we had seen that 3-hop learns and 1-hop does not: H1 is a **confirmation** too. We had never measured distractors or the age control on QA2 or QA3: these are **real predictions**.
+
+Notation, for one run: `clean` = accuracy at level 0; `D20` = accuracy with 20 distractors; `A20` = accuracy of the age-shift control at level 20. Total drop = `clean - D20`. Age part = `clean - A20`. Content part = `A20 - D20`. All on test questions, standard training unless stated.
+
+### Primary comparison
+**P. 3-hop, QA2, 20 distractors: the content part is at least 5 points.**
+- Question: does irrelevant *content* hurt a model that solves multi-fact questions, beyond the change of ages?
+- Reason: softmax shares attention among all sentences, so 20 more sentences dilute it at every hop, and they look like the movement facts that the second fact of QA2 needs. Only 1% of the original QA2 sentences get an age never seen in training, so ages alone should explain little.
+- Why this one: 3-hop is the main model that learns QA2, and QA2 needs several facts. 1-hop vs. 3-hop cannot measure robustness there, because 1-hop does not solve the clean task.
+
+### Secondary hypotheses
+| ID | Comparison | Prediction | Reason | Status |
+|---|---|---|---|---|
+| H1a, H1b | 3-hop − 1-hop, clean, QA2 and QA3 | at least 20 points | several facts need several reads | confirmation |
+| H2a, H2b | total drop of 3-hop at level 20, QA2 and QA3 | at least 5 points | dilution, similar sentences, larger ages | prediction |
+| H3 | age part of 3-hop at level 20: QA1 − QA2 | at least 10 points | 63% of QA1 sentences get an unseen age, 1% in QA2 | prediction |
+| H4a, H4b, H4c | 3-hop `D20`: random-age − standard training, QA1, QA2, QA3 | at least 5 points | the model learns to use large ages | QA1 confirmation, others prediction |
+| H5 | total drop at level 20 on QA2: 2-hop − 3-hop | at least 5 points | proposal: more hops reduce sensitivity to distractors | prediction, secondary condition |
+
+Everything else (levels 5 and 10, 1-hop, Bag-of-Words, other differences) is **exploratory**: described, without a claim of confirmation.
+
+### Statistical criteria
+For each comparison, the difference is computed **inside each seed**, then averaged over the 5 seeds.
+- **Seed interval:** 95% Student interval over the 5 differences (4 degrees of freedom). It covers the variation of training.
+- **Story interval:** 95% percentile bootstrap over **stories**, 10,000 draws, seed 0, averaged over the 5 seeds. Questions of one story are not independent, so whole stories are drawn. It covers the variation of test stories.
+
+| Verdict | Condition |
+|---|---|
+| **Supported** | mean at least the predicted size, **and** same direction in all 5 seeds, **and** both intervals exclude 0; for the 9 secondary tests, also a Holm-corrected paired t-test below 0.05 |
+| **Not supported** | the upper limit of the seed interval is below the predicted size |
+| **Inconclusive** | every other case |
+
+- The primary comparison has one test at 5%, without correction.
+- All 5 seeds count, including runs marked *not converged*. A second table without these runs is given only as a sensitivity check; it never changes a verdict.
+- If a seed failed (`nan`), the comparison uses the seeds that exist and the verdict is at most *inconclusive*.
+- If the mean clean accuracy of 3-hop on QA2 is below 80%, P and H5 are reported as **not interpretable**.
+- The same distractor draw is used everywhere, so no interval covers the variation of the distractors themselves.
+- Five seeds are few: the t-test assumes nearly normal differences and has little power. The individual values are always shown.
 
 ## Dataset and leakage prevention
 - Tasks: English QA1, QA2 and QA3, version `en-10k`. File and checksum: `data/DATA_MANIFEST.yml`.
@@ -128,6 +167,16 @@ Two differences from the paper: it trains up to 100 epochs, and it limits the gr
 - Inspect successes, failures and attention maps; attention weights **do not prove** a logical reasoning chain.
 
 ## Material kept for the paper
+Kept for each final run, for Labs 10 to 12:
+
+| Material | Place |
+|---|---|
+| Selected weights, last weights, training history, settings digest, commits | `outputs/checkpoints/lab09_final/` |
+| Predictions, probability of the correct answer, and attention of **every** question, condition and level | `outputs/predictions/lab09_final/` |
+| Evaluated questions with their distractors, IDs and supporting facts | `data/distractors/*_test_seed42.json` |
+| Log of each run and of each launch, with machine and package versions | `outputs/logs/lab09_final/` |
+| Metrics, training histories, hypothesis table and figures (in Git) | `experiments/lab09/` |
+
 Never delete or overwrite; add new files instead.
 
 | Material | Place |
@@ -147,15 +196,16 @@ Diagnostic results use other settings than Lab 09 and validation data only. Neve
 - [x] Generator and `shifted_ages` moved to `src/memn2n/distractors.py`, with tests.
 - [x] Age-shift diagnostic rerun with this code: identical to the saved results.
 - [x] Generation stops with an error instead of looping; `shifted_ages` aligned with the encoded memory, also for cut QA2 and QA3 stories.
-- [ ] Lab 09 exercises completed and checked with development seeds (1, 2) on validation data.
+- [x] Lab 09 exercises completed and checked with development seeds (1, 2) on validation data.
 - [x] Final runner ready and tested: `src/memn2n/experiment.py` and `experiments/lab09/run.py`. Skips completed runs, resumes from the last complete epoch.
-- [ ] Lab 09 functions of the team compared with the final runner on one development run.
-- [ ] One full development run (60 epochs) of the final runner agrees with the convergence study, within the variation between seeds.
+- [x] Lab 09 notebook compared with the final runner: exactly the same weights on 2 development runs (3 epochs).
+- [x] Full development runs (60 epochs, seed 1, clean validation) agree with the convergence study: QA1 1-hop 1.000, QA2 3-hop 0.991, QA2 2-hop random ages 0.999, QA3 3-hop 0.956.
+- [x] Complete rehearsal on all tasks (34 runs, 2 epochs): train, evaluate, analyze. Its QA2 and QA3 distractor scores were not looked at.
 - [x] 2-hop on QA2 and separate random generators approved (ADR-017, ADR-018).
-- [ ] Resource use measured and launch time approved by the team.
-- [ ] Hypotheses and primary comparison written in the section above.
-- [ ] Rule for the interpretation of 5 seeds written: which difference counts as a result.
-- [ ] All work committed, so that the freeze can name a commit.
+- [x] Resource use measured; launch approved by the team if resources are sufficient.
+- [x] Hypotheses and primary comparison written in the section above.
+- [x] Rule for the interpretation of 5 seeds written: which difference counts as a result.
+- [x] All work committed, so that the freeze can name a commit.
 - [ ] Protocol frozen: date and commit written here, `status: frozen` in `experiment_grid.yaml`.
 
 `freeze_problems()` in `src/memn2n/protocol.py` reads this list. While one line is open, final seeds (42 to 46) and `load_test_examples()` are refused. Only after the freeze may the test set be opened.

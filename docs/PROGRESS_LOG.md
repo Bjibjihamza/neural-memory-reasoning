@@ -94,6 +94,14 @@ Neither MemN2N model learns QA2 or QA3 with these settings, so the hop compariso
 **Evidence:** A development launch killed by force, then continued, gives exactly the same weights and history as a launch without interruption (10 QA1 runs, 3 epochs). Benchmark: about 2.7 hours for the 85 runs, one at a time.  
 **Next:** Lab 09 exercises and hypotheses, then the freeze.
 
+## 2026-12-26 — Lab 09 solved, hypotheses written
+
+**Goal:** Finish Lab 09 and validate the pipeline before the freeze.  
+**Changes:** 13 exercises and 4 answers; hypotheses and statistical criteria in the protocol; `analyze.py` written before any result; the runner keeps predictions, attention, logs and metadata.  
+**Evidence:** Notebook and runner give the same weights; four full development runs agree with the convergence study; the rehearsal of 34 runs works.  
+**Problem found:** NumPy (conda) and PyTorch (pip) each load an OpenMP library, and a script can crash if PyTorch starts first. scikit-learn hides this. Training is not affected: the weights are equal with and without scikit-learn. `analyze.py` starts NumPy first.  
+**Next:** Freeze, then the 85 final runs.
+
 ---
 
 ## Template for future sessions

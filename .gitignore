@@ -18,6 +18,8 @@ __pycache__/
 /outputs/figures/*
 !/outputs/figures/.gitkeep
 /outputs/metrics/*
+/outputs/predictions/
+/outputs/logs/
 !/outputs/metrics/.gitkeep
 /research/papers/*
 !/research/papers/.gitkeep

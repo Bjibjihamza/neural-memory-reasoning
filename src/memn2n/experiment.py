@@ -15,6 +15,7 @@ import time
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.nn as nn
 import yaml
@@ -222,7 +223,7 @@ def train_run(run, folder, *, grid=None, data=None, num_epochs=None, stop_after=
         if epoch == stop_after and epoch < num_epochs:
             return "interrupted"
 
-    save_checkpoint({"run": run, "settings_id": identity, **best, "history": history, "commits": commits,
+    save_checkpoint({"run": run, "settings_id": identity, **best, "last_model_state": model.state_dict(), "history": history, "commits": commits,
                      "seconds": seconds, "word2id": data["word2id"], "torch": str(torch.__version__)}, done)
     state_path.unlink(missing_ok=True)
     return "completed"
@@ -272,22 +273,35 @@ def build_evaluation(task, examples, word2id):
     return {"longer": {level: encode_examples(seen[level], word2id, slots).tensors for level in LEVELS},
             "clean": encode_examples(seen[0], word2id, MEMORY_LIMIT).tensors, "ages": ages,
             "all": encode_examples(examples, word2id, MEMORY_LIMIT, keep_recent=True).tensors,
-            "questions": len(versions), "coverage": len(versions) / len(examples)}
+            "versions": versions, "questions": len(versions), "coverage": len(versions) / len(examples)}
 
 
-def accuracy(model, tensors, ages=None):
+def predict(model, tensors, ages=None):
+    """Prediction, probability of the correct answer, and attention (or None) of every question."""
     stories, questions, answers = tensors
     model.eval()
-    correct = 0
+    predictions, probabilities, attentions = [], [], []
     with torch.no_grad():
         for part in torch.arange(len(answers)).split(500):
             inputs = (stories[part], questions[part]) + (() if ages is None else (ages[part],))
-            correct += (model(*inputs)[0].argmax(dim=-1) == answers[part]).sum().item()
-    return correct / len(answers)
+            logits, attention = model(*inputs)
+            predictions.append(logits.argmax(dim=-1))
+            probabilities.append(torch.softmax(logits, dim=-1)[torch.arange(len(part)), answers[part]])
+            attentions.append(attention)
+    attention = None if attentions[0] is None else torch.cat(attentions)
+    return torch.cat(predictions), torch.cat(probabilities), attention
 
 
-def evaluate_run(run, folder, evaluation, grid=None, data=None):
-    """One row per condition and level, for the selected epoch of a completed run."""
+def accuracy(model, tensors):
+    return (predict(model, tensors)[0] == tensors[2]).double().mean().item()
+
+
+def evaluate_run(run, folder, evaluation, grid=None, data=None, predictions_folder=None):
+    """One row per condition and level, for the selected epoch of a completed run.
+
+    With ``predictions_folder``, one ``.npz`` file keeps, for each condition and level, the
+    prediction, the probability of the correct answer and the attention of every question.
+    """
     grid = grid or load_grid()
     data = data or load_task(run["task"])
     checkpoint = torch.load(Path(folder) / f"{run_name(run)}.pt")
@@ -298,11 +312,21 @@ def evaluate_run(run, folder, evaluation, grid=None, data=None):
     info = {**run, "status": "completed", "epoch": checkpoint["epoch"], "clean_train_accuracy": clean_train,
             "converged": clean_train >= limit, "questions": evaluation["questions"],
             "coverage": evaluation["coverage"], "clean_accuracy_all_questions": accuracy(model, evaluation["all"])}
-    rows = []
-    for level in LEVELS:
-        rows.append({**info, "condition": "distractors", "level": level,
-                     "accuracy": accuracy(model, evaluation["longer"][level])})
-        if run["model"] != "BoW":  # Bag-of-Words has no ages
-            rows.append({**info, "condition": "age_shift", "level": level,
-                         "accuracy": accuracy(model, evaluation["clean"], evaluation["ages"][level])})
+    rows, arrays = [], {"answers": evaluation["clean"][2].numpy()}
+    conditions = [("distractors", evaluation["longer"], None)]
+    if run["model"] != "BoW":  # Bag-of-Words has no ages
+        conditions.append(("age_shift", {level: evaluation["clean"] for level in LEVELS}, evaluation["ages"]))
+    for condition, tensors, ages in conditions:
+        for level in LEVELS:
+            predicted, probability, attention = predict(model, tensors[level], None if ages is None else ages[level])
+            correct = predicted == tensors[level][2]
+            rows.append({**info, "condition": condition, "level": level, "accuracy": correct.double().mean().item()})
+            arrays[f"{condition}_{level}_prediction"] = predicted.numpy().astype("int16")
+            arrays[f"{condition}_{level}_probability"] = probability.numpy()
+            if attention is not None:  # (questions, hops, slots)
+                arrays[f"{condition}_{level}_attention"] = attention.numpy()
+    if predictions_folder is not None:
+        predictions_folder = Path(predictions_folder)
+        predictions_folder.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(predictions_folder / f"{run_name(run)}.npz", **arrays)
     return rows

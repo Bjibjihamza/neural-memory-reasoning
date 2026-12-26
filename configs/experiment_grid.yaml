@@ -1,7 +1,7 @@
 # Approved settings for Lab 09 (2026-12-26). See docs/EXPERIMENT_PROTOCOL.md.
 # These are settings, not results.
 project: neural-memory-distractors
-status: draft  # "frozen" only when the checklist of the protocol is complete
+status: frozen  # 2026-12-26, commit 66c95f6
 
 benchmark:
   source: babi_tasks_1-20_v1-2.tar.gz

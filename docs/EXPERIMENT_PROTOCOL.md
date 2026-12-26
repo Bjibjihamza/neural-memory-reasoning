@@ -1,6 +1,6 @@
 # Experimental protocol
 
-**Status: DRAFT, NOT FROZEN.** All settings are approved ([DECISIONS.md](DECISIONS.md)). Final experiments (Lab 09) must not start before every line of the freeze checklist is done. No final result exists yet.
+**Status: FROZEN on 2026-12-26, commit `66c95f6`.** All settings are approved ([DECISIONS.md](DECISIONS.md)). The method must not change after the test set is opened. A later correction or addition is written in *Changes after the freeze*, with its reason.
 
 The same values are in `configs/`. If they ever differ, stop and correct them before running.
 
@@ -206,7 +206,7 @@ Diagnostic results use other settings than Lab 09 and validation data only. Neve
 - [x] Hypotheses and primary comparison written in the section above.
 - [x] Rule for the interpretation of 5 seeds written: which difference counts as a result.
 - [x] All work committed, so that the freeze can name a commit.
-- [ ] Protocol frozen: date and commit written here, `status: frozen` in `experiment_grid.yaml`.
+- [x] Protocol frozen on 2026-12-26 at commit `66c95f6`, `status: frozen` in `experiment_grid.yaml`.
 
 `freeze_problems()` in `src/memn2n/protocol.py` reads this list. While one line is open, final seeds (42 to 46) and `load_test_examples()` are refused. Only after the freeze may the test set be opened.
 
@@ -215,6 +215,9 @@ Diagnostic results use other settings than Lab 09 and validation data only. Neve
 2. Check that all 85 runs are there, and list the ones that failed or did not converge.
 3. Open the test set once: measure coverage, run the integrity checks (answers, contradictions, memory, ages).
 4. Only if every check passes, evaluate the 85 checkpoints in one pass, and save every line.
+
+## Changes after the freeze
+None.
 
 ## Study limitations
 bAbI is synthetic. Results should not be generalized to real-world language understanding without additional evaluation. The settings were chosen on validation data. Distractors are simple and mention only unrelated people.

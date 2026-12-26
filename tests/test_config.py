@@ -11,7 +11,7 @@ def test_experiment_grid_has_both_memory_hops():
 
 def test_submission_has_required_fields_and_valid_description():
     root = Path(__file__).resolve().parents[1]
-    p = yaml.safe_load((root / "proposal/project-proposal.yml").read_text())
+    p = yaml.safe_load((root / "reports/proposal/project-proposal.yml").read_text())
     assert set(p["proposal"]["dataset"]) == {"name", "source", "access_and_terms", "scope"}
     assert 40 <= len(p["description"].split()) <= 70
-    assert (root / "proposal" / p["thumbnail"]).exists()
+    assert (root / "reports/proposal" / p["thumbnail"]).exists()

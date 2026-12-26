@@ -60,9 +60,9 @@ Notebook: `02_preprocessing_vocabulary.ipynb`
 
 Research implementation roadmap
 
-1 / 12 labs covered
+7 / 12 labs covered
 
-Lab 01 covered; Lab 02 is next. Full experimental validation is still ahead.
+Labs 01–07 covered. Lab 07 scores are diagnostic (one seed). No scientific experiment has been run.
 
 ## Final project structure
 
@@ -71,9 +71,9 @@ neural-memory-reasoning/
 ├── notebooks/
 │   ├── 01_dataset_exploration.ipynb
 │   ├── 02_preprocessing_vocabulary.ipynb
-│   ├── 03_memory_embeddings.ipynb
-│   ├── 04_attention_retrieval.ipynb
-│   ├── 05_multiple_memory_hops.ipynb
+│   ├── 03_embeddings_memory_representation.ipynb
+│   ├── 04_attention_memory_retrieval.ipynb
+│   ├── 05_memn2n_onehop_multihop.ipynb
 │   ├── 06_training_pipeline.ipynb
 │   ├── 07_baseline_evaluation.ipynb
 │   ├── 08_distractor_generation.ipynb
@@ -93,8 +93,8 @@ neural-memory-reasoning/
 └── reports/
 ```
 
-The notebook filenames above are the proposed final organization; they are not all existing files yet.
+Notebooks 01 to 07 exist. The names from 08 to 12 are proposals.
 
-Our next task is Lab 02 — Preprocessing & Vocabulary Construction. The goal is to produce the numerical tensors that our MemN2N architecture will consume.
+Our next task is to settle the open decisions in `docs/DECISIONS.md`, then Lab 08 — Distractor Generation.
 
 We'll continue with the same approach: simple code, clear scientific objectives, and no unnecessary verification cells.

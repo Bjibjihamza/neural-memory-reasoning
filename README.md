@@ -2,7 +2,7 @@
 
 **CS 351 — Natural Language Processing | Research workstation**  
 **Team:** Bjibji Hamza · Elbouk Abderrahimane  
-**Status:** Proposal approved; workstation scaffold created; model training not started.
+**Status:** Labs 01–07 covered; diagnostic scores only, no final experimental results yet.
 
 > **Research question:** How does the number of memory hops affect multi-fact question answering as distracting facts are added?
 
@@ -30,21 +30,20 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 
 | Directory | Purpose |
 |---|---|
-| `proposal/` | Approved YAML and submitted thumbnail |
 | `research/` | Papers, literature notes and architecture notes |
 | `docs/` | Roadmap, status, project board, decisions, reproducibility protocol |
 | `data/` | Downloaded/prepared bAbI data (ignored by Git) |
 | `notebooks/` | Exploration and research notebooks |
-| `src/memn2n/` | Small reusable Python utilities; future neural architecture |
+| `src/memn2n/` | bAbI data pipeline, MemN2N model, training and evaluation loops, figure style |
 | `configs/` | Planned experimental settings |
 | `tests/` | Offline fixture and unit tests |
 | `outputs/` | Checkpoints, metrics and figures (ignored by Git) |
-| `reports/` | Report and presentation work products |
+| `reports/` | Approved proposal, conceptual figures, future report |
 
-## Boundaries of this starter
+## What exists so far
 
-- **Included now:** usable local project, source tracking layout, status/tasks/docs, paper references, proposal/image, offline data parser + smoke test, starter notebook, checks.
-- **Not completed yet:** bAbI download/EDA, bag-of-words baseline, MemN2N implementation, model training, distractor generation and experimental results.
-- **Not created remotely:** GitHub repository or GitHub Project board. Both can be set up manually using [team workflow](docs/TEAM_WORKFLOW.md).
+- **Done:** bAbI exploration, Bag-of-Words baseline, real-data pipeline, 1-hop / 3-hop MemN2N model, tests, notebooks for Labs 01–07.
+- **Not done yet:** distractor generation, experiments and results.
+- **Decisions waiting for the team:** see [DECISIONS.md](docs/DECISIONS.md).
 
 The bAbI benchmark is publicly available under CC BY 3.0: <https://huggingface.co/datasets/facebook/babi_qa>. Cite the dataset and original paper in all reports. Generated files and downloaded literature should stay outside the normal Git commit history.

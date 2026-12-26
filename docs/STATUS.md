@@ -1,27 +1,27 @@
 # Status — single source of truth
 
-**Last updated:** 2026-10-29  
-**Phase:** 0 — Workstation bootstrap  
-**Status:** Local template assembled; team installation and verification pending.
+**Last updated:** 2026-12-26  
+**Phase:** 2 — MemN2N implementation  
+**Status:** Labs 01–07 covered, with diagnostic scores from one seed. **No scientific experiment has been run yet.**
 
 ## Completed
-- [x] Professor approved the research proposal and published the project.
-- [x] Project scope, paper, dataset and experimental factors selected.
-- [x] Workspace layout, documentation and offline smoke tests prepared.
+- [x] Proposal approved; paper notes written; GitHub repository connected.
+- [x] Lab 01 on real bAbI data. Labs 02–05 on toy data, up to the 1-hop / 3-hop `MemN2N` class.
+- [x] Real bAbI pipeline in `src/memn2n/data.py`: story-level split, training-only vocabulary, `<unk>`, padding, tensors.
+- [x] Reusable model in `src/memn2n/model.py`: the Lab 05 model plus optional temporal encoding.
+- [x] Lab 06: training and validation loops, curves, checkpoints and seeds, on QA1 validation data.
+- [x] Lab 06 loops moved to `train.py` and `evaluate.py`; shared figure style in `figures.py`; optional `H` matrix in `model.py`, off by default.
+- [x] Lab 07: Bag-of-Words baseline, and 3 models × 3 tasks on clean validation data (one seed, diagnostic).
 
 ## Now / next
-- [ ] Both teammates extract the archive, install dependencies and run `doctor` + `pytest`.
-- [ ] Create a private GitHub repository, invite both teammates, push initial commit.
-- [ ] Add the task board to GitHub Issues/Projects if desired.
-- [ ] Read Sections 1–3 of the MemN2N paper; capture architecture notes.
-- [ ] Obtain bAbI QA1–QA3 and validate dataset format and split counts.
+- [ ] Decide the open points P-01 to P-07 in [DECISIONS.md](DECISIONS.md), then rerun Challenge 6 of Lab 07.
+- [ ] Lab 08: distractor generation.
 
-## Current blocker / dependency
-- The remote GitHub repository is not yet connected or created.
-- Real downloaded bAbI data and GPU environment have **not** been verified on either teammate's computer.
-
-## Next deliverable
-**Lab 01: paper review + correctly parsed bAbI question-level examples** (no model training yet).
+## Outstanding issues
+- **QA2 and QA3 are not learned with the current default model.** With the `H` matrix, 3 hops can learn them, but not with every seed. See P-06 in [DECISIONS.md](DECISIONS.md).
+- `en-valid-10k` (proposal, configs) is not in our archive; the labs use `en-10k` (P-01).
+- The default `python` on Hamza's machine is 3.13, which the project does not support. Use the conda environment `cenv` (3.12). It has a CPU-only PyTorch and no `pytest`.
+- `distractors.py` is still a placeholder (Lab 08).
 
 ## Updating this file
-Keep this page short: current milestone, 3–5 completed items, immediate next actions, blocker. Link a detailed entry in `PROGRESS_LOG.md` after each session.
+Keep this page short: current milestone, completed items, immediate next actions, blocker. Link a detailed entry in `PROGRESS_LOG.md` after each session.

@@ -7,4 +7,7 @@ Dataset: https://huggingface.co/datasets/facebook/babi_qa
 Configurations: `en-valid-10k-qa1`, `en-valid-10k-qa2`, `en-valid-10k-qa3`.  
 License: CC BY 3.0, attribution required.
 
-We have **not** downloaded data into this starter archive. During M1, verify the currently supported Hugging Face loading method and record the exact source revision, counts and checksums. Do not assume story records equal question-level examples. Keep test split isolated.
+## What the labs use today
+Lab 01 downloads the original archive `babi_tasks_1-20_v1-2.tar.gz` to `raw/`, and `src/memn2n/data.py` reads its `en-10k` folder. Each task has 2,000 training stories (split 1,800 / 200 by story, seed 42) and 200 test stories, with 5 questions per story.
+
+This archive has no `en-valid-10k` folder, so the validation split is ours and not the official one. See P-01 in [DECISIONS.md](../docs/DECISIONS.md). Keep the test split isolated.

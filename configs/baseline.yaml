@@ -1,3 +1,11 @@
+# Training settings: see experiment_grid.yaml.
 model: bag_of_words_baseline
-seed: 42
-# Implementation and hyperparameters will be defined in Milestone M2.
+embedding_dim: 32
+embedding_tables: 1  # shared by story and question
+pooling: masked_mean
+combine: concatenate
+hidden_layers: 0
+output: full_vocabulary
+bias: false
+init_std: 0.1
+parameters: {QA1: 2016, QA2: 3360, QA3: 3456}

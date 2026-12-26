@@ -43,7 +43,7 @@ Supporting facts: IDs of the relevant story sentences
 - Use a consistent **word-level tokenizer** and a vocabulary built **only from training data**; reserve an unknown-token ID.
 - Transform sentences/questions into token IDs, then embeddings (Steps A–G).
 - Preserve event chronology; use position and temporal encoding as specified in model configuration.
-- Build a separate answer vocabulary; do not expose held-out answers during vocabulary fitting without documenting the evaluation convention.
+- Predict over the whole training vocabulary, as in the paper (ADR-015); do not expose held-out answers during vocabulary fitting without documenting the evaluation convention.
 - Record dataset revision, configuration, sample counts, and preprocessing parameters.
 
 ---

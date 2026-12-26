@@ -60,9 +60,9 @@ Notebook: `02_preprocessing_vocabulary.ipynb`
 
 Research implementation roadmap
 
-7 / 12 labs covered
+8 / 12 labs covered
 
-Labs 01–07 covered. Lab 07 scores are diagnostic (one seed). No scientific experiment has been run.
+Labs 01–08 covered. Lab 09 is prepared; its exercises are not solved yet. Scores so far are diagnostic. No scientific experiment has been run.
 
 ## Final project structure
 
@@ -93,8 +93,8 @@ neural-memory-reasoning/
 └── reports/
 ```
 
-Notebooks 01 to 07 exist. The names from 08 to 12 are proposals.
+Notebooks 01 to 09 exist. The names from 10 to 12 are proposals.
 
-Our next task is to settle the open decisions in `docs/DECISIONS.md`, then Lab 08 — Distractor Generation.
+Our next task is Lab 09 — Controlled Experiments: write the hypotheses and complete the exercises in `09_controlled_experiments.ipynb`. The final runs start only after the protocol is frozen.
 
 We'll continue with the same approach: simple code, clear scientific objectives, and no unnecessary verification cells.

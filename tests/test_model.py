@@ -66,3 +66,25 @@ def test_identity_hop_matrix_gives_the_lab_05_update():
     state = {**plain.state_dict(), "H.weight": torch.eye(4)}
     with_h.load_state_dict(state)
     assert torch.allclose(plain(STORIES, QUESTIONS)[0], with_h(STORIES, QUESTIONS)[0])
+
+
+def test_ages_argument_defaults_to_the_normal_ages():
+    model = build(3)
+    ages = model.sentence_ages(STORIES)
+    assert ages.tolist() == [[1, 0], [0, 0]]
+    normal = model(STORIES, QUESTIONS)[0]
+    assert torch.equal(normal, model(STORIES, QUESTIONS, ages)[0])
+    assert not torch.allclose(normal, model(STORIES, QUESTIONS, ages + 2)[0])
+
+
+def test_bag_of_words_ignores_order_and_padding():
+    from memn2n.model import BagOfWords
+
+    torch.manual_seed(0)
+    model = BagOfWords(10, 4, pad_id=0, init_std=0.1)
+    stories = torch.randint(1, 10, (2, 3, 5))
+    questions = torch.randint(1, 10, (2, 3))
+    longer = torch.cat([stories, torch.zeros(2, 4, 5, dtype=torch.long)], dim=1)
+    expected = model(stories, questions)[0]
+    assert torch.allclose(model(stories.flip(dims=[1]), questions)[0], expected, atol=1e-6)
+    assert torch.allclose(model(longer, questions)[0], expected, atol=1e-6)

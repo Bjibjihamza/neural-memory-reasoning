@@ -1,11 +1,15 @@
-"""Shared look of the project figures: one fixed color per model, vector export."""
+"""Shared look of the project figures: fixed colors, vector export."""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-# Same color for a model in every figure of the project. The three colors stay
+# Same color for a model in every figure of the project. The four colors stay
 # distinct for color-blind readers.
-MODEL_COLORS = {"BoW": "#eb6834", "1-hop": "#2a78d6", "3-hop": "#4a3aa7"}
+MODEL_COLORS = {"BoW": "#eb6834", "1-hop": "#2a78d6", "2-hop": "#d55181", "3-hop": "#4a3aa7"}
+
+# Number of added distractors: light = few, dark = many. Green, so that it is never
+# confused with a model.
+LEVEL_COLORS = {0: "#7cc0a4", 5: "#4a9a7b", 10: "#24735a", 20: "#0b4a38"}
 
 EXPERIMENTAL_DIR = Path(__file__).resolve().parents[2] / "outputs/figures"
 

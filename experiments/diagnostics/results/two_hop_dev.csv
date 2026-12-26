@@ -1,0 +1,7 @@
+task,model,hop_matrix,optimizer,lr,clip,halve_every_25,training,seed,epochs,best_epoch,val_accuracy,last_val_accuracy,min_train_loss,first_epoch_above_55
+QA2,2-hop,1,sgd,0.01,1,1,standard,11,60,47,0.991,0.99,0.0002,4
+QA2,2-hop,1,sgd,0.01,1,1,standard,12,60,30,0.989,0.99,0.0002,3
+QA2,2-hop,1,sgd,0.01,1,1,standard,13,60,46,0.991,0.993,0.0002,5
+QA3,2-hop,1,sgd,0.01,1,1,standard,11,60,54,0.852,0.849,0.2743,28
+QA3,2-hop,1,sgd,0.01,1,1,standard,12,60,55,0.857,0.845,0.3436,47
+QA3,2-hop,1,sgd,0.01,1,1,standard,13,60,28,0.392,0.386,1.2382,

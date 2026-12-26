@@ -1,24 +1,55 @@
-# Planned settings only — not measured results.
+# Approved settings for Lab 09 (2026-12-26). See docs/EXPERIMENT_PROTOCOL.md.
+# These are settings, not results.
 project: neural-memory-distractors
+status: draft  # "frozen" only when the checklist of the protocol is complete
+
 benchmark:
-  dataset: facebook/babi_qa
-  configurations:
-    - en-valid-10k-qa1
-    - en-valid-10k-qa2
-    - en-valid-10k-qa3
-  splits: [train, validation, test]
-models:
-  - name: bag_of_words_baseline
-  - name: memn2n_1hop
-    hops: 1
-  - name: memn2n_3hop
-    hops: 3
-training:
-  embedding_dim: 32
-  seed: 42
-  # Other hyperparameters will be chosen on validation data.
+  source: babi_tasks_1-20_v1-2.tar.gz
+  folder: en-10k
+  tasks: [QA1, QA2, QA3]
+  validation: {stories: 200, of_training_stories: 2000, split_seed: 42}
+  test: official test files, opened once after the freeze
+
+models:  # details in the file of each model
+  - {name: bag_of_words_baseline, label: BoW, config: baseline.yaml, tasks: [QA1, QA2, QA3]}
+  - {name: memn2n_1hop, label: 1-hop, hops: 1, config: one_hop.yaml, tasks: [QA1, QA2, QA3]}
+  - {name: memn2n_2hop, label: 2-hop, hops: 2, config: two_hops.yaml, tasks: [QA2], role: secondary}
+  - {name: memn2n_3hop, label: 3-hop, hops: 3, config: three_hops.yaml, tasks: [QA1, QA2, QA3]}
+
+training:  # identical for all models, tasks and conditions
+  optimizer: sgd
+  momentum: 0.0
+  weight_decay: 0.0
+  learning_rate: 0.01
+  halve_learning_rate_every: 25  # epochs
+  epochs: 60
+  batch_size: 32
+  loss: cross_entropy_summed_over_batch
+  max_gradient_norm: 40.0  # over all weights together
+  shuffle: every epoch
+  weights_and_batches_seed: training_seed
+  random_age_seed_offset: 1000  # separate generator: training seed + 1000
+  seeds: [42, 43, 44, 45, 46]
+  restarts: 0
+  report_every_seed: true
+
+training_conditions:
+  standard: {role: reference, models: [bag_of_words_baseline, memn2n_1hop, memn2n_2hop, memn2n_3hop]}
+  random_age: {role: separate_intervention, models: [memn2n_1hop, memn2n_2hop, memn2n_3hop], empty_ages: [0, 20]}
+
+total_runs: 85  # 75, plus 2-hop on QA2: 2 conditions x 5 seeds
+
+checkpoint:
+  keep: lowest_clean_validation_loss
+  ages: normal  # in both training conditions
+  tie: earliest_epoch
+  not_converged_below_clean_training_accuracy: 0.60  # flagged and reported, never removed
+
 evaluation:
   distractor_counts: [0, 5, 10, 20]
+  distractor_seed: 42
+  conditions: [clean, age_shift_control, distractors]
+  eligible_questions: at least one unrelated person, same questions at every level
   primary_metric: exact_match_accuracy
+  report: [each_seed, mean, standard_deviation, coverage]
   diagnostic: attention_visualization
-  extra_seed_runs_if_feasible: [43, 44]

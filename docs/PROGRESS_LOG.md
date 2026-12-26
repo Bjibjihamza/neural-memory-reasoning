@@ -49,6 +49,51 @@
 Neither MemN2N model learns QA2 or QA3 with these settings, so the hop comparison is undecided.  
 **Next:** Decide P-01 to P-07, rerun the comparison, then Lab 08.
 
+## 2026-12-26 — Lab 08 prepared: distractor generation
+
+**Goal:** Prepare safe, reproducible distractors for QA1–QA3, without solving the exercises.  
+**Changes:** Notebook `08_distractor_generation.ipynb` (19 code exercises, 3 written answers), `world.py` (rule-based reader), optional `ages` argument in `MemN2N.forward` for diagnostics, `LEVEL_COLORS`, two conceptual figures, new tests.  
+**Evidence:** The rule-based reader answers all 30,000 training and validation questions correctly. In a solved temporary copy, all 11,860 generated validation examples keep their answer, with no contradiction, unknown word or lost fact. The test set was not used.  
+**Finding:** On QA1, most of the accuracy drop comes from sentence ages never seen in training, not from the distractors (P-05). Diagnostic, **not an experimental result**.  
+**Next:** Complete Lab 08 and decide P-01 to P-09 before Lab 09.
+
+## 2026-12-26 — Decisions approved, convergence solved on clean data
+
+**Goal:** Record the approvals and solve QA2/QA3 convergence before Lab 09.  
+**Changes:** ADR-007 to ADR-011; protocol rewritten as a draft with a freeze checklist; `experiments/diagnostics/` with data, scripts and figure; `random_empty_ages()` in `train.py`.  
+**Evidence:** 132 clean development runs in `results/convergence.csv`; age-shift study with 3 seeds in `results/age_shift_qa1.csv`.  
+**Finding:** With `H` and the paper's SGD recipe, 3 hops learn QA2 and QA3 in 10 of 10 runs each. The age-shift result on QA1 holds with 3 seeds. Validation data only, **not final results**.  
+**Next:** Approve P-01 to P-04, P-06, P-07 and P-10, solve Lab 08, then freeze the protocol.
+
+## 2026-12-26 — Lab 09 settings approved, protocol not frozen
+
+**Goal:** Write the approved settings everywhere, without starting Lab 09.  
+**Changes:** ADR-012 to ADR-016; configs, protocol, data manifest and proposal (dataset version) updated; `check_age_control()` added.  
+**Evidence:** The control ages are identical to the ages in the distractor stories for all 231,544 sentence ages checked. The age-shift diagnostic gives the same numbers with the check on.  
+**Next:** Complete Lab 08, move the generator to `src/`, then freeze the protocol.
+
+## 2026-12-26 — Lab 08 completed
+
+**Goal:** Generate and check the distractors.  
+**Changes:** All exercises of `08_distractor_generation.ipynb` solved; generator and age control moved to `src/memn2n/distractors.py` with tests.  
+**Evidence:** 1,000 / 1,000 / 965 eligible validation questions, 0 failures in all checks. The 3-seed age-shift diagnostic, rerun with this code, is identical to the saved results. The test set was not used.  
+**Next:** Write the Lab 09 hypotheses, then freeze the protocol.
+
+## 2026-12-26 — Lab 08 review, Lab 09 prepared
+
+**Goal:** Make the Lab 08 functions safe for all tasks and prepare Lab 09, without freezing.  
+**Changes:** `shifted_ages()` applies the memory limit itself and refuses misaligned memory; `add_distractors()` stops with an error after 10,000 failed draws for one distractor; `BagOfWords` moved to `model.py`; `protocol.py` refuses final seeds and the test set before the freeze; `09_controlled_experiments.ipynb` created with 12 empty code exercises and 4 written answers.  
+**Evidence:** Regenerated distractors equal the Lab 08 files for all tasks. The age diagnostic is identical to the saved results. A temporary solved copy of Lab 09 runs from start to end on QA1, and one-epoch checks run on QA2 and QA3.  
+**Development check:** 2-hop on clean validation data, 3 seeds: QA2 0.99 each; QA3 0.85, 0.86, 0.39 (P-11).  
+**Next:** Lab 09 exercises, hypotheses, P-11 and P-12 (both approved in the next entry).
+
+## 2026-12-26 — 85-run design and final runner
+
+**Goal:** Add 2-hop on QA2, and prepare a runner that can stop and continue. Nothing final launched.  
+**Changes:** ADR-017 and ADR-018; `two_hops.yaml`; `experiment.py`, `experiments/lab09/run.py` and tests; Lab 09 updated (13 empty code exercises, 4 written answers).  
+**Evidence:** A development launch killed by force, then continued, gives exactly the same weights and history as a launch without interruption (10 QA1 runs, 3 epochs). Benchmark: about 2.7 hours for the 85 runs, one at a time.  
+**Next:** Lab 09 exercises and hypotheses, then the freeze.
+
 ---
 
 ## Template for future sessions

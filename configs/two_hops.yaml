@@ -1,0 +1,13 @@
+# Training settings: see experiment_grid.yaml. Only "hops" differs between the MemN2N files.
+# Secondary condition, QA2 only (ADR-017).
+model: memn2n
+hops: 2
+embedding_dim: 32
+hop_matrix: true  # u = H u + o, H shared by all hops
+temporal_encoding: true
+clean_memory: 50  # most recent clean sentences
+max_slots: 70  # 50 + 20 distractors
+output: full_vocabulary
+bias: false
+init_std: 0.1
+parameters: {QA2: 9984}

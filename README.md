@@ -2,7 +2,7 @@
 
 **CS 351 — Natural Language Processing | Research workstation**  
 **Team:** Bjibji Hamza · Elbouk Abderrahimane  
-**Status:** Labs 01–07 covered; diagnostic scores only, no final experimental results yet.
+**Status:** Labs 01–08 covered; diagnostic scores only, no final experimental results yet.
 
 > **Research question:** How does the number of memory hops affect multi-fact question answering as distracting facts are added?
 
@@ -34,7 +34,8 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 | `docs/` | Roadmap, status, project board, decisions, reproducibility protocol |
 | `data/` | Downloaded/prepared bAbI data (ignored by Git) |
 | `notebooks/` | Exploration and research notebooks |
-| `src/memn2n/` | bAbI data pipeline, MemN2N model, training and evaluation loops, figure style |
+| `src/memn2n/` | bAbI data pipeline, distractor generator, MemN2N model, training and evaluation loops, figure style |
+| `experiments/diagnostics/` | Development studies kept for the paper: data, scripts, figure |
 | `configs/` | Planned experimental settings |
 | `tests/` | Offline fixture and unit tests |
 | `outputs/` | Checkpoints, metrics and figures (ignored by Git) |
@@ -42,8 +43,8 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 
 ## What exists so far
 
-- **Done:** bAbI exploration, Bag-of-Words baseline, real-data pipeline, 1-hop / 3-hop MemN2N model, tests, notebooks for Labs 01–07.
-- **Not done yet:** distractor generation, experiments and results.
-- **Decisions waiting for the team:** see [DECISIONS.md](docs/DECISIONS.md).
+- **Done:** bAbI exploration, Bag-of-Words baseline, real-data pipeline, 1-hop / 3-hop MemN2N model, tests, notebooks for Labs 01–08.
+- **Not done yet:** experiments and results.
+- **Decisions:** see [DECISIONS.md](docs/DECISIONS.md). The protocol is approved but not frozen.
 
 The bAbI benchmark is publicly available under CC BY 3.0: <https://huggingface.co/datasets/facebook/babi_qa>. Cite the dataset and original paper in all reports. Generated files and downloaded literature should stay outside the normal Git commit history.

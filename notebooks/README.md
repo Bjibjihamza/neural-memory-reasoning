@@ -6,7 +6,9 @@ Use notebooks for exploration and visual analysis; move reusable code to `src/me
 - `02_preprocessing_vocabulary.ipynb` to `05_memn2n_onehop_multihop.ipynb`: guided labs on toy data.
 - `06_training_pipeline.ipynb`: training on real QA1 data.
 - `07_baseline_evaluation.ipynb`: Bag-of-Words vs. 1-hop vs. 3-hop on clean QA1–QA3 (validation data, one seed).
+- `08_distractor_generation.ipynb`: 0, 5, 10 or 20 answer-preserving distractors for QA1–QA3 (validation stories).
+- `09_controlled_experiments.ipynb`: the 85-run experiment, prepared and tested with development seeds; exercises to complete.
 
-Labs 08 to 12 are listed in [TODO.md](../TODO.md).
+Labs 10 to 12 are listed in [TODO.md](../TODO.md).
 
 Before committing a notebook, clear outputs, remove local file paths/secrets and keep cells reproducible.

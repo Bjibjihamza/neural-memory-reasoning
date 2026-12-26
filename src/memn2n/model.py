@@ -29,7 +29,7 @@ class MemN2N(nn.Module):
     have the same parameters.
 
     ``hop_matrix=True`` adds the paper's H (Section 2.2, layer-wise weight tying):
-    u = H u + o, with one H shared by all hops. Off by default: see P-06 in
+    u = H u + o, with one H shared by all hops. Off by default, on in Lab 09: ADR-013 in
     docs/DECISIONS.md.
 
     ``init_std`` draws every weight from N(0, init_std), as in Section 4.2 (0.1).
@@ -60,7 +60,14 @@ class MemN2N(nn.Module):
                 for layer in (self.A, self.B, self.C):
                     layer.weight[pad_id] = 0  # the <pad> vector must stay zero
 
-    def forward(self, stories, questions):
+    def sentence_ages(self, stories):
+        """Age of each slot: the number of real sentences that come after it."""
+        valid_slots = (stories != self.pad_id).any(dim=-1)
+        slots = torch.arange(stories.shape[1], device=stories.device)
+        return (valid_slots.sum(dim=1, keepdim=True) - 1 - slots).clamp(min=0)
+
+    def forward(self, stories, questions, ages=None):
+        """``ages`` (batch, slots) replaces the normal ages. Only for diagnostics (Lab 08)."""
         m = self.A(stories).sum(dim=2)
         c = self.C(stories).sum(dim=2)
         u = self.B(questions).sum(dim=1)
@@ -70,11 +77,10 @@ class MemN2N(nn.Module):
         if self.max_slots is not None:
             if stories.shape[1] > self.max_slots:
                 raise ValueError(f"{stories.shape[1]} slots, but max_slots={self.max_slots}")
-            # age = number of real sentences that come after this one
-            slots = torch.arange(stories.shape[1], device=stories.device)
-            age = (valid_slots.sum(dim=1, keepdim=True) - 1 - slots).clamp(min=0)
-            m = m + self.T_A(age)
-            c = c + self.T_C(age)
+            if ages is None:
+                ages = self.sentence_ages(stories)
+            m = m + self.T_A(ages)
+            c = c + self.T_C(ages)
 
         attention = []
         for hop in range(self.num_hops):
@@ -85,3 +91,32 @@ class MemN2N(nn.Module):
         logits = self.W(u)
 
         return logits, torch.stack(attention, dim=1)
+
+
+class BagOfWords(nn.Module):
+    """The Lab 07 baseline: average of the story words and of the question words, then W.
+
+    It has no sentence order, no ages and no attention.
+    """
+
+    def __init__(self, vocab_size, embedding_dim, pad_id, init_std=None):
+        super().__init__()
+        self.E = nn.Embedding(vocab_size, embedding_dim, padding_idx=pad_id)
+        self.W = nn.Linear(2 * embedding_dim, vocab_size, bias=False)
+        self.pad_id = pad_id
+
+        if init_std is not None:
+            for weight in self.parameters():
+                nn.init.normal_(weight, mean=0.0, std=init_std)
+            with torch.no_grad():
+                self.E.weight[pad_id] = 0
+
+    def average(self, words):
+        mask = words != self.pad_id
+        total = (self.E(words) * mask.unsqueeze(-1)).sum(dim=1)
+        return total / mask.sum(dim=1, keepdim=True)
+
+    def forward(self, stories, questions):
+        story_vec = self.average(stories.flatten(start_dim=1))
+        question_vec = self.average(questions)
+        return self.W(torch.cat([story_vec, question_vec], dim=-1)), None  # no attention

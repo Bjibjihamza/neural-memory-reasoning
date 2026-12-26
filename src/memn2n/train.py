@@ -63,3 +63,21 @@ def fit(model, train_loader, val_loader, criterion, optimizer, num_epochs, path=
                   f" | val loss {val_loss:.4f} acc {val_acc:.3f}")
 
     return history
+
+
+def random_empty_ages(stories, max_empty, generator, pad_id=0):
+    """Ages of clean sentences with 0 to ``max_empty`` empty ages placed at random.
+
+    Robustness intervention (ADR-010): the sentences do not change, only their ages do.
+    Pass the result as ``ages`` to MemN2N. The normal ages are the reference condition.
+    """
+    batch, slots = stories.shape[:2]
+    length = (stories != pad_id).any(dim=-1).sum(dim=1, keepdim=True)
+    index = torch.arange(slots)
+    normal = (length - 1 - index).clamp(min=0)
+
+    count = torch.randint(0, max_empty + 1, (batch, 1), generator=generator)
+    used = torch.arange(max_empty) < count
+    gap = (torch.rand(batch, max_empty, generator=generator) * (length + 1)).long()
+    later = (gap.unsqueeze(1) > index.view(1, slots, 1)) & used.unsqueeze(1)
+    return normal + later.sum(dim=-1)

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from memn2n.figures import MODEL_COLORS, save_figure, set_style
+from memn2n.figures import LEVEL_COLORS, MODEL_COLORS, save_figure, set_style
 
 OUT = Path(__file__).parent / "conceptual"
 INK = "#222222"
@@ -78,7 +78,64 @@ def lost_order():
     plt.close(fig)
 
 
+def insertion():
+    """Clean story next to the same story with three added sentences (Lab 08)."""
+    support, added = "#111111", LEVEL_COLORS[10]
+    clean = [("1", "John went to the hallway.", GRAY), ("2", "Mary moved to the kitchen.", support),
+             ("4", "Daniel moved to the office.", GRAY)]
+    longer = [("d2", "Sandra went to the garden.", added), ("1", "John went to the hallway.", GRAY),
+              ("2", "Mary moved to the kitchen.", support), ("d1", "Daniel travelled to the garden.", added),
+              ("4", "Daniel moved to the office.", GRAY), ("d3", "John journeyed to the bedroom.", added)]
+    fig, ax = plt.subplots(figsize=(10.5, 4.4))
+    ax.set(xlim=(0, 21), ylim=(0, 9))
+    ax.axis("off")
+    for x, story, title in ((0.3, clean, "Clean story"), (11.3, longer, "Same story, 3 distractors")):
+        ax.text(x + 4.4, 8.5, title, ha="center", color=INK, fontsize=11)
+        ax.text(x + 0.5, 7.6, "ID", ha="center", color=GRAY, fontsize=8)
+        ax.text(x + 9.1, 7.6, "age", ha="center", color=GRAY, fontsize=8)
+        for i, (name, text, color) in enumerate(story):
+            y = 6.8 - i * 1.05
+            ax.text(x + 0.5, y, name, ha="center", va="center", fontsize=9, color=INK)
+            box(ax, x + 4.8, y, 7.4, 0.85, text, color)
+            ax.text(x + 9.1, y, str(len(story) - 1 - i), ha="center", va="center", fontsize=9, color=INK)
+    ax.text(10.5, 0.2, "Where is Mary?  Answer: kitchen.  Black = supporting fact, green = distractor.",
+            ha="center", fontsize=9, color=INK)
+    save_figure(fig, "fig08a_distractor_insertion", OUT)
+    plt.close(fig)
+
+
+def two_effects():
+    """Why distractors change two things at once, and the control that separates them."""
+    added = LEVEL_COLORS[10]
+    columns = [
+        ("Clean", ["fact", "other"], [1, 0]),
+        ("Age shift only", ["fact", None, "other", None], [3, None, 1, None]),
+        ("Distractors", ["fact", "distractor", "other", "distractor"], [3, 2, 1, 0]),
+    ]
+    notes = ["reference", "ages change,\nno added sentence", "ages change and\nadded sentences compete"]
+    fig, ax = plt.subplots(figsize=(9.5, 4))
+    ax.set(xlim=(0, 18), ylim=(0, 8))
+    ax.axis("off")
+    for k, (title, slots, ages) in enumerate(columns):
+        x = 3 + 6 * k
+        ax.text(x, 7.5, title, ha="center", fontsize=11, color=INK)
+        for i, (text, age) in enumerate(zip(slots, ages)):
+            y = 6.4 - i * 1.15
+            if text is None:
+                ax.add_patch(plt.Rectangle((x - 1.8, y - 0.45), 3.6, 0.9, facecolor="none",
+                                           edgecolor="#bbbbbb", linestyle=":", linewidth=1.2))
+                ax.text(x, y, "(empty)", ha="center", va="center", fontsize=8, color=GRAY)
+                continue
+            box(ax, x, y, 3.6, 0.9, text, added if text == "distractor" else "#111111" if text == "fact" else GRAY)
+            ax.text(x + 2.3, y, f"age {age}", va="center", ha="center", fontsize=8, color=INK)
+        ax.text(x, 1.1, notes[k], ha="center", va="center", fontsize=9, color=INK)
+    save_figure(fig, "fig08b_two_effects", OUT)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     set_style()
     architectures()
     lost_order()
+    insertion()
+    two_effects()

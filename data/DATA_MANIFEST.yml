@@ -1,0 +1,14 @@
+dataset: bAbI tasks 1-20, version 1.2
+source: https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz
+dataset_card: https://huggingface.co/datasets/facebook/babi_qa
+license: CC-BY-3.0
+file: raw/babi_tasks_1-20_v1-2.tar.gz
+sha256: 84f5296ab9a1ad0dc9464e08c491d65cd08830fca3acae9ab86f75e0fb81573c
+folder: en-10k
+tasks: [QA1, QA2, QA3]
+stories_per_task: {train: 1800, validation: 200, test: 200}
+questions_per_task: {train: 9000, validation: 1000, test: 1000}
+validation_split: 10% of the training stories, by story, seed 42
+notes: >-
+  The archive has no en-valid-10k folder, so the validation split is ours.
+  Test counts come from Lab 01. No model has been evaluated on the test set.

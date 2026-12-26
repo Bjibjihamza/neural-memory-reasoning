@@ -28,8 +28,8 @@ proposal:
       Publicly accessible under CC BY 3.0; we will provide attribution.
     scope: >-
       We will use the English QA1, QA2, and QA3 tasks, requiring one,
-      two, and three supporting facts respectively, from the en-valid-10k
-      configuration. Data consist of synthetic stories, questions, and
+      two, and three supporting facts respectively, from the en-10k
+      version, with 10% of the training stories held out for validation. Data consist of synthetic stories, questions, and
       answers, with no real personal information. Each task has 1,800
       training, 200 validation, and 200 test story records; records may
       contain multiple questions.

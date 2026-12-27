@@ -126,6 +126,8 @@ def results_with(base, correct):
 
 
 def analyze_draws(files, stories, base):
+    # The unit of replication is the training seed. The draws reuse the same five models, so they are averaged
+    # inside each seed first: every interval and test below has five values, never 100.
     average = DrawCorrect(files)
     old = pd.read_csv(ROOT / "experiments/lab09/hypotheses.csv").set_index("hypothesis")
     new = lab09.test_hypotheses(results_with(base, average), average, stories, SEEDS).set_index("hypothesis")
@@ -206,10 +208,14 @@ def analyze_questions(files):
         shares = []
         for f in files:
             old, new, given, before = f[f"{task}|old"], f[f"{task}|new"], f[f"{name}|random"], f[f"{name}|original"]
-            group = (new >= 0) & (new != old)
-            shares.append({"old_answer_all_questions": (given == old).mean(), "questions_in_group": group.sum(),
+            group = (new >= 0) & (new != old)  # only here can we tell the two answers apart
+            same, none = new == old, new < 0
+            shares.append({"questions_in_group": group.sum(), "questions_same_answer": same.sum(), "questions_no_answer": none.sum(),
                            "follows_new": (given == new)[group].mean(), "keeps_old": (given == old)[group].mean(),
-                           "other": ((given != new) & (given != old))[group].mean(), "clean_accuracy_in_group": (before == old)[group].mean()})
+                           "other": ((given != new) & (given != old))[group].mean(), "clean_accuracy_in_group": (before == old)[group].mean(),
+                           "new_answer_by_coincidence": (before == new)[group].mean(), "answer_unchanged": (given == before)[group].mean(),
+                           "correct_when_same_answer": (given == old)[same].mean(), "old_answer_when_no_answer": (given == old)[none].mean(),
+                           "old_answer_all_questions": (given == old).mean()})
         rows.append({"task": task, "model": model, "training": training, "seed": seed, **pd.DataFrame(shares).mean()})
     table = pd.DataFrame(rows)
     groups = table.groupby(["task", "model", "training"])
@@ -246,8 +252,10 @@ def check(stories, base):
     print("noise: with no-RN in place of original RN, the values of Lab 09 are found again and O2 is 0")
     new, original = np.array([1, 2, 3, -1]), np.array([5, 5, 5, 5])
     fake = {f"QA1_3-hop_standard_seed{s}|{k}": v for s in SEEDS for k, v in (("random", np.array([1, 2, 5, 5])), ("original", original))}
+    fake["QA1_3-hop_standard_seed42|original"] = np.array([1, 5, 5, 5])  # one coincidence in one seed
     row = analyze_questions([{**fake, "QA1|old": original, "QA1|new": new}])[1].iloc[0]
     assert row["questions_in_group"] == 3 and abs(row["follows_new"] - 2 / 3) < 1e-12 and row["old_answer_all_questions"] == 0.5
+    assert abs(row["new_answer_by_coincidence"] - 1 / 15) < 1e-12 and row["questions_no_answer"] == 1
     print("questions: a small example gives the expected shares")
 
 

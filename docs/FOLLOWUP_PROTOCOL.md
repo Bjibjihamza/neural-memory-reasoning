@@ -1,6 +1,6 @@
 # Follow-up protocol (Lab 12.8B and 12.8C)
 
-**Status: DRAFT, for review by the authors.** Nothing described here has been run. After approval, the status line becomes `Status: FROZEN` in bold with the date, this file and the two scripts are committed, and only then do the commands work.
+**Status: FROZEN on 2026-12-27.** Nothing described here had been run at this moment. The commands work only when this file and the two scripts are committed. The draft is in commit `353ac98`.
 
 Scripts: `experiments/lab12_followup/followup.py` (runs) and `followup_analysis.py` (analysis). Both are written before any follow-up result.
 
@@ -26,6 +26,8 @@ Scripts: `experiments/lab12_followup/followup.py` (runs) and `followup_analysis.
 **Method.** The generator of Lab 08, unchanged, with distractor seeds 101 to 120. Budgets 5, 10, 20 and the matching age-only control. Same eligible questions (eligibility does not depend on the draw). All integrity checks of Lab 09 run on every draw; a failure stops the program. Draw 42 is never part of the average.
 
 **Quantities.** P, H2a, H2b, H3, H4a, H4b, H4c and H5 (H1 uses clean stories only), and the exploratory central observation: age contrast minus content contrast, for the five no-RN configurations that learned their task, at budgets 5, 10 and 20.
+
+**The unit of replication is the training seed.** The 20 draws are tested on the same trained models and the same test questions. They are repeated measurements, **not** new training runs. So the draws are averaged inside each seed first, and every interval and test uses **five** values, never 100. The number of draws with a given label is a description, not a test and not a probability. More draws reduce the uncertainty about the distractors only; they do not reduce the uncertainty about training.
 
 **Analysis**, for each quantity:
 1. Average over the 20 draws inside each training seed, then apply the rules of Lab 09 to these five values (same minimum, seed interval, story interval, Holm). This gives an *averaged label*.
@@ -54,13 +56,18 @@ For age minus content, the label of a draw is "larger in all five seeds"; the av
 
 **Method.** For each of the 1,000 test questions of a task, the question is replaced by the question of another random test example, always with a different text. The story stays the same. Five assignments. Clean stories, normal ages, no distractors.
 
-**Main group.** The rule-based reader answers the new question from the sentences in memory. We use the questions where this *new answer* exists and differs from the *old answer*. Its size, counted without any model:
+**Coinciding answers.** The rule-based reader answers the new question from the sentences in memory. The new answer can be the same place as the old one. Such a question cannot show whether the model used the question, and a simple count of "still gives the old answer" would be too high. We therefore split all questions into three groups, and use only the first for the reading:
+1. **Main group:** the new answer exists and differs from the old answer.
+2. **Same answer:** reported apart, as accuracy.
+3. **No answer** in the story: reported apart.
+
+A model can also give the new answer by chance. As a reference, we count how often the *same model* gives the new answer in the main group when it is asked the **original** question. Size of the main group, counted without any model:
 
 | | QA1 | QA2 | QA3 |
 |---|---|---|---|
 | Questions in the group, range over the five assignments | 534–587 | 325–341 | 212–233 |
 
-**Measures**, averaged over the five assignments, with every seed: share that gives the new answer, share that keeps the old answer, other answers; and, for all 1,000 questions, the share that still gives the old answer.
+**Measures**, averaged over the five assignments, with every seed: in the main group: share that gives the new answer, its coincidence reference, share that keeps the old answer, other answers, share of unchanged predictions, and accuracy on the original questions. The five assignments use the same models, so they are averaged inside each seed. The share of old answers over all questions is given only next to the size of the same-answer group.
 
 **Fixed reading:** *mostly follows the question* if the new answer is given in more than 50% of the group in all five seeds; *mostly ignores the question* if the old answer is kept in more than 50% in all five seeds; otherwise *mixed*.
 
@@ -80,6 +87,8 @@ For age minus content, the label of a draw is "larger in all five seeds"; the av
 2. The sentences keep their order and take a random subset of `n` ages among the `n + b` ages.
 3. An age beyond the memory size becomes the largest age. The memory size is min(50, longest story): 10 in QA1, 50 in QA2 and QA3.
 4. New noise for each question at each epoch. Validation and test use normal ages.
+
+**Paired design.** Each run is the twin of the no-RN run with the same seed: same starting weights, same order of batches, same test questions, same distractors. Only the ages differ. The noise uses a separate generator, so drawing it changes nothing else. The program saves the starting weights (checksum) and the state of the batch generator, and refuses to evaluate a run that is not paired. All comparisons with no-RN and extended-RN are differences **inside a seed**.
 
 **What stays as in Lab 09.** Everything else: 3-hop, same settings, 60 epochs, same starting weights and batch order as no-RN for the same seed, checkpoint with the lowest clean validation loss. Ages use their own generator (training seed + 2000).
 
@@ -123,10 +132,10 @@ We therefore predict: O1 *at least 5 points* on QA2; O2 *yes*, but with a gain m
 ## Limits shared by all parts
 Same test questions as Lab 09, already used several times. One data split. Five training seeds. One kind of easy distractor. Questions and predictions written with knowledge of Labs 09 to 11.
 
-## Tests done before this draft
+## Tests done before the freeze
 `followup.py check` and `followup_analysis.py check`. They give no new test result:
 - the noise has the same age distribution as a direct translation of the released code (40,000 draws, four story lengths);
-- without noise, our loop gives **exactly** the weights of the frozen loop (development seed 1, 2 epochs, three tasks);
+- when the noise is drawn but not used, our loop gives **exactly** the weights of the frozen loop (development seed 1, 2 epochs, three tasks); the noisy run has the same starting weights and batch order;
 - draw 42 gives **exactly** the predictions of Lab 09 (620 arrays);
 - the analysis finds the known values of Lab 09 again when it is given Lab 09 data.
 
@@ -144,9 +153,11 @@ The noise was also trained for 2 epochs with development seed 1 on each task, in
 Times are estimates from Lab 09 training times and from one timed draw (83 seconds for 85 models).
 
 ## Approval
-- [ ] Both authors have read this file
-- [ ] Seeds, quantities, rules and consequences approved
-- [ ] Status changed to frozen, file and scripts committed
+- [x] Seeds, quantities, rules and consequences approved by Bjibji Hamza after reading the draft
+- [x] File and scripts committed before the first run
+- [ ] Reading by the second author: to be confirmed by the authors
+
+**Changes between the draft and the freeze**, requested in the review, before any run: the unit of replication is stated explicitly; the random questions are split into three groups, with a reference for coincidences; the pairing of the original-RN runs is saved and verified by the program. Seeds, quantities and decision rules did not change.
 
 ## Changes after the freeze
 None.

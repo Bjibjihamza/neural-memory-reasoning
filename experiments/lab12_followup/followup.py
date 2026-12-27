@@ -93,6 +93,22 @@ def original_noise_ages(stories, size, generator, pad_id=PAD_ID):
     return ages.masked_fill(torch.arange(slots) >= length, 0)
 
 
+def weights_id(model):
+    return hashlib.sha256(b"".join(v.numpy().tobytes() for v in model.state_dict().values())).hexdigest()
+
+
+def check_pairing(run, checkpoint, data):
+    """The run started from the weights of the no-RN run with the same seed, and saw the batches in the same order."""
+    twin = frozen.make_model({**run, "training": "standard"}, len(data["word2id"]), frozen.model_config(run["model"], load_grid()))
+    shuffle = torch.Generator().manual_seed(run["seed"])
+    loader = DataLoader(torch.arange(len(data["train"])), batch_size=load_grid()["training"]["batch_size"], shuffle=True, generator=shuffle)
+    for _ in checkpoint["history"]:
+        for _ in loader:
+            pass
+    if checkpoint["start_weights"] != weights_id(twin) or not torch.equal(checkpoint["shuffle_state"], shuffle.get_state()):
+        sys.exit(f"{frozen.run_name(run)} is not paired with its no-RN run")
+
+
 def train_one(run, folder, *, data=None, num_epochs=None, noise=original_noise_ages, commit=""):
     """The loop of memn2n.experiment.train_run, with the frozen train_epoch. Only the ages are different."""
     grid = load_grid()
@@ -105,6 +121,7 @@ def train_one(run, folder, *, data=None, num_epochs=None, noise=original_noise_a
     data = data or frozen.load_task(run["task"])
     size = data["train"].tensors[0].shape[1]  # memory size of the released code: min(50, longest story)
     model = frozen.make_model(run, len(data["word2id"]), frozen.model_config(run["model"], grid))
+    start_weights = weights_id(model)
     optimizer = torch.optim.SGD(model.parameters(), lr=settings["learning_rate"], momentum=settings["momentum"],
                                 weight_decay=settings["weight_decay"])
     shuffle = torch.Generator().manual_seed(run["seed"])
@@ -131,6 +148,7 @@ def train_one(run, folder, *, data=None, num_epochs=None, noise=original_noise_a
     finally:
         frozen.random_empty_ages = before
     frozen.save_checkpoint({"run": run, **best, "last_model_state": model.state_dict(), "history": history, "commits": [commit],
+                            "start_weights": start_weights, "shuffle_state": shuffle.get_state(),
                             "seconds": time.perf_counter() - start, "word2id": data["word2id"],
                             "torch": str(torch.__version__)}, done)
     return "completed"
@@ -170,6 +188,7 @@ def evaluate_new(args):
             if frozen.run_status(run, NEW_MODELS)[0] == "failed":
                 rows.append({**run, "status": "failed"})
             else:
+                check_pairing(run, torch.load(NEW_MODELS / f"{frozen.run_name(run)}.pt"), data)
                 rows += frozen.evaluate_run(run, NEW_MODELS, evaluation, data=data,
                                             predictions_folder=PREDICTIONS / "original_rn")
     with open(out, "x", newline="", encoding="utf-8") as file:
@@ -325,12 +344,16 @@ def check(args):
         length = (stories != pad_id).any(dim=-1).sum(dim=1, keepdim=True)
         return (length - 1 - torch.arange(stories.shape[1])).clamp(min=0)
 
+    def drawn_but_not_used(stories, size, generator, pad_id=PAD_ID):
+        original_noise_ages(stories, size, generator)
+        return normal(stories, size, generator)
+
     with tempfile.TemporaryDirectory() as folder:
         for task in TASKS:
             run = {"task": task, "model": "3-hop", "training": "standard", "seed": 1}
             a, b, c = Path(folder) / "a", Path(folder) / "b", Path(folder) / "c"
             frozen.train_run(run, a, num_epochs=2)
-            train_one(run, b, num_epochs=2, noise=normal)
+            train_one(run, b, num_epochs=2, noise=drawn_but_not_used)  # drawing the noise disturbs nothing else
             first, second = (torch.load(f / f"{frozen.run_name(run)}.pt") for f in (a, b))
             assert first["history"] == second["history"]
             assert all(torch.equal(v, second["last_model_state"][k]) for k, v in first["last_model_state"].items())
@@ -338,7 +361,8 @@ def check(args):
             assert train_one(noisy, c, num_epochs=2) == "completed"
             third = torch.load(c / f"{frozen.run_name(noisy)}.pt")
             assert third["history"] != first["history"]
-            print(f"{task}: training loop identical to the frozen one; noisy run finishes, 2 epochs, seed 1")
+            check_pairing(noisy, third, frozen.load_task(task))
+            print(f"{task}: noise drawn but not used: identical to the frozen loop; noisy run: same first weights and batch order")
     # 3. draw 42 repeats Lab 09
     models = load_models(with_new=False)
     start = time.perf_counter()

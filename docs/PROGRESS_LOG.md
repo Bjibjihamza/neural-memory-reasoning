@@ -118,6 +118,14 @@ Neither MemN2N model learns QA2 or QA3 with these settings, so the hop compariso
 **Finding:** Exploratory, validation data: see `experiments/lab10/README.md` (it contains the solution).  
 **Next:** Complete Lab 10.
 
+## 2026-12-27 — Lab 10 finished
+
+**Goal:** Explain why changed ages cost so much on QA2. Exploratory, no training.  
+**Changes:** Lab 10 notebook solved with written interpretations; 10 tables, 4 post-hoc test tables and 9 figures in `experiments/lab10/results/`.  
+**Evidence:** Seven claims about the test questions were committed (`8e702a4`) before the check, which was run once. All seven held. Lab 09 scores are reproduced exactly and its files are unchanged.  
+**Finding:** The age of the supporting fact about the object matters, not the age of sentences in general. Part of the loss stays unexplained, and QA3 is less clear.  
+**Next:** Lab 11.
+
 ---
 
 ## Template for future sessions

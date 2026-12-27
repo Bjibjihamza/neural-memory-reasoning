@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-27  
 **Phase:** 4 — Research experiments  
-**Status:** Labs 01–09 covered. The final experiment is finished: [results](../experiments/lab09/RESULTS.md).
+**Status:** Labs 01–10 covered. The final experiment is finished: [results](../experiments/lab09/RESULTS.md). Exploratory analysis: [Lab 10](../experiments/lab10/README.md).
 
 ## Completed
 - [x] Proposal approved; paper notes written; GitHub repository connected.
@@ -16,9 +16,9 @@
 - [x] All Lab 09 settings approved (ADR-007 to ADR-016) and written in `configs/`.
 - [x] Lab 08: distractors for QA1–QA3 validation stories; generator in `distractors.py`, tested on all of them.
 - [x] Lab 09: hypotheses written, protocol frozen, 85 runs completed, test set evaluated once.
+- [x] Lab 10: exploratory analysis of changed ages, with a post-hoc check on the test questions.
 
 ## Now / next
-- [ ] Complete `notebooks/10_attention_error_analysis.ipynb`: why do changed ages cost so much on QA2? Exploratory; plan and pilot in `experiments/lab10/`.
 - [ ] Labs 11 and 12: final tables, then the report.
 
 ## Outstanding issues

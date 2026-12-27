@@ -60,9 +60,9 @@ Notebook: `02_preprocessing_vocabulary.ipynb`
 
 Research implementation roadmap
 
-9 / 12 labs covered
+10 / 12 labs covered
 
-Labs 01–09 covered. The 85 final runs are finished and the test set was evaluated once: [results](experiments/lab09/RESULTS.md).
+Labs 01–10 covered. The 85 final runs are finished and the test set was evaluated once: [results](experiments/lab09/RESULTS.md).
 
 ## Final project structure
 
@@ -95,6 +95,6 @@ neural-memory-reasoning/
 
 Notebooks 01 to 10 exist. The names of 11 and 12 are proposals.
 
-Our next task is Lab 10 — Attention & Error Analysis: complete the exercises in `10_attention_error_analysis.ipynb`. It is exploratory and trains nothing.
+Our next task is Lab 11 — Results & Statistical Analysis.
 
 We'll continue with the same approach: simple code, clear scientific objectives, and no unnecessary verification cells.

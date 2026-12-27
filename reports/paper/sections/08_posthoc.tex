@@ -1,26 +1,66 @@
 \section{Post-Hoc Analysis: Why Do Ages Matter?}\label{sec:posthoc}
-\plan{Fixed first sentence: all analyses in this section were chosen after the test results and use the same trained models.}
-\filler{50}
-\subsection{The Age of the Anchor in Training}\label{sec:anchor}
+All analyses in this section were chosen after the test results. They use the same trained models, mainly the \hop{3} model, and no model was trained for them. We first explored validation questions and then repeated some analyses on the test questions. This includes seven claims that we had committed before that check (\cref{tab:claims}). All seven held within the limits we had set, but they remain post-hoc: they were formulated after the first test evaluation, for the same models, and with data from the same generator. We report no $p$-values, and we state separately what we observed and which mechanism we propose.
+
+\subsection{The Age of the Anchor}\label{sec:anchor}
 \input{floats/fig09_anchor_ages}
-\plan{\cref{fig:anchorages}. In training, the anchor is never older than age 4. Say that accuracy is still 90\% at age 5 when the anchor was the last sentence.}
-\filler{350}
+\paragraph{Ages in training.}
+Our original count had included all sentences. Here we follow only the \emph{anchor}: the supporting fact about the object, that is, the annotated event in which it was taken or dropped, or the only supporting fact in \QA{1}. In all 27{,}000 training questions of the three tasks, the anchor is never older than age~4 on clean stories (\cref{fig:anchorages}a--c). With 20 distractors, it is older in 62\%, 54\%, and 37\% of the test questions of \QA{1}, \QA{2}, and \QA{3}. Thus, although only 1\% of the \QA{2} sentences receive an age that is new to the model, more than half of the \QA{2} questions have an anchor at an age where no anchor occurred in \noRN{} training.
+
+\paragraph{A step on \QA{2}.}
+We then inserted a gap of one to three empty ages just after the anchor and grouped the \QA{2} test questions by its new age (\cref{fig:anchorages}d). With an anchor at age~4, the mean accuracy is between \res{step.gap3.age4}\% and \res{step.gap2.age4}\%, depending on the gap. At age~5, it is between \res{step.gap1.age5}\% and \res{step.gap3.age5}\%. The drop is located where the training ages of the anchor end. One observation does not fit a rule based on this age alone: with a gap of five, an anchor that was the last sentence also moves to age~5, but accuracy is still \res{step.gap5.age5}\%.
 
 \subsection{One Gap, Two Places}\label{sec:gap}
 \input{floats/fig10_gap}
-\plan{\cref{fig:gap,tab:claims}. The claims were written before the check.}
-\filler{350}
+\paragraph{Design.}
+The groups in \cref{fig:anchorages}d contain different questions, so we also compared the same questions under two changes (\cref{fig:gap}a). A gap of empty ages is placed either just after the anchor or just before it. In both cases, all sentences older than the anchor are shifted by the same amount and all more recent sentences keep their ages. The two conditions therefore differ in the age of exactly one sentence, the anchor. We verified this for every validation question and every gap size.
+
+\paragraph{Observation.}
+On the test questions, a gap of five after the anchor reduces the accuracy of the \noRN{} models to \res{gap.QA1.no.after.5}\%, \res{gap.QA2.no.after.5}\%, and \res{gap.QA3.no.after.5}\% on \QA{1}, \QA{2}, and \QA{3}. The same gap before the anchor leaves it at \res{gap.QA1.no.before.5}\%, \res{gap.QA2.no.before.5}\%, and \res{gap.QA3.no.before.5}\%. The differences are \res{gapdiff.QA1.no.5}, \res{gapdiff.QA2.no.5}, and \res{gapdiff.QA3.no.5}\pp. They are positive in every seed, but on \QA{3} they range from \res{gapdiff.QA3.no.5.min} to \res{gapdiff.QA3.no.5.max}\pp. For these trained models, changing the age of the anchor is thus sufficient to change many answers when the older sentences are already shifted.
+
+With \extRN{} training, the differences at a gap of five are at most \res{gapdiff.QA2.ext.5}\pp{} on average. They do not vanish for larger gaps: at a gap of ten, the difference on \QA{2} is \res{gapdiff.QA2.ext.10}\pp, between \res{gapdiff.QA2.ext.10.min} and \res{gapdiff.QA2.ext.10.max}\pp{} depending on the seed.
+
+\paragraph{Limit.}
+A gap before the anchor also increases its distance from older sentences that could be confused with it. This may help the model, so the differences may overstate the cost of the new anchor age.
 
 \subsection{Learned Scores of the Ages}\label{sec:recency}
 \input{floats/fig11_recency}
-\plan{\cref{fig:recency}. Ages seen but never useful (\QA{1}); the different picture of \QA{3}. Frequency of a position \citep{tao2023frustratingly} against its role for the answer \citep{ko2020look}: moved here from Related Work, with the \QA{1} observation that ages seen in training but never on the supporting fact were more harmful than ages never seen (post-hoc, one task).}
-\filler{350}
+\paragraph{Measure.}
+In hop~1, the attention score of sentence $i$ is the sum of a part that depends on its words and a part $\vect{u}^1\cdot\ageA(\age_i)$ that depends only on its age. Because $\vect{u}^1$ is computed from the question alone, this separation is exact for hop~1. \cref{fig:recency} shows the second part, averaged over the validation questions.
 
-\subsection{One Failure}\label{sec:example}
+\paragraph{\QA{2}: frequency is not the whole explanation.}
+With \noRN{} training, the mean score on \QA{2} falls from \res{score.QA2.no.4} at age~4 to \res{score.QA2.no.5} at age~5, the same place as the drop in accuracy. \citet{tao2023frustratingly} explain weak late positions by the number of updates of their embeddings. This cannot be the only reason here: ages~4 and 5 occur in the same number of \QA{2} training questions, \res{count.QA2.4} of 9{,}000. They differ in their role. The anchor has age~4 in \res{anchorcount.QA2.4} questions and age~5 in none. The score then rises again after about age~8, so a much older sentence can receive a higher age score than an anchor at age 6 to 10.
+
+\paragraph{\QA{1}: seen ages can be worse than unseen ones.}
+On \QA{1}, ages 5 to 9 occur in training, but never for the supporting fact. Their mean score is \res{score.QA1.no.5to9}, while the mean score of ages 10 to 29, which never occur and keep their random initial vectors (\cref{sec:model}), is \res{score.QA1.no.10to29}. Accuracy shows the same order: a gap of five after the anchor is more harmful than a gap of ten (\res{gap.QA1.no.after.5}\% against \res{gap.QA1.no.after.10}\%). If only the number of updates mattered, ages without any update should be the worst.
+
+\paragraph{Proposed mechanism.}
+These observations suggest that \noRN{} training does more than leave some ages untrained. It may teach the model that sentences at certain ages are not the relevant ones, because in training they never were. This is close to the position bias that \citet{ko2020look} describe for models trained on answers in a fixed position. The proposal is consistent with \QA{1} and \QA{2}, but we did not test it directly. A direct test would change the ages at which the anchor occurs in training while keeping the frequency of each age.
+
+\paragraph{\QA{3} looks different.}
+On \QA{3}, the mean score is nearly flat for ages 0 to 3 and falls more gradually, from \res{score.QA3.no.4} at age~4 to \res{score.QA3.no.5} at age~5, and the seeds differ more. The later hops do not follow one common pattern either (\cref{fig:recencyall}).
+
+\subsection{Attention and Errors}\label{sec:example}
 \input{floats/fig12_attention}
-\plan{\cref{fig:attention}, chosen by a rule. Errors keep the person and lose the order (\cref{app:errors}).}
-\filler{250}
+\paragraph{One example.}
+\cref{fig:attention}a,\,b shows a question selected by a fixed rule, not for its clarity. With normal ages, hop~1 reads the anchor, ``John left the football,'' and the answer is correct. In the age-only control, the anchor moves from age 2 to 6, and hop~1 gives 0.85 of its attention to an older event about the same object, ``John got the football there,'' now at age 23. The later hops read John's last movement, and the answer is wrong. \cref{fig:success} shows a counterpart that stays correct.
+
+\paragraph{All questions.}
+The same shift appears on average. In the age-only control at $\budget=20$, the attention of hop~1 on the \QA{2} anchor falls from \res{atttest.0}\% to \res{atttest.20}\% on the test questions. On validation questions, attention on other events about the same object rises from \res{att.QA2.no.0.same}\% to \res{att.QA2.no.20.same}\% (\cref{fig:attention}c, \cref{tab:attention}). When the anchor receives the most attention in hop~1, \res{found.yes}\% of the answers are correct; otherwise, \res{found.no}\% are. This is an association. Attention shows where the model reads and does not prove why it answers as it does.
+
+\paragraph{Types of errors.}
+In the control at $\budget=20$, most wrong answers are places where the person of the anchor has been: \res{err.QA1.same}\% on \QA{1}, \res{err.QA2.same}\% on \QA{2}, and \res{err.QA3.same}\% on \QA{3} (\cref{fig:errors}a). These values need a reference, because many wrong places have this property anyway. As a simple reference, we assume that each of the five wrong locations is equally likely. The shares would then be \res{err.QA1.reference}\%, \res{err.QA2.reference}\%, and \res{err.QA3.reference}\%. This uniform-wrong-location reference is neither a significance test nor an estimate of how these models guess. The observed shares are far above it on \QA{1} and \QA{2}, which is consistent with models that keep the person and select the wrong moment. On \QA{3}, the reference is already high, so the \res{err.QA3.same}\% says little about the kind of error.
 
 \subsection{What This Does Not Explain}\label{sec:unexplained}
-\plan{88\% with a known anchor age on \QA{2}; \QA{3} varies between seeds; the test with only one age table was invalid.}
-\filler{200}
+The age of the anchor does not account for the whole loss. Six findings remain outside this explanation or limit it:
+\begin{itemize}
+  \item \textbf{Familiar anchor ages.} In the control at $\budget=20$, \QA{2} accuracy is \res{newage.QA2.no}\% when the anchor becomes older than age~4, but it also falls to \res{knownage.QA2.no}\% when the anchor keeps an age of 0 to 4 (validation; \cref{fig:errors}b).
+  \item \textbf{Same age, different accuracy.} An anchor at age~5 gives \res{step.gap5.age5}\% after a gap of five but only \res{step.gap1.age5}\% to \res{step.gap3.age5}\% after smaller gaps (\cref{sec:anchor}). These groups contain different questions and differ in the ages of the other sentences, so the age of the anchor alone does not determine accuracy.
+  \item \textbf{Gaps that leave the anchor in place.} A gap of ten before the anchor reduces accuracy from \res{gap.QA2.no.before.0}\% to \res{gap.QA2.no.before.10}\% on \QA{2} and from \res{gap.QA3.no.before.0}\% to \res{gap.QA3.no.before.10}\% on \QA{3} (test).
+  \item \textbf{Errors after a correct first read.} Even when hop~1 reads the anchor most, about 12\% of the \QA{2} answers in the control are wrong.
+  \item \textbf{\QA{3}.} The attention of hop~1 on the anchor falls only from \res{att.QA3.no.0.anchor}\% to \res{att.QA3.no.20.anchor}\% (validation). With \extRN{} training, it is only \res{att.QA3.ext.0.anchor}\% on clean stories, although these models are more accurate, and it \emph{rises} to \res{att.QA3.ext.20.anchor}\% with shifted ages. Reading the anchor in hop~1 is thus not the only successful strategy on this task.
+  \item \textbf{Input and output ages.} We tried to shift the ages only in $\ageA$ or only in $\ageC$ to locate the effect. The test was not valid: it also reduced the \extRN{} models, which resist the joint shift, from \res{onetable.ext.both}\% to \res{onetable.ext.A}\% and \res{onetable.ext.C}\% (\QA{2}, validation). A sentence with two different ages is a new situation for every model.
+\end{itemize}
+
+One further observation concerns P, whose size differs strongly between seeds. On validation questions with 20 distractors, the attention of the last hop on the distractors is \res{ondistractors.s42}\%, \res{ondistractors.s43}\%, \res{ondistractors.s44}\%, \res{ondistractors.s45}\%, and \res{ondistractors.s46}\% for seeds 42 to 46. The seeds with the largest content contrasts (44 and 45) also read the distractors most. With five models, this is only a pattern that a new study could examine.
+
+In summary, we \emph{observed} that the anchor is never older than age~4 in training, that changing its age while all other ages stay fixed changes many answers, and that, on \QA{2}, hop~1 often reads another event about the same object when the ages are shifted. We \emph{propose} that \noRN{} training links the relevance of a sentence to the ages at which the answer was found. This account fits \QA{1} and \QA{2} better than \QA{3}, and it is incomplete for all three.

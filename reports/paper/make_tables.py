@@ -179,6 +179,65 @@ def result_numbers():
     numbers["P.both.low"], numbers["P.both.high"] = number(both.low), number(both.high)
 
 
+def posthoc_numbers():
+    """Numbers for Section 8, from the saved Lab 10 results and checks/posthoc_facts.py."""
+    folder = EXP / "lab10/results"
+
+    def put(key, values):
+        numbers[key], numbers[f"{key}.min"], numbers[f"{key}.max"] = (number(100 * v) for v in (values.mean(), values.min(), values.max()))
+
+    gaps = pd.read_csv(folder / "posthoc_test_interventions.csv")
+    for (task, training, where, amount), part in gaps.groupby(["task", "training", "where", "amount"]):
+        assert len(part) == 5
+        put(f"gap.{task}.{RN_KEY[training]}.{where}.{amount}", part.accuracy)
+    wide = gaps.pivot(index=["task", "training", "amount", "seed"], columns="where", values="accuracy")
+    for (task, training, amount), part in (wide.before - wide.after).groupby(level=[0, 1, 2]):
+        put(f"gapdiff.{task}.{RN_KEY[training]}.{amount}", part)
+    steps = pd.read_csv(folder / "posthoc_test_accuracy_by_anchor_age_qa2.csv")
+    for (gap, age), part in steps.groupby(["gap", "anchor age"]):
+        put(f"step.gap{gap}.age{age}", part.accuracy)
+    known = pd.read_csv(folder / "known_or_new_anchor_age.csv")
+    for (task, training), part in known.groupby(["task", "training"]):
+        put(f"knownage.{task}.{RN_KEY[training]}", part["accuracy, known age"])
+        put(f"newage.{task}.{RN_KEY[training]}", part["accuracy, new age"])
+    scores = pd.read_csv(folder / "recency_curves.csv")
+    scores = scores[scores.hop == 1]
+    for (task, training, age), part in scores[scores.age <= 30].groupby(["task", "training", "age"]):
+        numbers[f"score.{task}.{RN_KEY[training]}.{age}"] = number(part.score.mean())
+    qa1 = scores[(scores.task == "QA1") & (scores.training == "standard")]
+    numbers["score.QA1.no.5to9"], numbers["score.QA1.no.10to29"] = (
+        number(qa1[qa1.age.between(*ages)].score.mean() + 0.0) for ages in ((5, 9), (10, 29)))
+    counts = pd.read_csv(folder / "age_counts.csv")
+    for _, row in counts[counts.age.isin([4, 5])].iterrows():
+        numbers[f"count.{row.task}.{row.age}"], numbers[f"anchorcount.{row.task}.{row.age}"] = f"{row['any sentence']:,}", f"{row.anchor:,}"
+    attention = pd.read_csv(folder / "attention_by_kind.csv")
+    for (task, training, level), part in attention[attention.hop == 1].groupby(["task", "training", "ages of level"]):
+        put(f"att.{task}.{RN_KEY[training]}.{level}.anchor", part.anchor)
+        put(f"att.{task}.{RN_KEY[training]}.{level}.same", part["same object"])
+    test = pd.read_csv(folder / "posthoc_test_attention_qa2.csv")
+    put("atttest.0", test["normal ages"])
+    put("atttest.20", test["ages of level 20"])
+    found = pd.read_csv(folder / "retrieval_qa2.csv")
+    found = found[found.training == "standard"]
+    shifted = found[found.condition == "age shift"]
+    put("found.share", shifted["hop 1 finds anchor"])
+    put("found.yes", shifted["accuracy if found"])
+    put("found.no", shifted["accuracy if not found"])
+    for _, row in found[found.condition == "distractors"].iterrows():
+        numbers[f"ondistractors.s{row.seed}"] = number(100 * row["distractors, hop 3"])
+    errors = pd.read_csv(folder / "errors.csv")
+    errors = errors[errors.training == "standard"]
+    reference = pd.read_csv(HERE / "checks/posthoc_facts.csv").set_index("task")["wrong places where the same person has been"]
+    for task, part in errors.groupby("task"):
+        same = part[part.error == "another place of the same person"]["count"].sum()
+        numbers[f"err.{task}.total"], numbers[f"err.{task}.same"] = f"{part['count'].sum():,}", number(100 * same / part["count"].sum(), 0)
+        numbers[f"err.{task}.reference"] = number(100 * reference[task], 0)
+    tables = pd.read_csv(folder / "one_table_qa2.csv")
+    for (training, ages), part in tables.groupby(["training", "ages"]):
+        name = {"normal ages": "none", "shifted, both tables": "both", "shifted in T_A only": "A", "shifted in T_C only": "C"}[ages]
+        put(f"onetable.{RN_KEY[training]}.{name}", part.accuracy)
+
+
 def parts_table():
     t = pd.read_csv(EXP / "lab11/results/three_hop_parts_by_seed.csv")
     body = []
@@ -263,7 +322,7 @@ def published_table():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for draw in (method_numbers, data_table, setup_table, accuracy_table, hypothesis_table, seeds_table, result_numbers, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
+    for draw in (method_numbers, data_table, setup_table, accuracy_table, hypothesis_table, seeds_table, result_numbers, posthoc_numbers, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
         draw()
     lines = [NOTE + r"% Use: \res{P.mean}. Accuracies in %, differences in pp. Keys of accuracies: acc.TASK.MODEL.no|ext.BUDGET"]
     lines += [rf"\defres{{{key}}}{{{value}}}" for key, value in sorted(numbers.items())]

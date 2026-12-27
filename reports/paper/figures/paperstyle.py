@@ -26,6 +26,7 @@ CONDITIONS = {
     "distractors": {"dashes": (), "filled": True, "label": "distractors added"},
     "age_shift": {"dashes": (3.2, 1.6), "filled": False, "label": "age-only control"},
 }
+HOP3_LIGHT = "#8d7fe0"  # 3-hop extended-RN, only when no-RN is in the same panel
 TRAININGS = {"standard": "no-RN", "random_age": "extended-RN"}
 ATTENTION = LinearSegmentedColormap.from_list("attention", ["#ffffff", "#c9cfda", "#7d889c", "#3d475c", "#141a28"])
 

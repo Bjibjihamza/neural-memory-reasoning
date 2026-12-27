@@ -157,7 +157,7 @@ All are vector files (SVG and PDF). **Use** says if the figure is ready; it does
 - **Distractors:** movements of unrelated people, 0/5/10/20, nested, one draw (seed 42). A rule-based reader checks that the answer never changes.
 - **Age-shift control:** clean story, with the ages that its sentences have in the longer story.
 - **Statistics:** paired differences inside each seed, Student interval, bootstrap over stories, Holm over 9 secondary tests, predicted minimum sizes.
-- **Dates and commits:** protocol frozen at `66c95f6`; runs trained at `a1bee59`; test set opened once after that; Lab 10 claims at `8e702a4` before their check.
+- **Dates and commits:** protocol frozen at `66c95f6`; runs trained at `a1bee59`; first formal test evaluation after that (`8f33316`); Lab 10 claims at `8e702a4` before their check.
 
 ## 6. Limitations
 
@@ -183,6 +183,7 @@ All are vector files (SVG and PDF). **Use** says if the figure is ready; it does
 | L18 | **Standard training is no-RN:** it omits the 10% random noise of the original recipe. We never trained that condition, so the age effect may be smaller with it | F1, H2, H4, any sentence on "MemN2N" |
 | L19 | **No test with a random question.** Kaushik and Lipton (2018) reach 86% on QA2 that way with another memory network. 18% of our QA2 test questions mention only one object | the word "reasoning" |
 | L20 | Extends L2: the seeds change **only the training**. One data split and one set of distractors | all intervals |
+| L21 | **Lab 01 read the test files** to report their sizes and mean lengths, before the protocol. No answer distribution was looked at and no model was run on them before Lab 09. `RESULTS.md` and the protocol say "opened once"; the paper says "first formal test evaluation after the protocol freeze" | the description of the test set |
 
 ## 7. Differences between the proposal and the final work
 The paper should follow the final work and, where useful, say what changed.

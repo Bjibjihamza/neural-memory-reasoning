@@ -23,7 +23,9 @@
 - [x] Story of the paper decided, title unchanged ([inventory](PAPER_INVENTORY.md)).
 - [x] [Paper plan](PAPER_PLAN.md) approved: outline, pages, figures, tables.
 - [x] [Literature review](../research/LITERATURE_REVIEW.md) and scientific positioning approved.
-- [ ] Visual identity: design system and three pilot figures to approve.
+- [x] Visual identity approved: [design system](../reports/paper/figures/DESIGN_SYSTEM.md) and three pilot figures.
+- [x] Final figures approved: 12 for the main text, 8 for the appendix ([inventory](../reports/paper/figures/FIGURES.md)).
+- [ ] LaTeX foundation of the paper, without scientific text, to approve.
 - [ ] Lab 12: the report. **Not started**, on purpose.
 
 ## Outstanding issues

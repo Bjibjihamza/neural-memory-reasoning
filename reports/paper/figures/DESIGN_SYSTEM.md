@@ -77,6 +77,16 @@ Bold capitals are matrices, bold small letters are vectors. We use $\tau$ for ag
 The open marker is larger and behind: when two conditions give the same result, the reader sees a filled marker inside an open one.
 **Seeds:** this overview shows their range. The figures about the primary hypothesis and the contrasts (Figs. 4, 5 and 7) must show **every seed**.
 
+**Added for the final collection:**
+
+| Sign | Meaning | Where |
+|---|---|---|
+| Light indigo `#8d7fe0`, long dashes | 3-hop extended-RN, only when no-RN is in the same panel | recency figures |
+| Open and filled triangle | no-RN and extended-RN, one marker per seed | mitigation figure |
+| Teal, filled diamond, solid line / open diamond, dotted line | gap just after / just before the anchor | gap figures |
+| Gray band | ages of the anchor in no-RN training (0 to 4) | mechanism figures |
+| Short dotted line | predicted minimum effect | hypothesis figures |
+
 ## 6. Panels, legends, axes
 - Panel labels **(a)**, **(b)** above on the left, followed by a short title.
 - Legend without a frame, above the panels, in the order of the models. A direct label is better when there is room.

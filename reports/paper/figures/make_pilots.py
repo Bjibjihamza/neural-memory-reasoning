@@ -2,22 +2,21 @@
 
 python reports/paper/figures/make_pilots.py
 
-Pilot 3 also reads one Lab 09 checkpoint and the generated distractors, which are not in Git.
+make_figures.py draws the final versions with the same functions.
 """
+import json
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-np.linalg.inv(np.eye(2))  # NumPy must start before PyTorch, see experiments/lab09/analyze.py
-
-from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
+from matplotlib.lines import Line2D
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(HERE), str(ROOT / "experiments/lab10")]
+sys.path.insert(0, str(HERE))
 
 import paperstyle as ps  # noqa: E402
 
@@ -39,7 +38,7 @@ def line(ax, *points):
     ax.plot(*zip(*points), color=ps.INK_2, lw=0.8, solid_joinstyle="miter")
 
 
-def architecture():
+def architecture(name="pilot1_architecture", out=OUT):
     fig = ps.new_figure(ps.DOUBLE, 80)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set(xlim=(0, 160), ylim=(-6, 74))
@@ -60,10 +59,10 @@ def architecture():
 
     # memories
     formula = {"fontsize": 8.5, "va": "baseline"}
-    for y, name, letter in ((50.5, "output memory", "C"), (36.5, "input memory", "A")):
+    for y, title, letter in ((50.5, "output memory", "C"), (36.5, "input memory", "A")):
         low = letter == "A" and "m" or "c"
         box(ax, 50, y, 33, 9.6)
-        ax.text(66.5, y + 7.2, name, ha="center", va="center", fontsize=7.5, color=ps.INK_2)
+        ax.text(66.5, y + 7.2, title, ha="center", va="center", fontsize=7.5, color=ps.INK_2)
         ax.text(69.6, y + 2.3, rf"$\mathbf{{{low}}}_i={{\Sigma}}_j\,\mathbf{{{letter}}}x_{{ij}}+$", ha="right", **formula)
         ax.text(70.4, y + 2.3, rf"$\mathbf{{T}}_{letter}(\tau_i)$", ha="left", color=ps.AGE, **formula)
         arrow(ax, (45, y + 4.8), (50, y + 4.8))
@@ -128,7 +127,7 @@ def architecture():
     ax.text(113, 7.6, r"After $K$ hops, two different outputs:", fontsize=7.5, va="center")
     ax.text(113, 2.6, r"$\hat{\mathbf{y}}=\mathrm{softmax}(\mathbf{W}\mathbf{u}^{K+1})$, probabilities", fontsize=7.5, va="center")
     ax.text(113, -2.2, r"$\hat{a}=\mathrm{arg\,max}_w\,\hat{y}_w$, predicted answer", fontsize=7.5, va="center")
-    ps.save(fig, "pilot1_architecture", OUT)
+    ps.save(fig, name, out)
     return fig
 
 
@@ -138,7 +137,7 @@ OFFSET = {"BoW": 0, "1-hop": -0.45, "2-hop": -0.45, "3-hop": 0.45}  # sentences,
 FACTS = {"QA1": "one supporting fact", "QA2": "two supporting facts", "QA3": "three supporting facts"}
 
 
-def accuracy():
+def accuracy(name="pilot2_accuracy", out=OUT):
     data = pd.read_csv(ROOT / "experiments/lab09/results_test.csv")
     # learning criterion of the frozen protocol: clean TRAINING accuracy of at least 60 %
     converged = pd.read_csv(ROOT / "experiments/lab09/runs.csv").groupby(["task", "training", "model"]).converged
@@ -192,7 +191,7 @@ def accuracy():
              Line2D([], [], color=ps.INK, lw=0.6, label="thin: task not learned")]
     fig.legend(handles=models, loc="upper left", bbox_to_anchor=(0.095, 1.008), ncol=4, columnspacing=1.4, handlelength=2.2)
     fig.legend(handles=conditions + seeds, loc="upper left", bbox_to_anchor=(0.095, 0.968), ncol=4, columnspacing=1.0, handlelength=2.6)
-    ps.save(fig, "pilot2_accuracy", OUT)
+    ps.save(fig, name, out)
     return fig
 
 
@@ -210,45 +209,30 @@ def brackets(ax, data):
 
 
 # ---------------------------------------------------------------- pilot 3: attention
-def attention_example():
-    """Same rule as Lab 10: first validation question with 6 to 10 sentences, right with normal ages, wrong with shifted ages."""
-    import torch
-    from explore import is_correct, load_final_model, prepare, supporting_slots, trace
-    data, model = prepare("QA2"), load_final_model("QA2", "3-hop", "standard", 42)
-    sizes = torch.tensor([len(m["context"]) for m in data["memories"]])
-    failures = ((sizes >= 6) & (sizes <= 10) & is_correct(model, data, data["ages"][0])
-                & ~is_correct(model, data, data["ages"][20])).nonzero().flatten()
-    i = failures[0].item()
-    memory = data["memories"][i]
-    anchor, others = supporting_slots(memory)
-    result = {"index": i, "candidates": len(failures), "sentences": memory["context"], "question": memory["question"],
-              "answer": data["words"][data["answers"][i].item()], "anchor": anchor, "others": others}
-    for level in (0, 20):
-        ages = data["ages"][level][i:i + 1]
-        logits, weights, _ = trace(model, data["stories"][i:i + 1], data["questions"][i:i + 1], ages)
-        n = len(memory["context"])
-        result[level] = {"ages": ages[0, :n].tolist(), "weights": weights[0, :, :n].T.numpy(),
-                         "prediction": data["words"][logits.argmax(dim=-1).item()]}
-    return result
+def attention_example(name="failure"):
+    """Chosen by the rules of Lab 10, written by fig_data.py."""
+    return json.loads((HERE / "data/attention_examples.json").read_text(encoding="utf-8"))[name]
 
 
-def attention():
-    e = attention_example()
+def attention(example="failure", averages=None, name="pilot3_attention", out=OUT):
+    """Two heatmaps of one question, and a third panel drawn by ``averages(ax)``."""
+    e = attention_example(example)
     n = len(e["sentences"])
-    older = next(i for i, s in enumerate(e["sentences"]) if s == "John got the football there.")
+    thing = e["question"].rstrip("?").split()[-1]
+    older = next(i for i, s in enumerate(e["sentences"]) if thing in s and i != e["anchor"])
     fig = ps.new_figure(ps.DOUBLE, 66)
     axes = [fig.add_axes([0.309, 0.155, 0.185, 0.685]), fig.add_axes([0.555, 0.155, 0.185, 0.685])]
     for ax, level, letter, title in zip(axes, (0, 20), "ab", ("Normal ages", "Age-only control, $N=20$")):
-        cell = e[level]
+        cell = e[str(level)]
         for slot in range(n):
             for hop in range(3):
-                p = float(cell["weights"][slot, hop])
+                p = float(cell["weights"][slot][hop])
                 ax.add_patch(Rectangle((hop + 0.02, slot + 0.03), 0.96, 0.94, fc=ps.ATTENTION(p), ec="#d9d9d9", lw=0.4))
                 if p >= 0.05:
                     ax.text(hop + 0.5, slot + 0.53, f"{p:.2f}", ha="center", va="center", fontsize=7.5,
-                            color="white" if p > 0.45 else ps.INK)
+                            color="white" if p > 0.5 else ps.INK)
             ax.text(-0.33, slot + 0.53, str(cell["ages"][slot]), ha="center", va="center", fontsize=8, color=ps.AGE)
-        ax.text(-0.33, -0.42, r"$\tau_i$", ha="center", va="center", fontsize=8.5, color=ps.AGE)
+        ax.text(-0.33, -0.042 * n, r"$\tau_i$", ha="center", va="center", fontsize=8.5, color=ps.AGE)
         ax.set(xlim=(0, 3), ylim=(n, 0), yticks=[], xticks=[0.5, 1.5, 2.5])
         ax.set_xticklabels(["hop 1", "hop 2", "hop 3"], fontsize=8)
         ax.xaxis.tick_top()
@@ -256,7 +240,7 @@ def attention():
         for side in ax.spines.values():
             side.set_visible(False)
         right = cell["prediction"] == e["answer"]
-        ax.text(1.5, n + 0.62, f"answer: {cell['prediction']} ({'correct' if right else 'wrong'})", ha="center",
+        ax.text(1.5, 1.062 * n, f"answer: {cell['prediction']} ({'correct' if right else 'wrong'})", ha="center",
                 va="center", fontsize=8, weight="normal" if right else "bold")
         ps.panel_label(ax, letter, title, x=-0.17, y=1.115)
 
@@ -282,10 +266,16 @@ def attention():
     for x, text, side in ((-0.06, "attention  0", "right"), (1.06, "1", "left")):
         bar.text(x, 0.45, text, ha=side, va="center", fontsize=7.5, transform=bar.transAxes)
 
+    ax = fig.add_axes([0.825, 0.155, 0.17, 0.685])
+    (averages or attention_averages)(ax)
+    ps.save(fig, name, out)
+    return fig, e
+
+
+def attention_averages(ax):
     # mean over all 1,000 validation questions, one line per seed; a question without such a sentence counts as 0
     table = pd.read_csv(ROOT / "experiments/lab10/results/attention_by_kind.csv")
     table = table[(table.task == "QA2") & (table.training == "standard") & (table.hop == 1)]
-    ax = fig.add_axes([0.825, 0.155, 0.17, 0.685])
     for kind, marker, face, name, y in (("anchor", "D", ps.INK, "anchor", 0.80), ("same object", "v", "white", "older event,\nsame object", 0.36)):
         wide = table.pivot(index="seed", columns="ages of level", values=kind)
         for seed in wide.index:
@@ -296,8 +286,6 @@ def attention():
     ax.grid(axis="y")
     ax.set_ylabel("Mean attention, hop 1", labelpad=2)
     ps.panel_label(ax, "c", "All questions", x=-0.36, y=1.115)
-    ps.save(fig, "pilot3_attention", OUT)
-    return fig, e
 
 
 # ---------------------------------------------------------------- style sheet, one column

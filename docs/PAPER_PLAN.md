@@ -1,6 +1,6 @@
 # Paper plan
 
-**Status: narrative, outline, figures and tables approved by the team on 2026-12-27.** No text of the paper is written. No new training or experiment is planned. Next steps, each with its own approval: literature review, scientific positioning, visual identity, then figures and text.
+**Status: narrative, outline, figures and tables approved by the team on 2026-12-27.** No text of the paper is written. No new training or experiment is planned. Also approved the same day: literature review, scientific positioning, visual identity and the 20 final figures. Next: LaTeX foundation, then the text.
 
 **Title (unchanged):** *When Does Neural Memory Fail? Investigating Distractors in Multi-Hop Reasoning*
 
@@ -63,7 +63,7 @@ Question; confound; design (85 runs, frozen protocol, 3 tasks); primary result w
 ---
 
 ## 2. Outline and page budget
-Target: **19.0 pages** of main content, without references and appendices. It is a target, not a strict limit. "Floats" are figures and tables with their captions.
+Target: **19.0 pages** of main content, without references and appendices. It is a target, not a strict limit, and **no scientific evidence is removed only to meet it** (team decision). Fig. 11 may move to the appendix if space becomes an issue, because Fig. A4 contains it. "Floats" are figures and tables with their captions.
 
 | § | Section | Pages | Floats |
 |---|---|---|---|
@@ -74,12 +74,12 @@ Target: **19.0 pages** of main content, without references and appendices. It is
 | 4 | Distractors and the Age-Shift Control | 1.7 | – |
 | 5 | Experimental Protocol | 1.9 | Fig. 3, Table 2 |
 | 6 | Confirmatory Results | 2.6 | Table 3, Figs. 4, 5 |
-| 7 | Exploratory Results: Ages Against Content | 1.5 | Figs. 6, 7 |
-| 8 | Post-Hoc Analysis: Why Do Ages Matter? | 3.0 | Figs. 8, 9, 10, 11 |
+| 7 | Exploratory Results: Ages Against Content | 1.5 | Figs. 6, 7, 8 |
+| 8 | Post-Hoc Analysis: Why Do Ages Matter? | 3.0 | Figs. 9, 10, 11, 12 |
 | 9 | Discussion | 1.4 | Table 4 |
 | 10 | Limitations | 0.8 | – |
 | 11 | Conclusion | 0.4 | – |
-| | **Total** | **19.0** | 11 figures, 4 tables |
+| | **Total** | **19.0** | 12 figures, 4 tables |
 
 About 4 pages are floats and 15 pages are text, so roughly 12,000 words. This is an estimate (about 800 words for a full page); it will be checked with the real template.
 
@@ -112,7 +112,7 @@ Closest work includes Sinha et al. (2022), Kiyono et al. (2021) and Tao et al. (
 - 5.2 Development before the freeze: `H` and the recipe were chosen on validation data [D]. 2-hop was added because 1-hop fails on QA2.
 - 5.3 Hypotheses and predicted minimum effects. **What we already knew** for each: H1 and H4a are confirmations.
 - 5.4 Statistical rules: paired differences, two intervals, Holm, three verdicts.
-- 5.5 The three levels of evidence and their order in time. **Fig. 3**.
+- 5.5 The three levels of evidence and their order in time. **Fig. 3**. Write "first formal test evaluation after the protocol freeze", **not** "the test set was opened once": Lab 01 read the test files to report their sizes (stories, questions, mean number of sentences and of supporting facts). No model was run on them before Lab 09. Frozen content: `66c95f6`; `a1bee59` marks it as frozen.
 
 ### 6 Confirmatory Results (2.6)
 - 6.1 Data checks: 85 of 85 runs, coverage, 13 repeated QA1 questions.
@@ -123,16 +123,16 @@ Closest work includes Sinha et al. (2022), Kiyono et al. (2021) and Tao et al. (
 ### 7 Exploratory Results: Ages Against Content (1.5)
 - 7.1 Curves by level. **Fig. 6**.
 - 7.2 The central observation: age contrast next to content contrast. **Fig. 7**.
-- 7.3 Extended-RN training reduces the loss **and** the variation between seeds.
+- 7.3 Extended-RN training reduces the loss **and** the variation between seeds. **Fig. 8**: its part (b) shows H4a to H4c, which are confirmatory; say it in the text.
 - 7.4 Why 1-hop on QA2 and QA3 says nothing about robustness.
 - 7.5 The turning point: why "only 1% unseen ages" was the wrong count.
 
 ### 8 Post-Hoc Analysis: Why Do Ages Matter? (3.0)
 Opens with a fixed sentence: *"All analyses in this section were chosen after the test results. They use the same trained models."*
-- 8.1 The age of the anchor in training, and the step at age 5. **Fig. 8**.
-- 8.2 The same gap at two places, with the claims written before the check. **Fig. 9**.
-- 8.3 Temporal embeddings: ages seen but never useful (QA1), and the different picture of QA3. Frequency of a position (Tao et al., 2023) against its role for the answer (Ko et al., 2020). **Fig. 10**.
-- 8.4 One example of failure, chosen by a rule. **Fig. 11**. Errors keep the person and lose the order.
+- 8.1 The age of the anchor in training, and the step at age 5. **Fig. 9**. Say that a gap of 5 leaves 90% at age 5 when the anchor was the last sentence: the age alone does not explain everything.
+- 8.2 The same gap at two places, with the claims written before the check. **Fig. 10**.
+- 8.3 Temporal embeddings: ages seen but never useful (QA1), and the different picture of QA3. Frequency of a position (Tao et al., 2023) against its role for the answer (Ko et al., 2020). **Fig. 11**.
+- 8.4 One example of failure, chosen by a rule. **Fig. 12**. Errors keep the person and lose the order.
 - 8.5 What the explanation does not cover: 88% with a known anchor age; QA3 varies between seeds; the test with only one table was invalid.
 
 ### 9 Discussion (1.4)
@@ -154,34 +154,37 @@ Acknowledgments; statement on tools and assistance (course rules); data and code
 ---
 
 ## 3. Figures
-All figures are **redrawn** for the paper from the saved CSV files or as diagrams. The existing figures stay as they are. New files go to `reports/paper/figures/`, with one script per figure.
+**Approved on 2026-12-27: 12 figures in the main text, 8 in the appendix.** Files, data, status and draft captions: [figure inventory](../reports/paper/figures/FIGURES.md). Look: [design system](../reports/paper/figures/DESIGN_SYSTEM.md).
 
 ### Main text
 
-| Fig. | Message, in one sentence | Panels | Width | Data | Mark | Work |
-|---|---|---|---|---|---|---|
-| **1** | Adding a sentence changes content **and** ages | One real QA2 story in three versions: clean, ages only, distractors. Ages in the margin | 1 column | story of the dataset; idea of `fig08b` and `fig08a` | [M] | new drawing |
-| **2** | An age enters the model at two places | (a) one memory read with `A`, `B`, `C`, `T_A`, `T_C`; (b) hops with shared weights and `H`; 1, 2 and 3 hops marked | 2 columns | none | [M] | new drawing, replaces `fig07a` |
-| **3** | What was decided before and after the test set was opened | Time line: development, freeze, 85 runs, test set, post-hoc analysis, claims, check. Colors for C, E, H, D | 2 columns | commits and dates | [M] | new drawing |
-| **4** | Ten predictions: seven supported among nine secondary, P fragile, one refuted, one open | Forest plot with intervals, seeds, predicted minimum and verdict | 2 columns | `hypothesis_table.csv` | [C] | redraw `fig11_hypotheses` |
-| **5** | The size of the primary effect depends on the seeds | (a) the five seeds; (b) intervals, frozen and post-hoc | 1 column | `three_hop_parts_by_seed.csv`, `posthoc_P_*.csv` | [C] + [H] | redraw `fig11_primary_sensitivity` |
-| **6** | Accuracy falls with distractors, and most of the fall is there with ages only | 2 trainings × 3 tasks, every seed | 2 columns | `results_test.csv` | [E] | redraw `fig09_accuracy` |
-| **7** | The age part is larger than the content part in all models that learned the task | Paired bars or dots, two trainings; models that did not learn shown apart, in gray | 2 columns | `effects.csv` | [E], contains P | redraw `fig09_effects` |
-| **8** | The model met the key fact only at ages 0 to 4, and accuracy breaks there | (a) ages of the anchor, training and 20 distractors; (b) accuracy by anchor age, QA2, test | 2 columns | (a) ages counted again in the stories, no model needed (validation); (b) `posthoc_test_accuracy_by_anchor_age_qa2.csv` | [H] | combine `fig10_anchor_ages` and `fig10_anchor_age_step` |
-| **9** | The same gap hurts after the anchor, much less before it | 3 tasks, two trainings, test questions | 2 columns | `posthoc_test_interventions.csv` | [H] | redraw `fig10_gap_test` |
-| **10** | The learned score of an age is not the same on the three tasks | Hop 1 for QA1, QA2, QA3. Shows the surprise of QA1 and the exception of QA3 | 2 columns | `recency_curves.csv` | [H] | new choice of panels |
-| **11** | Hop 1 jumps to an older event about the same object | One story, normal and shifted ages, attention of 3 hops, prediction | 2 columns | rule of Lab 10, seed 42 | [H] | redraw `fig10_example_failure` |
+| Fig. | Message, in one sentence | Width | Mark |
+|---|---|---|---|
+| **1** | Adding a sentence changes content **and** ages; the matched control changes only the ages | 1 column | [M] |
+| **2** | An age enters the model at two places | 2 columns | [M] |
+| **3** | What was decided before and after the first formal test evaluation | 2 columns | [M] |
+| **4** | Ten predictions: P supported; among nine others, seven supported, one not, one open | 2 columns | [C] |
+| **5** | The size of the primary effect depends on the seeds | 1 column | [C] + [H] |
+| **6** | Accuracy falls with distractors, and most of the fall is there with ages only | 2 columns | [E] |
+| **7** | The age contrast is larger than the content contrast in all models that learned the task | 2 columns | [E], contains P |
+| **8** | Extended-RN training removes most of the loss, without a cost on clean stories | 1 column | [C] in (b), [E] in (a) |
+| **9** | The model met the key fact only at ages 0 to 4, and accuracy falls there | 2 columns | [H] |
+| **10** | The same gap hurts after the anchor, much less before it | 2 columns | [H] |
+| **11** | The learned score of an age is not the same on the three tasks | 2 columns | [H] |
+| **12** | Hop 1 jumps to an older event about the same object | 2 columns | [H] |
 
 ### Appendix
 
-| Fig. | Content | Source |
+| Fig. | Content | Mark |
 |---|---|---|
-| A1 | Training curves of the 85 runs | `fig09_training` |
-| A2 | Why word order matters for the baseline | `fig07b_bow_loses_order` |
-| A3 | Distance to the oldest supporting fact, and positions of the distractors | `fig08_support_depth`, `fig08_distractor_positions` |
-| A4 | Recency curves of the three hops, three tasks | `fig10_recency*` |
-| A5 | Validation version of Fig. 9 | `fig10_gap` |
-| A6 | The example that stays correct | `fig10_example_success` |
+| A1 | Training curves of the 85 runs | [M] |
+| A2 | An order-sensitive limitation of the BoW classifier | [M] |
+| A3 | Story length, depth of the supporting facts, positions of the distractors | [M] |
+| A4 | Score by age for the three hops and three tasks | [H] |
+| A5 | Validation version of Fig. 10 | [H] |
+| A6 | An example that stays correct | [H] |
+| A7 | Development: model and recipe choices | [D] |
+| A8 | Types of errors, and accuracy by known or new anchor age | [H] |
 
 **Not used:** the Lab 07 result figures, `fig08_age_shift_control`, `fig_age_shift_diagnostic`, `fig09_dev_accuracy`, the Lab 10 pilot, and the illustration of the proposal. They use other settings or development data.
 
@@ -292,12 +295,12 @@ Target: about 35 references, all read at least in the relevant part. "Checked" m
 - ACL puts a *Limitations* section after the conclusion, outside the page limit. We keep it before the conclusion and count it.
 
 ## 8. Decisions of the team
-Approved on 2026-12-27: 1, 2, 4, and A4 with American spelling (3). **Pending until the authors confirm them:** 5 (author details) and 6 (statement on AI assistance). Open: 7.
+Approved on 2026-12-27: 1, 2 (with 12 figures), 4, and A4 with American spelling (3). **Pending until the authors confirm them:** 5 (author details) and 6 (statement on AI assistance). Open: 7.
 
 | # | Question | Proposal |
 |---|---|---|
 | 1 | Is the story of Section 1 right, with the central claim marked as exploratory? | yes |
-| 2 | 11 figures and 4 tables in the main text? | yes. If it is too much: Fig. 5 or Fig. 10 can move to the appendix |
+| 2 | 12 figures and 4 tables in the main text? | **approved.** If space becomes an issue: Fig. 11 can move to the appendix |
 | 3 | A4 (ACL rule) or US Letter ("American style")? | A4, with American English. Check the course rule |
 | 4 | Full numbers of the hypotheses in the appendix, forest plot in the text? | yes |
 | 5 | Names, order of the authors, affiliation, supervisor | to be given |

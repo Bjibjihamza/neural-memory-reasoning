@@ -1,0 +1,37 @@
+{
+ "story": "QA2-train-554",
+ "question": "Where is the milk?",
+ "answer": "bathroom",
+ "sentences": [
+  "Sandra travelled to the hallway.",
+  "John moved to the bathroom.",
+  "John went back to the hallway.",
+  "Mary grabbed the milk there.",
+  "Sandra travelled to the office.",
+  "Mary moved to the bathroom.",
+  "Sandra moved to the hallway.",
+  "John went back to the garden.",
+  "Daniel grabbed the football there."
+ ],
+ "ids": [
+  "d5",
+  "d3",
+  "1",
+  "2",
+  "d4",
+  "3",
+  "d2",
+  "d1",
+  "4"
+ ],
+ "clean_ids": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "anchor": 3,
+ "others": [
+  5
+ ]
+}

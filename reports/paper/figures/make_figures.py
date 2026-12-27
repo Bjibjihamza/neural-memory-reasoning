@@ -108,7 +108,7 @@ def fig03_pipeline():
         for x, mark in zip(centers, marks):
             ax.plot(x, y, marker="o", ms=4.6, mfc=ps.INK if mark == 1 else "white", mec=ps.INK if mark else ps.RULE, mew=0.7)
             if mark == 0.5:  # Lab 01 counted the stories and sentences of the test files
-                ax.text(x + 2.2, y, "descriptive statistics", fontsize=7.5, va="center", bbox={"fc": "white", "ec": "none", "pad": 0.8})
+                ax.text(x, y - 2.9, "descriptive statistics", fontsize=7.5, ha="center", va="center")
 
     # status of the results
     ax.text(1, 21.3, "Status of\nthe results", fontsize=8, weight="bold", va="center", linespacing=1.05)

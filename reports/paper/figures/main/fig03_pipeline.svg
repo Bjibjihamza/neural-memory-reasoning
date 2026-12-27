@@ -2053,16 +2053,8 @@ z
     </g>
    </g>
    <g id="text_17">
-    <g id="patch_19">
-     <path d="M 93.285236 117.960827 
-L 155.470783 117.960827 
-L 155.470783 108.810827 
-L 93.285236 108.810827 
-z
-" style="fill: #ffffff"/>
-    </g>
     <!-- descriptive statistics -->
-    <g style="fill: #1a1a1a" transform="translate(94.110236 115.260827) scale(0.075 -0.075)">
+    <g style="fill: #1a1a1a" transform="translate(57.606242 123.481299) scale(0.075 -0.075)">
      <use xlink:href="#STIXGeneral-Regular-47"/>
      <use xlink:href="#STIXGeneral-Regular-48" transform="translate(50 0)"/>
      <use xlink:href="#STIXGeneral-Regular-56" transform="translate(94.40625 0)"/>

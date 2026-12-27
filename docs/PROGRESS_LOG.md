@@ -141,6 +141,14 @@ Neither MemN2N model learns QA2 or QA3 with these settings, so the hop compariso
 **Finding:** The primary result is supported but fragile: without seed 44, 45 or 46, its interval includes 0. More seeds are the first need of a future study.  
 **Next:** Inventory for the paper, then its structure, decided together.
 
+## 2026-12-27 — Lab 12.8 and 12.9: follow-up experiments and their integration
+
+**Goal:** Test the main objections of the audit, then revise the paper.  
+**Changes:** 15 runs with the original noise, 20 new distractor draws and random questions, with rules frozen in `f205c18`; results in `experiments/lab12_followup/`. The paper has a new Section 9 and revised claims everywhere.  
+**Evidence:** Follow-up numbers computed twice from the raw predictions. The Lab 09 files and the ten verdicts are unchanged.  
+**Finding:** With the original noise, the age contrast is smaller but persists (QA2: 23.3 to 15.8 points); QA3 is inconclusive. P holds in 16 of 20 draws, the minimum. Clean accuracy overstates what the models can do.  
+**Next:** Review by both authors, then the Zenodo package.
+
 ---
 
 ## Template for future sessions

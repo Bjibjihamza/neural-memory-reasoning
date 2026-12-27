@@ -1,0 +1,31 @@
+% Written by make_tables.py. Do not edit by hand.
+\begin{tabular}{@{}lllrrrrrrrrl@{}}
+\toprule
+ & & & Original & \multicolumn{3}{c}{Gives the new answer} & \multicolumn{2}{c}{Keeps the old answer} & Other & Same-answer & \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Task & Model & Training & question & mean & seeds & chance & mean & seeds & answer & group & Reading \\
+\midrule
+QA1 & \BoW & -- & 31.6 & 34.0 & 33.4--34.8 & 33.4 & 31.2 & 30.0--31.9 & 34.9 & 74.4 & mixed \\
+QA1 & 1-hop & \noRN & 100.0 & 88.0 & 87.9--88.1 & 0.0 & 6.5 & 6.5--6.7 & 5.4 & 92.2 & mostly follows \\
+QA1 & 1-hop & \extRN & 100.0 & 100.0 & 100.0--100.0 & 0.0 & 0.0 & 0.0--0.0 & 0.0 & 100.0 & mostly follows \\
+QA1 & 3-hop & \noRN & 100.0 & 93.5 & 91.9--94.2 & 0.0 & 2.4 & 1.9--3.4 & 4.1 & 95.4 & mostly follows \\
+QA1 & 3-hop & \origRN & 100.0 & 97.5 & 96.9--98.0 & 0.0 & 0.9 & 0.6--1.3 & 1.6 & 99.5 & mostly follows \\
+QA1 & 3-hop & \extRN & 100.0 & 100.0 & 100.0--100.0 & 0.0 & 0.0 & 0.0--0.0 & 0.0 & 100.0 & mostly follows \\
+\midrule
+QA2 & \BoW & -- & 23.3 & 29.4 & 28.9--29.9 & 28.1 & 22.8 & 22.2--23.3 & 47.8 & 40.2 & mixed \\
+QA2 & 1-hop & \noRN & 28.0 & 31.6 & 31.3--31.7 & 32.0 & 27.8 & 26.6--29.8 & 40.6 & 45.0 & mixed \\
+QA2 & 1-hop & \extRN & 27.8 & 30.7 & 30.6--30.9 & 30.6 & 27.0 & 26.0--27.9 & 42.3 & 44.1 & mixed \\
+QA2 & 2-hop & \noRN & 99.5 & 48.6 & 45.6--51.0 & 0.3 & 28.6 & 24.9--31.5 & 22.8 & 74.8 & mixed \\
+QA2 & 2-hop & \extRN & 99.7 & 83.1 & 81.0--84.3 & 0.0 & 7.8 & 6.3--9.9 & 9.1 & 86.2 & mostly follows \\
+QA2 & 3-hop & \noRN & 99.8 & 57.8 & 51.0--70.2 & 0.0 & 24.2 & 13.8--29.2 & 18.1 & 82.5 & mostly follows \\
+QA2 & 3-hop & \origRN & 99.8 & 66.9 & 61.7--71.5 & 0.0 & 16.5 & 14.2--20.2 & 16.6 & 81.8 & mostly follows \\
+QA2 & 3-hop & \extRN & 100.0 & 84.5 & 81.5--87.6 & 0.0 & 7.5 & 6.0--8.5 & 8.0 & 89.5 & mostly follows \\
+\midrule
+QA3 & \BoW & -- & 31.9 & 30.3 & 29.4--31.0 & 18.0 & 17.5 & 17.3--17.7 & 52.2 & 38.7 & mixed \\
+QA3 & 1-hop & \noRN & 39.1 & 25.7 & 25.0--26.3 & 14.0 & 20.4 & 19.8--20.8 & 53.9 & 39.6 & mixed \\
+QA3 & 1-hop & \extRN & 40.4 & 28.7 & 27.6--29.6 & 15.5 & 21.2 & 20.6--21.6 & 50.1 & 43.7 & mixed \\
+QA3 & 3-hop & \noRN & 93.0 & 42.4 & 32.5--47.9 & 1.7 & 21.3 & 19.7--22.8 & 36.3 & 52.3 & mixed \\
+QA3 & 3-hop & \origRN & 92.3 & 42.6 & 30.9--52.4 & 1.7 & 21.0 & 17.5--23.8 & 36.5 & 56.7 & mixed \\
+QA3 & 3-hop & \extRN & 96.3 & 44.2 & 43.2--45.9 & 1.0 & 21.1 & 19.0--22.5 & 34.7 & 58.0 & mixed \\
+\bottomrule
+\end{tabular}

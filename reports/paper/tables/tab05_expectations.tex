@@ -1,4 +1,4 @@
-% Written by hand. Sources of the rows: X1 to X5 in docs/PAPER_INVENTORY.md. The numbers come from numbers.tex.
+% Written by hand. Sources: X1 to X5 in docs/PAPER_INVENTORY.md; the follow-up rows in docs/FOLLOWUP_PROTOCOL.md. The numbers come from numbers.tex.
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{46mm}>{\raggedright\arraybackslash}p{55mm}l@{}}
 \toprule
 Topic & Expected & Found & Status \\
@@ -12,5 +12,9 @@ Hops and robustness (H5) & \hop{2} loses at least 5\pp{} more than \hop{3} on \Q
 Ages never seen & The most harmful ages & On \QA{1}, a gap of 5 after the anchor hurts more than a gap of 10, although it uses ages seen in training & post-hoc \\
 \addlinespace
 One mechanism on every task & The same pattern on \QA{1}, \QA{2}, and \QA{3} & \QA{3} differs in its age scores and its attention, and varies more between seeds & post-hoc \\
+\addlinespace
+Original noise & At least 5\pp{} remain on \QA{2}; the noise helps much less than \extRN & \res{O1.QA2.mean}\pp{} remain [\res{O1.QA2.seed_low}, \res{O1.QA2.seed_high}]; share of the \extRN{} reduction: \res{share.QA1.20}\% on \QA{1}, \res{share.QA2.20}\% on \QA{2}, but \res{share.QA3.20}\% on \QA{3} & follow-up \\
+\addlinespace
+P on new draws & Possibly not, or only partly, stable & Stable, with exactly the required \res{D.P.same} of 20 draws & follow-up \\
 \bottomrule
 \end{tabular}

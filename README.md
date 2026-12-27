@@ -39,6 +39,7 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 | `experiments/lab09/` | Final experiment: commands, results and figures |
 | `experiments/lab10/` | Exploratory analysis: attention, sentence ages, errors |
 | `experiments/lab11/` | Final statistics, tables and figures |
+| `experiments/lab12_followup/` | Follow-up experiments: original random noise, new distractor draws, random questions |
 | `configs/` | Experimental settings (frozen) |
 | `tests/` | Offline fixture and unit tests |
 | `outputs/` | Checkpoints, metrics and figures (ignored by Git) |
@@ -47,7 +48,7 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 ## What exists so far
 
 - **Done:** bAbI exploration, Bag-of-Words baseline, real-data pipeline, 1-hop / 3-hop MemN2N model, tests, notebooks for Labs 01–11, the 85 final runs and their [results](experiments/lab09/RESULTS.md).
-- **In progress:** revision of the report (Lab 12) and follow-up experiments. The report is not ready for submission.
+- **In progress:** review of the revised report (Lab 12), which now includes the [follow-up experiments](experiments/lab12_followup/RESULTS.md). The report is not ready for submission.
 - **Decisions:** see [DECISIONS.md](docs/DECISIONS.md). The protocol was frozen on 2026-12-26, before the final runs.
 
 The bAbI benchmark is publicly available under CC BY 3.0: <https://huggingface.co/datasets/facebook/babi_qa>. Cite the dataset and original paper in all reports. Generated files and downloaded literature should stay outside the normal Git commit history.

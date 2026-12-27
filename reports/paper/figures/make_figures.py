@@ -87,9 +87,9 @@ def fig03_pipeline():
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set(xlim=(0, 160), ylim=(0, 73))
     ax.axis("off")
-    stages = [(20, 22, "Labs 01–06", "data, model,\ntraining loop"), (44.5, 20, "Lab 07", "baselines,\nclean stories"),
-              (67, 23, "Lab 08", "distractors,\nage-only control"), (97, 20, "Lab 09", "85 final runs,\nformal test"),
-              (119.5, 19.5, "Lab 10", "why ages\nmatter"), (141.5, 18, "Lab 11", "statistics,\nsensitivity")]
+    stages = [(18, 18, "Labs 01–06", "data, model,\ntraining loop"), (38, 16.5, "Lab 07", "baselines,\nclean stories"),
+              (56.5, 20.5, "Lab 08", "distractors,\nage-only control"), (82, 18, "Lab 09", "85 final runs,\nformal test"),
+              (102, 16.5, "Lab 10", "why ages\nmatter"), (120.5, 16.5, "Lab 11", "statistics,\nsensitivity"), (142, 17.5, "Lab 12", "original RN,\nnew draws")]
     centers = [x + w / 2 for x, w, *_ in stages]
     for (x, w, name, text), after in zip(stages, stages[1:] + [None]):
         mp.box(ax, x, 53, w, 15.5)
@@ -100,11 +100,11 @@ def fig03_pipeline():
 
     # which questions were used
     ax.text(1, 47.8, "Questions used", fontsize=8, weight="bold", va="center")
-    used = {"training": (1, 1, 1, 1, 1, 0), "validation": (1, 1, 1, 1, 1, 0), "test": (0.5, 0, 0, 1, 1, 1)}
+    used = {"training": (1, 1, 1, 1, 1, 0, 1), "validation": (1, 1, 1, 1, 1, 0, 1), "test": (0.5, 0, 0, 1, 1, 1, 1)}
     for row, (split, marks) in enumerate(used.items()):
         y = 42.4 - 4.7 * row
         ax.text(1, y, split, va="center", fontsize=8)
-        ax.plot([20, 159.5], [y, y], color=ps.GRID, lw=0.5, zorder=0)
+        ax.plot([18, 159.5], [y, y], color=ps.GRID, lw=0.5, zorder=0)
         for x, mark in zip(centers, marks):
             ax.plot(x, y, marker="o", ms=4.6, mfc=ps.INK if mark == 1 else "white", mec=ps.INK if mark else ps.RULE, mew=0.7)
             if mark == 0.5:  # Lab 01 counted the stories and sentences of the test files
@@ -115,18 +115,22 @@ def fig03_pipeline():
     def status(x, w, y, h, text, face="white", color=ps.INK, weight="normal", dashed=False):
         ax.add_patch(Rectangle((x, y), w, h, fc=face, ec=ps.INK_2, lw=0.7, ls=(0, (3, 2)) if dashed else "-"))
         ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=7.5, color=color, weight=weight, linespacing=1.05)
-    status(20, 70, 17.6, 9.4, "development: model and training choices made\non validation questions; no result is claimed", dashed=True)
-    status(97, 20, 22.6, 4.4, "confirmatory", face="#3a3a3a", color="white", weight="bold")
-    status(97, 20, 17.6, 4.4, "exploratory", face="#d5d5d5")
-    status(119.5, 19.5, 17.6, 9.4, "post-hoc", face="white")
-    status(141.5, 18, 22.6, 4.4, "confirmatory", face="#3a3a3a", color="white", weight="bold")
-    status(141.5, 18, 17.6, 4.4, "post-hoc", face="white")
+    status(18, 59, 17.6, 9.4, "development: model and training choices\nmade on validation questions; no claim", dashed=True)
+    status(82, 18, 22.6, 4.4, "confirmatory", face="#3a3a3a", color="white", weight="bold")
+    status(82, 18, 17.6, 4.4, "exploratory", face="#d5d5d5")
+    status(102, 16.5, 17.6, 9.4, "post-hoc")
+    status(120.5, 16.5, 22.6, 4.4, "confirmatory", face="#3a3a3a", color="white", weight="bold")
+    status(120.5, 16.5, 17.6, 4.4, "post-hoc")
+    status(142, 17.5, 22.6, 4.4, "follow-up", face="#8f8f8f", color="white", weight="bold")
+    status(142, 17.5, 17.6, 4.4, "post-hoc")
 
     # events
-    ax.plot([93.5, 93.5], [13.6, 71.5], color=ps.INK, lw=1.3)
-    ax.text(95.5, 9.6, "protocol frozen:\nhypotheses, minimum\neffects, rules", ha="right", va="top", fontsize=7.5, linespacing=1.05)
-    ax.text(95.5, 11.3, "66c95f6, a1bee59", ha="right", va="center", fontsize=7.5, color=ps.INK_2)
-    for x, commit, text in ((107.3, "8f33316", "first formal test\nevaluation after\nprotocol freeze"), (129.2, "8e702a4", "7 claims written,\nthen one check on\ntest questions"), (150.5, "a6c78c8", "same verdicts\ncomputed again")):
+    for x in (79.5, 139.5):
+        ax.plot([x, x], [13.6, 71.5], color=ps.INK, lw=1.3)
+    ax.text(80, 9.6, "protocol frozen:\nhypotheses, minimum\neffects, rules", ha="right", va="top", fontsize=7.5, linespacing=1.05)
+    ax.text(80, 11.3, "66c95f6, a1bee59", ha="right", va="center", fontsize=7.5, color=ps.INK_2)
+    for x, commit, text in ((91, "8f33316", "first formal\ntest after the\nfreeze"), (110.25, "8e702a4", "7 claims, then\none check on\ntest questions"),
+                            (128.75, "a6c78c8", "same verdicts\ncomputed\nagain"), (150.75, "f205c18", "follow-up rules\nfrozen before\nthe runs")):
         ax.plot([x, x], [13.0, 17.6], color=ps.INK_2, lw=0.7)
         ax.text(x, 11.3, commit, ha="center", va="center", fontsize=7.5, color=ps.INK_2)
         ax.text(x, 9.6, text, ha="center", va="top", fontsize=7.5, linespacing=1.05)
@@ -423,6 +427,165 @@ def fig11_recency():
 
 def fig12_attention():
     return mp.attention("failure", None, "fig12_attention", MAIN)[0]
+
+
+# ---------------------------------------------------------------- follow-up experiments (Lab 12.8)
+FOLLOW = mp.ROOT / "experiments/lab12_followup"
+THREE = {"standard": ("no-RN", "white"), "original_rn": ("original RN", ps.HOP3_LIGHT), "random_age": ("extended-RN", HOP3)}  # darker fill = more noise
+LEARNED = [("QA1", "1-hop"), ("QA1", "3-hop"), ("QA2", "2-hop"), ("QA2", "3-hop"), ("QA3", "3-hop")]
+PLAIN = {"fc": "white", "ec": "none", "pad": 0.5}
+
+
+def three_trainings():
+    old = pd.read_csv(LAB09 / "results_test.csv").query("model == '3-hop'")
+    return pd.concat([old, pd.read_csv(FOLLOW / "results_original_rn.csv")])
+
+
+def three_keys(**look):
+    return [Line2D([], [], color=HOP3, marker="^", ms=4.6, mfc=fill, mec=HOP3, mew=0.8, label=name, **look) for name, fill in THREE.values()]
+
+
+def model_label(ax, y, task, model, x=-0.03):
+    look = ps.MODELS[model]
+    ax.text(x - 0.035, y, f"{task}  {model}", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8)
+    ax.plot(x, y, transform=ax.get_yaxis_transform(), marker=look["marker"], ms=4.4, color=look["color"], clip_on=False)
+
+
+def fig13_original_rn():
+    data = three_trainings()
+    fig = ps.new_figure(ps.DOUBLE, 109)
+    axes = fig.subplots(2, 3, gridspec_kw={"left": 0.105, "right": 0.99, "bottom": 0.09, "top": 0.89, "wspace": 0.08, "hspace": 0.62, "height_ratios": [1.05, 1]})
+    for col, task in enumerate(TASKS):
+        ax = axes[0, col]
+        wide = {t: data[(data.task == task) & (data.training == t)].pivot(index=["condition", "level"], columns="seed", values="accuracy") for t in THREE}
+        for training, (_, fill) in THREE.items():
+            runs = wide[training].loc["distractors"].T
+            range_bars(ax, runs.columns, runs, HOP3)
+            ax.plot(runs.columns, runs.mean(), color=HOP3, lw=1.1, marker="^", ms=4.8, mfc=fill, mec=HOP3, mew=0.8, zorder=4)
+        ax.set(xlim=(-0.9, 20.9), ylim=(0, 1.04), xticks=[0, 5, 10, 20], yticks=np.arange(0, 1.1, 0.25), xlabel="Distractor budget $N$")
+        ax.grid(axis="y")
+        ax.tick_params(labelleft=col == 0)
+        ps.panel_label(ax, "abc"[col], task)
+        ax = axes[1, col]
+        for y, training in enumerate(THREE):
+            w = wide[training].loc
+            age = 100 * (w["distractors", 0] - w["age_shift", 20])
+            content = 100 * (w["age_shift", 20] - w["distractors", 20])
+            for v, dy, color, hatch in ((age, -0.2, ps.AGE, None), (content, 0.2, ps.CONTENT, "//////")):
+                ax.barh(y + dy, v.mean(), height=0.34, fc="white" if hatch else color, ec=color, hatch=hatch, lw=0.7, zorder=2)
+                ax.plot(v.to_numpy(), y + dy + np.linspace(-0.1, 0.1, 5), ls="", marker="o", ms=2.7, mfc="white", mec=ps.INK, mew=0.6, zorder=4)
+                ax.text(max(v.max(), 0) + 1, y + dy, f"{v.mean():.1f}", va="center", fontsize=7.5, zorder=3, bbox=PLAIN)
+        ax.axvline(0, color=ps.INK, lw=0.7, zorder=3)
+        ax.axvline(5, color=ps.INK, lw=0.9, dashes=(1.6, 1.0), zorder=1)
+        ax.set(xlim=(-2, 38), ylim=(2.5, -0.5), yticks=range(3), xticks=[0, 5, 10, 20, 30], xlabel="Loss of accuracy at $N=20$ (pp)")
+        ax.set_yticklabels([name for name, _ in THREE.values()] if col == 0 else [], fontsize=8)
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        ax.grid(axis="x")
+        ps.panel_label(ax, "def"[col], task)
+    axes[0, 0].set_ylabel("Test accuracy, 3-hop")
+    fig.legend(handles=three_keys(lw=1.1), loc="upper center", bbox_to_anchor=(0.55, 1.01), ncol=3, columnspacing=2, handlelength=2.2)
+    keys = [Patch(fc=ps.AGE, ec=ps.AGE, label="age contrast"), Patch(fc="white", ec=ps.CONTENT, hatch="//////", label="content contrast"),
+            Line2D([], [], ls="", marker="o", ms=2.7, mfc="white", mec=ps.INK, mew=0.6, label="one seed"), Line2D([], [], color=ps.INK, lw=0.9, dashes=(1.6, 1.0), label="5 pp")]
+    fig.legend(handles=keys, loc="center", bbox_to_anchor=(0.55, 0.462), ncol=4, columnspacing=2, handlelength=1.8)
+    ps.save(fig, "fig13_original_rn", MAIN)
+    return fig
+
+
+def fig14_draws():
+    table, each = pd.read_csv(FOLLOW / "draws.csv").set_index("quantity"), pd.read_csv(FOLLOW / "draws_each.csv")
+    fig = ps.new_figure(ps.DOUBLE, 98)
+    left, right = fig.subplots(1, 2, gridspec_kw={"left": 0.055, "right": 0.99, "bottom": 0.1, "top": 0.86, "wspace": 0.36, "width_ratios": [1.2, 1]})
+    names = [n for n in NAMES if not n.startswith("H1")]
+    for y, name in enumerate(names):
+        r = table.loc[name]
+        left.plot([100 * r["minimum"]] * 2, [y - 0.38, y + 0.38], color=ps.INK, lw=1.1, dashes=(1.6, 1.0), zorder=1)
+        left.plot(100 * each[each.quantity == name]["mean"].to_numpy(), [y + 0.25] * 20, ls="", marker="|", ms=4.5, color=ps.INK_2, mew=0.6, zorder=3)
+        left.plot([100 * r.seed_low, 100 * r.seed_high], [y, y], color=ps.INK, lw=1.1, marker="|", ms=5, mew=1.0, zorder=2)
+        left.plot(100 * r["mean"], y, marker="D", ms=4, color=ps.INK, zorder=4)
+        left.plot(100 * r.lab09_mean, y - 0.25, marker="o", ms=3.4, mfc="white", mec=ps.INK, mew=0.8, ls="", zorder=4)
+        left.text(41.5, y, f"{r.draws_with_lab09_label:.0f}/20", va="center", ha="center", fontsize=7.5, weight="bold" if name == "P" else "normal")
+    left.text(41.5, -0.82, "draws with\nsame label", fontsize=7.5, va="center", ha="center", linespacing=0.95)
+    left.axvline(0, color=ps.INK, lw=0.7)
+    left.set(xlim=(-3, 46), ylim=(7.6, -1.15), yticks=range(8), xticks=range(0, 36, 10), xlabel="Difference (pp)")
+    left.set_yticklabels(names, fontsize=8, weight="bold")
+    for y, (task, model) in enumerate(LEARNED):
+        model_label(right, y, task, model)
+        for n, dy in ((5, -0.27), (10, 0), (20, 0.27)):
+            r = table.loc[f"age-content {task} {model} N={n}"]
+            right.plot([100 * r.draw_mean_min, 100 * r.draw_mean_max], [y + dy] * 2, color="#c4c4c4", lw=5, solid_capstyle="butt", zorder=1)
+            right.plot([100 * r.seed_low, 100 * r.seed_high], [y + dy] * 2, color=ps.INK, lw=1.1, zorder=2)
+            right.plot(100 * r["mean"], y + dy, marker="D", ms=3.4, color=ps.INK, zorder=3)
+            right.text(100 * max(r.draw_mean_max, r.seed_high) + 0.8, y + dy, f"$N={n}$", fontsize=7.5, va="center")
+    right.axvline(0, color=ps.INK, lw=0.7)
+    right.set(xlim=(-1, 36), ylim=(4.55, -0.65), yticks=[], xlabel="Age contrast − content contrast (pp), no-RN")
+    for ax, letter, title in ((left, "a", "Quantities of the hypotheses"), (right, "b", "Ages against content")):
+        ax.grid(axis="x")
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        ps.panel_label(ax, letter, title, y=1.0)
+    keys = [Line2D([], [], marker="D", ms=4, color=ps.INK, lw=1.1, label="mean of 20 draws, 95% over seeds"), Line2D([], [], ls="", marker="|", ms=5, color=ps.INK_2, label="one new draw"),
+            Patch(fc="#c4c4c4", label="range of draws"), Line2D([], [], ls="", marker="o", ms=3.4, mfc="white", mec=ps.INK, mew=0.8, label="original draw"),
+            Line2D([], [], color=ps.INK, lw=1.1, dashes=(1.6, 1.0), label="minimum")]
+    fig.legend(handles=keys, loc="upper center", bbox_to_anchor=(0.52, 1.01), ncol=5, columnspacing=1.3, handlelength=1.6, handletextpad=0.5)
+    ps.save(fig, "fig14_draws", MAIN)
+    return fig
+
+
+def fig15_questions():
+    each = pd.read_csv(FOLLOW / "questions_each_seed.csv")
+    order = [("BoW", "standard"), ("1-hop", "standard"), ("1-hop", "random_age"), ("2-hop", "standard"), ("2-hop", "random_age"),
+             ("3-hop", "standard"), ("3-hop", "original_rn"), ("3-hop", "random_age")]
+    fig = ps.new_figure(ps.DOUBLE, 74)
+    axes = fig.subplots(1, 3, sharey=True, gridspec_kw={"left": 0.17, "right": 0.99, "bottom": 0.135, "top": 0.85, "wspace": 0.08})
+    for ax, task, letter in zip(axes, TASKS, "abc"):
+        for y, (model, training) in enumerate(order):
+            if ax is axes[0]:
+                look = ps.MODELS[model]
+                ax.text(-0.1, y, model if model == "BoW" else f"{model}, {THREE[training][0]}", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8)
+                ax.plot(-0.055, y, transform=ax.get_yaxis_transform(), marker=look["marker"], ms=4.4, color=look["color"], clip_on=False)
+            runs = each[(each.task == task) & (each.model == model) & (each.training == training)]
+            if runs.empty:
+                ax.text(50, y, "not trained", ha="center", va="center", fontsize=7.5, color=ps.INK_2, style="italic", bbox=PLAIN)
+                continue
+            for column, dy, face in (("follows_new", -0.15, ps.INK), ("keeps_old", 0.18, "white")):
+                v = 100 * runs[column]
+                ax.plot([v.min(), v.max()], [y + dy] * 2, color=ps.INK_2, lw=1.1, zorder=2)
+                ax.plot(v.mean(), y + dy, marker="D", ms=3.8, mfc=face, mec=ps.INK, mew=0.8, zorder=3)
+            ax.plot(100 * runs.new_answer_by_coincidence.mean(), y - 0.15, marker="|", ms=8, color=ps.INK_2, mew=1.2, zorder=4)
+        ax.axvline(50, color=ps.INK, lw=0.9, dashes=(1.6, 1.0), zorder=1)
+        ax.set(xlim=(-3, 103), ylim=(7.6, -0.6), yticks=[], xticks=[0, 25, 50, 75, 100], xlabel="Share of the main group (%)")
+        ax.spines["left"].set_visible(False)
+        ax.grid(axis="x")
+        ps.panel_label(ax, letter, task, y=1.0)
+    keys = [Line2D([], [], color=ps.INK_2, marker="D", ms=3.8, mfc=ps.INK, mec=ps.INK, lw=1.1, label="gives the new answer"), Line2D([], [], color=ps.INK_2, marker="D", ms=3.8, mfc="white", mec=ps.INK, lw=1.1, label="keeps the old answer"),
+            Line2D([], [], ls="", marker="|", ms=8, mew=1.2, color=ps.INK_2, label="new answer by coincidence"), Line2D([], [], color=ps.INK, lw=0.9, dashes=(1.6, 1.0), label="50%")]
+    fig.legend(handles=keys, loc="upper center", bbox_to_anchor=(0.56, 1.02), ncol=4, columnspacing=1.6, handlelength=1.8)
+    ps.save(fig, "fig15_questions", MAIN)
+    return fig
+
+
+def fig16_anchor_followup():
+    table = pd.read_csv(FOLLOW / "unplanned_by_anchor_age.csv").query("model == '3-hop'")
+    fig = ps.new_figure(ps.DOUBLE, 62)
+    axes = fig.subplots(1, 4, sharey=True, gridspec_kw={"left": 0.08, "right": 0.99, "bottom": 0.17, "top": 0.83, "wspace": 0.1})
+    panels = [("age-only control, N=20", t, f"{t}, age-only") for t in TASKS] + [("random question, main group", "QA2", "QA2, new question")]
+    for ax, (analysis, task, title), letter in zip(axes, panels, "abcd"):
+        for i, (training, (_, fill)) in enumerate(THREE.items()):
+            part = table[(table.analysis == analysis) & (table.task == task) & (table.training == training)]
+            wide = part.pivot(index="seed", columns="anchor_age", values="accuracy")[["0-4", "5-7", "8+"]]
+            x = np.arange(3) + (i - 1) * 0.2
+            range_bars(ax, x, wide, HOP3)
+            ax.plot(x, wide.mean(), color=HOP3, lw=0.8, marker="^", ms=4.8, mfc=fill, mec=HOP3, mew=0.8, zorder=4)
+        ax.set(xlim=(-0.5, 2.5), ylim=(0, 1.04), xticks=range(3), yticks=np.arange(0, 1.1, 0.25), xlabel=r"Age of the anchor, $\tau$")
+        ax.set_xticklabels(["0–4", "5–7", "8+"])
+        ax.grid(axis="y")
+        ps.panel_label(ax, letter, title)
+    axes[0].set_ylabel("Test accuracy, 3-hop")
+    fig.legend(handles=three_keys(lw=0.8) + [Line2D([], [], color=HOP3, ls="", marker="|", ms=7, mew=0.7, label="range of seeds")],
+               loc="upper center", bbox_to_anchor=(0.54, 1.02), ncol=4, columnspacing=2, handlelength=2.2)
+    ps.save(fig, "fig16_anchor_followup", MAIN)
+    return fig
 
 
 # ================================================================ appendix

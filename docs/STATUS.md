@@ -1,8 +1,8 @@
 # Status — single source of truth
 
 **Last updated:** 2026-12-27  
-**Phase:** 4 — Research experiments  
-**Status:** Labs 01–11 covered. The final experiment is finished: [results](../experiments/lab09/RESULTS.md). Exploratory analysis: [Lab 10](../experiments/lab10/README.md).
+**Phase:** 5 — Paper  
+**Status:** Labs 01–11 covered. Lab 12: draft, audit, [follow-up experiments](../experiments/lab12_followup/RESULTS.md) and their integration are done; the revised paper waits for review and is not submission-ready. The final experiment is finished: [results](../experiments/lab09/RESULTS.md). Exploratory analysis: [Lab 10](../experiments/lab10/README.md).
 
 ## Completed
 - [x] Proposal approved; paper notes written; GitHub repository connected.
@@ -26,11 +26,15 @@
 - [x] Visual identity approved: [design system](../reports/paper/figures/DESIGN_SYSTEM.md) and three pilot figures.
 - [x] Final figures approved: 12 for the main text, 8 for the appendix ([inventory](../reports/paper/figures/FIGURES.md)).
 - [x] LaTeX foundation of the paper, approved.
-- [ ] Lab 12: the text of the paper, in approved batches ([plan](PAPER_PLAN.md), Section 6). First: 12.6A, Introduction and Related Work.
+- [x] Lab 12.6: complete draft of the paper, in approved batches ([plan](PAPER_PLAN.md), Section 6).
+- [x] Lab 12.7: [audit](PAPER_AUDIT.md). Lab 12.8: corrections and three follow-up experiments ([protocol](FOLLOWUP_PROTOCOL.md), [results](../experiments/lab12_followup/RESULTS.md)).
+- [ ] Lab 12.9: follow-up results integrated in the paper; waiting for review.
+- [ ] Zenodo package ([plan](ARTIFACT_PLAN.md)), after the review. Not to be published yet.
 
 ## Outstanding issues
 - **The test set is open.** Every new analysis of it is exploratory. The frozen method and the verdicts do not change.
 - Checkpoints, predictions and attention weights are not in Git. A verified backup is on drive D of Hamza's computer (`lab09-final-backup-2026-12-27.zip`, SHA-256 `e27f271f…fe1123`). A copy outside this computer is still missing.
+- **Waiting for the authors:** author details, acknowledgments, AI-assistance statement, public code link, licenses, and the second author's reading of the follow-up protocol.
 - **1-hop fails on clean QA2 and QA3 (about 40%)**, so it cannot be compared with 3-hop for robustness there. 2-hop is added on QA2 only (ADR-017); on QA3 the question stays open.
 - **QA2 and QA3 are not learned with the settings used in the labs.** On clean validation data, `H` with the paper's SGD recipe solves this for 3 hops (10 of 10 runs on each task). These settings are approved for Lab 09 (ADR-013, ADR-014, ADR-016).
 - The default `python` on Hamza's machine is 3.13, which the project does not support. Use the conda environment `cenv` (3.12). It has a CPU-only PyTorch and no `pytest`.

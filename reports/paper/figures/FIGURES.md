@@ -1,10 +1,10 @@
 # Figures of the paper
 
-**Status: 12 main and 8 appendix figures approved by the team on 2026-12-27.** Written by `make_proof.py`. Captions are edited in [`../floats/`](../floats/), the files that the paper uses.
+**Status: Figures 1 to 12 and A1 to A8 approved by the team on 2026-12-27. Figure 3 (Lab 12 added) and Figures 13 to 16 (follow-up) are waiting for review.** Written by `make_proof.py`. Captions are edited in [`../floats/`](../floats/), the files that the paper uses.
 
 - **Rules of the look:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). **Print proofs, 100% size:** [color](proof_color.pdf), [grayscale](proof_gray.pdf).
 - Each figure exists as PDF, SVG, `_preview.png` and `_gray.png`. Data paths start at `experiments/`, or at this folder for `data/`.
-- No model was trained and no result file was changed. The old figures of the labs are still in place.
+- Drawing trains no model and changes no result file. The old figures of the labs are still in place.
 
 ## Overview
 
@@ -22,6 +22,10 @@
 | 10 | [gap](main/fig10_gap.pdf) | 2 col. | Section 8 | Post-hoc | `lab10/results/posthoc_test_interventions.csv` |
 | 11 | [recency](main/fig11_recency.pdf) | 2 col. | Section 8 | Post-hoc | `lab10/results/recency_curves.csv` |
 | 12 | [attention](main/fig12_attention.pdf) | 2 col. | Section 8 | Post-hoc | (a, b) `data/attention_examples.json`; (c) `lab10/results/attention_by_kind.csv` |
+| 13 | [original_rn](main/fig13_original_rn.pdf) | 2 col. | Section 9 | Follow-up (rules fixed before running), next to Lab 09 values | `lab12_followup/results_original_rn.csv`, `lab09/results_test.csv` |
+| 14 | [draws](main/fig14_draws.pdf) | 2 col. | Section 9 | Follow-up (rules fixed before running) | `lab12_followup/draws.csv`, `draws_each.csv` |
+| 15 | [questions](main/fig15_questions.pdf) | 2 col. | Section 9 | Follow-up (rules fixed before running) | `lab12_followup/questions_each_seed.csv` |
+| 16 | [anchor_followup](main/fig16_anchor_followup.pdf) | 2 col. | Section 9 | Post-hoc, unplanned | `lab12_followup/unplanned_by_anchor_age.csv` |
 | A1 | [training](appendix/figA1_training.pdf) | 2 col. | Appendix | Method | `lab09/training_history.csv` |
 | A2 | [word_order](appendix/figA2_word_order.pdf) | 1 col. | Appendix | Method | None; constructed example |
 | A3 | [data](appendix/figA3_data.pdf) | 2 col. | Appendix | Method | `data/story_statistics.csv`; (b) equals `diagnostics/lab08/lab08_distractor_statistics.csv` |
@@ -43,6 +47,7 @@
 | 09 final runs | 4, 6, 7, 8, A1 |
 | 10 mechanism | 9, 10, 11, 12, A4, A5, A6, A8 |
 | 11 statistics | 4, 5 |
+| 12 follow-up experiments | 13, 14, 15, 16 |
 | all | 3 |
 
 ## Differences with the approved plan
@@ -61,7 +66,7 @@
 |---|---|
 | `python fig_data.py` | writes `data/`; needs the dataset and one checkpoint; already done |
 | `python make_figures.py` | draws all figures from saved tables |
-| `python check_figures.py` | compares 395 drawn numbers with values computed again from the raw test results; looks for cut or overlapping text |
+| `python check_figures.py` | compares 395 drawn numbers with the raw test results, and 221 of Figs. 13 to 15 with the raw predictions of Lab 12; looks for cut or overlapping text |
 | `python check_files.py` | checks size, fonts and vector content of the files |
 | `python make_proof.py` | writes this file and the proofs |
 
@@ -71,7 +76,7 @@
 
 **Figure 2.** MemN2N with sentence ages. (a) One hop. $\mathbf{B}$ is used once, to build $\mathbf{u}^1$ from the question. Each sentence is the sum of its word vectors, without word-position encoding, plus the learned vector of its age (teal). (b) Variants, trained separately; 2-hop on QA2 only. $\hat{\mathbf{y}}$ is the probability distribution over the vocabulary, $\hat a$ its most probable word. The example is the first question of the QA2 test file.
 
-**Figure 3.** The study, from Lab 01 to Lab 11, and the status of its results. Filled circles: questions used at each stage. Lab 01 read the test files only to compute descriptive statistics: numbers of stories and questions, mean numbers of sentences and supporting facts. No model was run on them before Lab 09, the first formal test evaluation after the protocol freeze. Commit 66c95f6 contains the frozen hypotheses, minimum effects, rules and analysis; a1bee59 marks it as frozen and is the version that trained the 85 runs. These are commits in our repository, not a public registration. The post-hoc claims were also committed before their check, but they use test questions and models that were already evaluated.
+**Figure 3.** The study, from Lab 01 to Lab 12, and the status of its results. Filled circles: questions used at each stage. Lab 01 read the test files only to compute descriptive statistics: numbers of stories and questions, mean numbers of sentences and supporting facts. No model was run on them before Lab 09, the first formal test evaluation after the protocol freeze. Commit 66c95f6 contains the frozen hypotheses, minimum effects, rules and analysis; a1bee59 marks it as frozen and is the version that trained the 85 runs. Commit f205c18 contains the rules of the follow-up experiments, written after Lab 11 and before the 15 new runs. These are commits in our repository, not a public registration. The post-hoc claims were also committed before their check, but they use test questions and models that were already evaluated.
 
 **Figure 4.** *Confirmatory, test questions.* The primary hypothesis P and the nine secondary ones, at $N=20$ except H1, for no-RN training except H4. Differences are computed inside each of the 5 seeds. Black: 95% Student interval over seeds. Gray: 95% bootstrap interval over stories. Supported: mean at least the predicted minimum, same direction in the 5 seeds, both intervals without 0 and, for H1 to H5, Holm-corrected $p<0.05$. Not supported: upper limit of the seed interval below the predicted minimum. H1 and H4a confirm effects seen in development.
 
@@ -81,15 +86,23 @@
 
 **Figure 7.** *Exploratory, test questions; the value marked P is confirmatory.* Age and content contrasts at $N=20$, mean and each of the 5 seeds. The two contrasts add up to the total loss by construction and are not independent causal effects. The content contrast is measured at the shifted ages. Below the line: models that did not learn the clean task, whose small losses do not mean robustness.
 
-**Figure 8.** *Confirmatory in (b), hypotheses H4a to H4c; exploratory in (a). Test questions.* Accuracy of 3-hop with no-RN and extended-RN training. Lines join the same seed. Numbers: mean gain. Extended-RN is a stronger form of the random noise of Sukhbaatar et al. (2015), which our no-RN condition leaves out.
+**Figure 8.** *Confirmatory in (b), hypotheses H4a to H4c; exploratory in (a). Test questions.* Accuracy of 3-hop with no-RN and extended-RN training. Lines join the same seed. Numbers: mean gain. Extended-RN is a stronger form of the random noise of Sukhbaatar et al. (2015), which our no-RN condition leaves out; Figure 13 adds that original noise.
 
 **Figure 9.** *Post-hoc exploratory.* (a–c) Age of the anchor supporting fact in the 9,000 training questions of each task and in the test questions with $N=20$. For extended-RN, one random draw of the training procedure. (d) Accuracy by age of the anchor when empty ages are added just after it, 1,000 test questions, mean and range of 5 seeds. Along each line, from left to right, the points contain the same 265, 223, 202, 179 and 131 questions, whose anchor had age 0, 1, 2, 3 and 4 before the change; the numbers are the same for every seed. For gaps of 1 to 3, accuracy falls between ages 4 and 5. With a gap of 5, the anchor at age 5 was the last sentence, and accuracy is still 90%: the age alone does not explain everything. Chosen after the test results, with the same trained models.
 
-**Figure 10.** *Post-hoc exploratory, test questions.* (a) The same gap of empty ages is placed just after or just before the anchor; the sentences do not change. (b–g) Accuracy of 3-hop, mean and range of 5 seeds. With no-RN, the gap costs more when the anchor gets older. On QA1, a gap of 5 costs more than a gap of 10. On QA3, the difference varies between seeds (5 to 21 pp for a gap of 5). Chosen after the test results, with the same trained models.
+**Figure 10.** *Post-hoc exploratory, test questions.* (a) The same gap of empty ages is placed just after or just before the anchor; the sentences do not change. (b–g) Accuracy of 3-hop, mean and range of 5 seeds. With no-RN, accuracy falls more when the anchor gets older. On QA1, it falls more with a gap of 5 than with a gap of 10. On QA3, the difference varies between seeds (5 to 21 pp for a gap of 5). Chosen after the test results, with the same trained models.
 
 **Figure 11.** *Post-hoc exploratory, validation questions.* Part of the attention score of hop 1 that comes from the age alone, $\mathbf{u}^1\cdot\mathbf{T}_A(\tau)$, averaged over questions. 3-hop, 5 seeds. Higher means more attention for the same sentence. Vertical scales differ between panels. On QA1, ages 5 to 9 occur in training but never for the anchor; their no-RN score is lower than that of ages never seen. QA3 varies more between seeds.
 
 **Figure 12.** *Post-hoc exploratory, validation questions.* Attention of the 3-hop no-RN model on QA2. The *anchor* is the supporting fact about the object: the last time it was taken or dropped. (a, b) Seed 42, first of 44 questions with 6 to 10 sentences that become wrong under the age-only control. Values below 0.05 are not printed. (c) Attention of hop 1, summed over the sentences of each kind and then averaged over all 1,000 validation questions; a question without an older event about the object counts as 0. One line per seed. Attention shows where the model reads, not how it reasons.
+
+**Figure 13.** *Follow-up, rules fixed before running; test questions. The no-RN and extended-RN values come from the first evaluation.* The 3-hop model with three kinds of noise in training, original draw of distractors. (a–c) Mean accuracy of 5 seeds; vertical bars: smallest to largest seed. (d--f) Age and content contrasts at $N=20$, mean and each seed. The fixed question was whether both intervals of the original RN age contrast lie above 5 pp: yes on QA1 and QA2, inconclusive on QA3.
+
+**Figure 14.** *Follow-up, rules fixed before running; test questions.* Twenty new draws of distractors for the trained models. The draws are averaged inside each training seed, so every interval has five values. (a) The eight hypotheses that involve distractors. Right: number of new draws that, taken alone, give the original verdict; 16 were required. (b) Difference between the two contrasts for the no-RN configurations that learned their task.
+
+**Figure 15.** *Follow-up, rules fixed before running.* Clean test stories with the question of another example, only where the new answer exists and differs from the original one. Mean of five assignments and 5 seeds; lines: smallest to largest seed. By coincidence: how often the same model gives the new answer when it is asked the original question. More than 50% in every seed was required to say that a model mostly follows the question. The BoW classifier on all tasks and the 1-hop model on QA2 and QA3 did not learn the clean task.
+
+**Figure 16.** *Post-hoc and unplanned, test questions.* Accuracy of the 3-hop model by the age of the anchor. (a–c) Age-only control at $N=20$. (d) New questions on clean QA2 stories with normal ages, main group of Figure 15. Mean and range of 5 seeds. The three groups contain different questions; lines only connect the same training condition.
 
 **Figure A1.** *Training of the 85 final runs.* Clean validation accuracy by epoch, one line per run. Markers: epoch with the lowest clean validation loss, used for all results. In (a), the lines of 1-hop and 3-hop coincide.
 

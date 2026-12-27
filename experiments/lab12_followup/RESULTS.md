@@ -1,6 +1,6 @@
 # Lab 12.8: results of the follow-up experiments
 
-**Status: finished on 2026-12-27. For review. Nothing here is in the manuscript.**
+**Status: finished on 2026-12-27, reviewed by Hamza, and integrated in the manuscript in Lab 12.9 (Section 9 and Appendix G).**
 Label: **follow-up, rules fixed before running** ([protocol](../../docs/FOLLOWUP_PROTOCOL.md), frozen in commit `f205c18` before the first run). Same test questions as Lab 09, so this is **not an independent confirmation**. The ten verdicts of Lab 09 do not change.
 
 All effects are in percentage points (pp). *Age contrast* = clean − age-only. *Content contrast* = age-only − distractors. They are ordered comparisons, not independent causes.
@@ -140,7 +140,7 @@ On QA2, the original noise helps where it adds training examples: anchor ages 5 
 **Panel (d) is useful for the paper's argument.** There, no age was changed by us and no sentence was added. The low accuracy for old anchors also appears with natural ages. The new question is still an unusual input, so this is a second indication, not a proof.
 
 **What this explanation does not cover**
-- QA3: original RN also gains at age 8 and more (66.7 → 79.1%), older than any anchor in its training.
+- QA3: original RN also gains at age 8 and more (66.7 → 79.1%), where almost no anchor occurred in its training (corrected on 2026-12-27: the exact replay finds a few at ages 8 and 9, about 1 in 45,000 presentations; see the protocol, *Changes after the freeze*).
 - QA1: at ages 5–7, original RN gains little (30.0 → 35.2%). Only 1.1% of its training questions have an anchor older than 4, which may be too few.
 - QA1: no-RN is **better** at 8+ (67%) than at 5–7 (30%). "Older is worse" is false.
 - QA2, new questions with a recent anchor: 14 to 20% remain wrong with **every** training. Age does not explain these errors.
@@ -170,7 +170,7 @@ On QA2, the original noise helps where it adds training examples: anchor ages 5 
 ## 7. Limits
 Same test questions as Lab 09, used again. One data split. Five training seeds. One kind of easy distractor. The random-question test uses unusual inputs. Questions and predictions were written with knowledge of Labs 09 to 11. The second author has not yet confirmed reading the protocol.
 
-## 8. What the frozen consequences require in the paper (not done)
+## 8. What the frozen consequences require in the paper (done in Lab 12.9)
 
 | Place | Change |
 |---|---|

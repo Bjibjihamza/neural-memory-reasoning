@@ -1,11 +1,11 @@
 \section{Experimental Protocol}\label{sec:protocol}
 \input{floats/fig03_pipeline}
 \subsection{Design and Training}\label{sec:design}
-With \noRN{} training, we train the \BoW, the \hop{1} model, and the \hop{3} model on each task, and the \hop{2} model on \QA{2}. With \extRN{} training, we train the same \memnn{} models. Each configuration uses the seeds 42 to 46, which gives $10\times5+7\times5=85$ runs. No run is restarted, replaced, or selected.
+With \noRN{} training, we train the \BoW, the \hop{1} model, and the \hop{3} model on each task, and the \hop{2} model on \QA{2}. With \extRN{} training, we train the same \memnn{} models. Each configuration uses the seeds 42 to 46, which gives $10\times5+7\times5=85$ runs. No run is restarted, replaced, or selected. The follow-up experiment of \cref{sec:originalrn} adds 15 runs with \origRN{} training, with the same recipe; they are not part of the hypotheses.
 
 All models use the same recipe (\cref{tab:setup}): stochastic gradient descent without momentum or weight decay on the cross-entropy, summed over the batch. The learning rate is 0.01 for epochs 1--25, 0.005 for epochs 26--50, and 0.0025 for epochs 51--60. Weights are initialized from a normal distribution with standard deviation 0.1, and padding vectors are zero. The seed sets the initial weights and the order of the batches; the random ages of \extRN{} use a separate generator.
 
-After each epoch, we compute the loss on all 1{,}000 clean validation questions with normal ages, in both training conditions. The epoch with the lowest loss is the only one that is tested. Distractors, shifted ages, and test questions never influence this choice. We measure exact-match accuracy: the prediction is correct if $\ahat$ is the annotated answer. A run whose accuracy on the clean \emph{training} questions is below 60\% is marked as not having learned the task. It remains in all tables and means, but a small drop of such a model is not evidence of robustness.
+After each epoch, we compute the loss on all 1{,}000 clean validation questions with normal ages, in every training condition. The epoch with the lowest loss is the only one that is tested. Distractors, shifted ages, and test questions never influence this choice. We measure exact-match accuracy: the prediction is correct if $\ahat$ is the annotated answer. A run whose accuracy on the clean \emph{training} questions is below 60\% is marked as not having learned the task. It remains in all tables and means, but a small drop of such a model is not evidence of robustness.
 
 \input{floats/tab02_setup}
 
@@ -34,7 +34,7 @@ For each hypothesis, we compute the difference $\delta_s$ inside each training s
 \end{itemize}
 \input{floats/tab03_accuracy} % discussed in Section 6.2; placed here so that it appears on the same page
 
-Neither interval includes the variation of the data split or of the distractor draw. We also compute a two-sided paired $t$-test over seeds. P is a single test at the 5\% level. The nine secondary tests are corrected together with the method of \citet{holm1979simple}.
+Neither interval includes the variation of the data split or of the distractor draw (\cref{sec:draws} examines the second). We also compute a two-sided paired $t$-test over seeds. P is a single test at the 5\% level. The nine secondary tests are corrected together with the method of \citet{holm1979simple}.
 
 A hypothesis with predicted minimum $\delta_{\min}$ receives one of three verdicts:
 \begin{description}[leftmargin=1em,itemsep=2pt]
@@ -48,7 +48,7 @@ Two further rules were set in advance. P and H5 would have been declared not int
 
 \subsection{Levels of Evidence}\label{sec:evidence}
 \input{floats/fig04_hypotheses} % discussed in Section 6; placed here so that it appears next to it
-\cref{fig:pipeline} shows the order of the work. ``Lab'' refers to the numbered stages of our project. We distinguish three levels. \emph{Confirmatory} results are the ten hypotheses above, judged by the frozen rules. \emph{Exploratory} results are all other comparisons in the same evaluation, including budgets 5 and 10 and the comparison of $\dage$ with $\dcontent$. \emph{Post-hoc} analyses were chosen after we had seen the test results.
+\cref{fig:pipeline} shows the order of the work. ``Lab'' refers to the numbered stages of our project. We distinguish four levels. \emph{Confirmatory} results are the ten hypotheses above, judged by the frozen rules. \emph{Exploratory} results are all other comparisons in the same evaluation, including budgets 5 and 10 and the comparison of $\dage$ with $\dcontent$. \emph{Post-hoc} analyses were chosen after we had seen the test results. \emph{Follow-up} experiments (\cref{sec:followup}) were also designed after these results, but their questions and rules were fixed before they were run. They answer new questions under fixed rules, and they neither confirm the first results independently nor change a verdict.
 
 The hypotheses, the rules, and the analysis code were committed together before the final runs were trained (commit \texttt{66c95f6}). The next commit (\texttt{a1bee59}) marks the protocol as frozen and is the version that trained them; it changes only status notes. The protocol, the training code, and the analysis code have not changed since. The dates come from our own repository, and no third party registered the protocol.
 

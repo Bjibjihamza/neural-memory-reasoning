@@ -1,0 +1,61 @@
+\section{Follow-Up Experiments}\label{sec:followup}
+\subsection{Status and Fixed Rules}\label{sec:followupstatus}
+The analyses so far left three questions that could weaken our conclusions. Would the age contrast remain with the random noise of the original recipe? Do the results depend on the single draw of distractors? Do the models use the question at all? We ran three follow-up experiments to answer them. Their questions, rules, seeds, and consequences for this paper were written and committed (commit \texttt{f205c18}) before any of their runs. We label them \emph{follow-up, rules fixed before running}.
+
+This label is weaker than \emph{confirmatory}. We wrote the rules after seeing all results of \cref{sec:confirmatory,sec:exploratory,sec:posthoc}, and we use the same test questions, the same data split, and the same training seeds. The follow-up experiments therefore cannot confirm the earlier results independently, and they do not change any of the ten verdicts. One further analysis, in \cref{sec:followupages}, was not planned at all and is post-hoc.
+
+\subsection{Training with the Original Noise}\label{sec:originalrn}
+\input{floats/fig13_original_rn}
+\input{floats/tab04_original_rn}
+\paragraph{Design.}
+We trained the \hop{3} model with \origRN{} (\cref{sec:rn}) on the three tasks with seeds 42 to 46, which gives 15 new runs. Each run has the same initial weights and the same order of training batches as the \noRN{} run with the same seed; the program verified this before the evaluation. Only the ages in training differ. The question about \QA{2} was primary: how large is the age contrast at $\budget=20$? The fixed answers are \emph{at least 5\pp} if both 95\% intervals lie entirely above 5\pp, \emph{below 5\pp} if both lie entirely below, and \emph{inconclusive} otherwise. This is stricter than the rule for P, which compares only the mean with 5\pp. Two secondary questions, corrected together over the three tasks, ask whether the contrast is smaller than with \noRN{} training and whether it is larger than the content contrast.
+
+\paragraph{The age contrast is smaller but persists.}
+All 15 runs were completed. With \origRN{} training, the age contrast on \QA{2} is \res{O1.QA2.mean}\pp{} [\res{O1.QA2.seed_low}, \res{O1.QA2.seed_high}], against \res{age.QA2.3-hop.no.20}\pp{} with \noRN{} training (\cref{fig:originalrn,tab:originalrn}). The answer to the primary question is \textbf{at least 5\pp}. It is the same on \QA{1}, where the contrast is \res{O1.QA1.mean}\pp{} [\res{O1.QA1.seed_low}, \res{O1.QA1.seed_high}] and the noise changes little. On \QA{3}, the contrast is \res{O1.QA3.mean}\pp{} [\res{O1.QA3.seed_low2}, \res{O1.QA3.seed_high}]. Its lower limit is just below 5\pp, so the answer is \textbf{inconclusive}: the contrast is positive in every seed, but its size remains open.
+
+The original noise does reduce the contrast. The mean reduction is \res{O2.QA1.mean}, \res{O2.QA2.mean}, and \res{O2.QA3.mean}\pp{} on \QA{1}, \QA{2}, and \QA{3}. It is present in every seed, both intervals exclude zero, and the corrected $p$-value is \res{O2.QA2.holm} on each task (\cref{tab:originalrnfull}). On all three tasks and in every seed, the age contrast is still larger than the content contrast at $\budget=20$. Clean accuracy does not visibly change.
+
+\paragraph{The benefit depends on the budget.}
+With few distractors, the original noise removes much of the loss on \QA{2} (\cref{tab:originalrnbudgets}). At $\budget=5$, the total drop is \res{total.QA2.3-hop.orig.5}\pp, against \res{total.QA2.3-hop.no.5}\pp{} without noise, and the age contrast falls from \res{age.QA2.3-hop.no.5} to \res{age.QA2.3-hop.orig.5}\pp. At $\budget=20$, the original noise gives \res{share.QA1.20}\%, \res{share.QA2.20}\%, and \res{share.QA3.20}\% of the reduction of the age contrast that \extRN{} training gives on \QA{1}, \QA{2}, and \QA{3}. We had predicted that this gain would be much smaller than with \extRN{} training. That was wrong for \QA{3}.
+
+Two observations limit a simple summary. The content contrast on \QA{2} is almost the same with \origRN{} (\res{content.QA2.3-hop.orig.20}\pp) and \noRN{} training (\res{content.QA2.3-hop.no.20}\pp), and it varies just as widely between seeds, from \res{content.QA2.3-hop.orig.20.min} to \res{content.QA2.3-hop.orig.20.max}\pp. In addition, the ordering of the two contrasts is not universal with \origRN{} training: over the three tasks, three budgets, and five seeds, there is one exception (\QA{2}, seed 44, $\budget=5$), where the content contrast is slightly larger.
+
+\subsection{Twenty New Draws of Distractors}\label{sec:draws}
+\input{floats/fig14_draws}
+\paragraph{Design.}
+We generated 20 new sets of distractors with the same program (seeds 101 to 120) and evaluated all models on them, without training. The draws are repeated measurements of the same models, not new training runs. We therefore averaged them inside each training seed and applied the rules of \cref{sec:statistics} to the five resulting values. A result is called \emph{stable} if this averaged label equals the original verdict and at least 16 of the 20 draws, taken alone, also give it. The number 16 was our choice.
+
+\paragraph{The verdicts are stable, P by the smallest margin.}
+All eight hypotheses that involve distractors keep their label (\cref{fig:draws}a, \cref{tab:draws}). P is supported in exactly \res{D.P.same} of 20 draws, the minimum that our rule accepts. In the four other draws, the mean is below 5\pp{} (\res{D.P.failed.min} to \res{D.P.failed.max}\pp), which makes them inconclusive. With one such draw more, P would have been only partly stable. H3 keeps its label in \res{D.H3.same} draws and H5 in \res{D.H5.same}. The original draw was not extreme for P, but it was favorable for H4a: its \res{H4a.mean}\pp{} is above every new draw (\res{D.H4a.min} to \res{D.H4a.max}\pp).
+
+\paragraph{Training seeds matter more than draws.}
+The size of P is as uncertain as before. Its mean over the 20 draws is \res{D.P.mean}\pp, with a seed interval of [\res{D.P.seed_low}, \res{D.P.seed_high}], and averaging the draws did not make this interval notably narrower. The estimated standard deviation of P is \res{D.P.sd_seed}\pp{} between training seeds and \res{D.P.sd_draw}\pp{} between draws. H5 shows the same pattern: seed 45 favors the \hop{2} model in \res{D.H5.seed45_negative} of the 20 draws, and the averaged interval [\res{D.H5.seed_low}, \res{D.H5.seed_high}] still includes zero. New draws cannot resolve either question; new training runs could. This is not a general rule: H4a varies more between draws (\res{D.H4a.sd_draw}\pp) than between seeds (\res{D.H4a.sd_seed}\pp), and for H3 the two are similar.
+
+\paragraph{The central observation is stable.}
+For the five \noRN{} configurations that learned their task, the age contrast is larger than the content contrast in all five seeds of every draw and at every budget (\cref{fig:draws}b). The mean margin is between \res{D.margin.min} and \res{D.margin.max}\pp. These comparisons share models and questions, and we do not count them as independent successes.
+
+\subsection{Random Questions}\label{sec:randomquestions}
+\input{floats/fig15_questions}
+\paragraph{Design.}
+A model that ignores the question could still answer many bAbI questions \citep{kaushik2018much}. We replaced each test question with the question of another test example and kept the clean story, with five random assignments. The rule-based reader gives the answer to the new question. A new question is informative only if its answer exists and differs from the original one, which holds for 534 to 587 questions on \QA{1}, 325 to 341 on \QA{2}, and 212 to 233 on \QA{3}. We analyze this \emph{main group}. Because a model can give the new answer by chance, we also count how often it gives this answer when it is asked the original question. By our fixed reading, a configuration \emph{mostly follows} the question if it gives the new answer to more than half of the group in every seed, \emph{mostly ignores} it if it keeps the original answer in more than half in every seed, and is \emph{mixed} otherwise.
+
+\paragraph{Results.}
+No configuration mostly ignores the question (\cref{fig:questions}, \cref{tab:questions}). All models that learned \QA{1} mostly follow it: they give the new answer to \res{Q.QA1.1-hop.no.new}\% to \res{Q.QA1.3-hop.ext.new}\% of the group. In the models that learned their task, coincidence explains at most \res{Q.chance.max}\%.
+
+On \QA{2}, the picture is weaker. The \hop{3} \noRN{} model answers \res{Q.QA2.3-hop.no.acc}\% of the original questions of this group correctly, but only \res{Q.QA2.3-hop.no.new}\% of the new ones (\res{Q.QA2.3-hop.no.new.min}\% to \res{Q.QA2.3-hop.no.new.max}\% over seeds), and it keeps the original answer in \res{Q.QA2.3-hop.no.old}\%. The \hop{2} \noRN{} model gives \res{Q.QA2.2-hop.no.new}\% new answers, which is mixed. The share for the \hop{3} model rises to \res{Q.QA2.3-hop.orig.new}\% with \origRN{} and \res{Q.QA2.3-hop.ext.new}\% with \extRN{} training. On \QA{3}, all models are mixed, with \res{Q.QA3.3-hop.no.new}\% to \res{Q.QA3.3-hop.ext.new}\% new answers for the \hop{3} models, whatever their training.
+
+\paragraph{Interpretation.}
+Models that are almost perfect on the clean \QA{2} test set often fail on another question about the same story. High clean accuracy therefore overstates what they can do. This does not show that the models do not reason, nor that they do. The new pairs of story and question are unusual inputs: bAbI asks questions at particular moments, and in \QA{3} many new questions do not fit the story, so that the main group is small and not representative. A failure can come from the question, the story, or the age of the needed fact. Our numbers also differ in kind from the 86\% of \citet{kaushik2018much}, who \emph{trained and tested} their model on random questions.
+
+\subsection{An Unplanned Analysis: The Age of the Needed Fact}\label{sec:followupages}
+\input{floats/fig16_anchor_followup}
+This analysis is \textbf{post-hoc}. We wrote it after seeing the results above, without a decision rule, and it uses only their saved predictions. We grouped the questions by the age of the anchor (\cref{fig:anchorfollowup}, \cref{tab:anchorfollowup}).
+
+\paragraph{Where the original noise helps.}
+The original noise moves the anchor beyond age~4 in only \res{ages.QA1.older}\%, \res{ages.QA2.older}\%, and \res{ages.QA3.older}\% of the training presentations of \QA{1}, \QA{2}, and \QA{3}, almost always to age 5 or 6. In the \QA{2} control, it raises accuracy from \res{U.QA2.no.5-7}\% to \res{U.QA2.orig.5-7}\% when the anchor has an age of 5 to 7, but only from \res{U.QA2.no.8+}\% to \res{U.QA2.orig.8+}\% when it is older. This suggests why the noise helps on \QA{2} with 5 distractors and much less with 20.
+
+\paragraph{Old facts without any added age.}
+The random questions show a similar pattern on clean stories, where every sentence keeps its normal age. When the anchor of the new \QA{2} question has an age of 0 to 4, the \hop{3} \noRN{} model answers \res{UQ.QA2.no.0-4}\% correctly; at ages 5 to 7, it answers \res{UQ.QA2.no.5-7}\%. The latter value is \res{UQ.QA2.orig.5-7}\% with \origRN{} and \res{UQ.QA2.ext.5-7}\% with \extRN{} training. The difficulty with old anchors is thus not limited to ages that we changed. The questions in these groups differ, however, and the new questions remain unusual inputs.
+
+\paragraph{What does not fit.}
+On \QA{3}, the original noise also helps at ages of 8 and more, where it placed almost no anchor in training. On \QA{1}, it helps little at ages 5 to 7 (\res{U.QA1.no.5-7}\% to \res{U.QA1.orig.5-7}\%). For new \QA{2} questions with a recent anchor, about \res{UQ.QA2.wrong.min}\% to \res{UQ.QA2.wrong.max}\% of the answers are wrong with every training condition, so their errors need another explanation. The age of the anchor is one part of the account, not all of it.

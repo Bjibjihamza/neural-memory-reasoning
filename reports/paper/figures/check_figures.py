@@ -77,6 +77,54 @@ def check_values(figs):
     print(f"values: {count + 5} drawn numbers agree with the raw results")
 
 
+def check_followup(figs):
+    """Figures 13 to 16 against the raw predictions, without the CSV files that the figures read."""
+    new, old = mf.mp.ROOT / "outputs/predictions/lab12_followup", mf.mp.ROOT / "outputs/predictions/lab09_final/test"
+    if not new.exists():
+        return print("follow-up figures: raw predictions not on this computer, not checked")
+    count = 0
+
+    def runs(task, training, condition, level):
+        folder = new / "original_rn" if training == "original_rn" else old
+        values = []
+        for seed in mf.SEEDS:
+            with np.load(folder / f"{task}_3-hop_{training}_seed{seed}.npz") as f:
+                values.append((f[f"{condition}_{level}_prediction"] == f["answers"]).mean())
+        return np.array(values)
+
+    for task in mf.TASKS:
+        for training in mf.THREE:
+            contains(figs["fig13"], [runs(task, training, "distractors", n).mean() for n in mf.mp.LEVELS], (task, training))
+            clean, age, full = runs(task, training, "distractors", 0), runs(task, training, "age_shift", 20), runs(task, training, "distractors", 20)
+            contains(figs["fig13"], 100 * (clean - age), (task, training, "age"))
+            contains(figs["fig13"], 100 * (age - full), (task, training, "content"))
+            count += 14
+    draws = [dict(np.load(new / f"draw{d}.npz")) for d in range(101, 121)]
+    right = lambda f, task, model, c, n, s, t="standard": (f[f"{task}_{model}_{t}_seed{s}|{c}|{n}"] == f[f"{task}|answers"]).mean()  # noqa: E731
+    drop = lambda f, s, model: right(f, "QA2", model, "distractors", 0, s) - right(f, "QA2", model, "distractors", 20, s)  # noqa: E731
+    content = lambda f, s: right(f, "QA2", "3-hop", "age_shift", 20, s) - right(f, "QA2", "3-hop", "distractors", 20, s)  # noqa: E731
+    contains(figs["fig14"], [100 * np.mean([content(f, s) for s in mf.SEEDS]) for f in draws], "P, 20 draws")
+    contains(figs["fig14"], [100 * np.mean([drop(f, s, "2-hop") - drop(f, s, "3-hop") for s in mf.SEEDS]) for f in draws], "H5, 20 draws")
+    points = [line.get_xdata()[0] for line in figs["fig14"].axes[1].lines if len(line.get_xdata()) == 1]
+    for task, model in mf.LEARNED:
+        for n in (5, 10, 20):
+            value = np.mean([right(f, task, model, "distractors", 0, s) - 2 * right(f, task, model, "age_shift", n, s) + right(f, task, model, "distractors", n, s) for f in draws for s in mf.SEEDS])
+            assert np.isclose(points, 100 * value).any(), (task, model, n)
+    count += 55
+    questions = [dict(np.load(new / f"questions{q}.npz")) for q in range(201, 206)]
+    for task, ax in zip(mf.TASKS, figs["fig15"].axes):
+        points = [line.get_xdata()[0] for line in ax.lines if len(line.get_xdata()) == 1]
+        for name in {k.split("_seed")[0] for k in questions[0] if k.startswith(task) and k.endswith("|random")}:
+            for target in ("new", "old"):
+                shares = []
+                for f in questions:
+                    group = (f[f"{task}|new"] >= 0) & (f[f"{task}|new"] != f[f"{task}|old"])
+                    shares += [(f[f"{name}_seed{s}|random"] == f[f"{task}|{target}"])[group].mean() for s in mf.SEEDS]
+                assert np.isclose(points, 100 * np.mean(shares)).any(), (name, target)
+                count += 1
+    print(f"follow-up figures: {count} drawn numbers agree with the raw predictions (Figures 13 to 15)")
+
+
 def check_layout(name, fig):
     fig.set_dpi(300)
     fig.canvas.draw()
@@ -106,3 +154,4 @@ if __name__ == "__main__":
     for name, fig in figs.items():
         check_layout(name, fig)
     check_values(figs)
+    check_followup(figs)

@@ -160,4 +160,4 @@ Times are estimates from Lab 09 training times and from one timed draw (83 secon
 **Changes between the draft and the freeze**, requested in the review, before any run: the unit of replication is stated explicitly; the random questions are split into three groups, with a reference for coincidences; the pairing of the original-RN runs is saved and verified by the program. Seeds, quantities and decision rules did not change.
 
 ## Changes after the freeze
-None.
+**2026-12-27, after the results: correction of a background count. No rule, seed, run or answer changes.** The table under "What we expect, and why" gives 5 / 6 / 7 as the oldest anchor age in training with the original noise. Replaying the exact noise of the 15 runs (`reports/paper/checks/followup_facts.py`) gives 5 / 8 / 9. Ages above 6 are very rare: 0.01% (QA2) and 0.04% (QA3) of the training presentations. The share older than age 4 is 1.1% / 4.1% / 4.4% instead of 1.1% / 4.0% / 4.2%. The table above is left as it was frozen.

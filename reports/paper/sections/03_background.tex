@@ -32,7 +32,7 @@ Our implementation follows \citet{sukhbaatar2015end} in the initialization, the 
   \item Sentences are sums of word vectors, without position encoding of the words.
   \item We do not use linear start, a first training phase without the softmax in the hops.
   \item We use the layer-wise weight sharing of the original paper, with the matrix $\matH$. Most of its bAbI results use adjacent sharing instead.
-  \item The reference condition omits random noise (\cref{sec:rn}).
+  \item The reference condition omits random noise (\cref{sec:rn}). We add it in a follow-up experiment (\cref{sec:originalrn}).
   \item We train for 60 epochs instead of 100, with $d=32$ instead of 20.
   \item We train each configuration with five seeds and report all of them. The original study repeats each training ten times and keeps the run with the lowest training error.
 \end{itemize}

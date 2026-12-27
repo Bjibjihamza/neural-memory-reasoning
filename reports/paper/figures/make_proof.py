@@ -22,6 +22,10 @@ FIGURES = [
     ("fig10_gap", 2, "Section 8", "Post-hoc", "`lab10/results/posthoc_test_interventions.csv`"),
     ("fig11_recency", 2, "Section 8", "Post-hoc", "`lab10/results/recency_curves.csv`"),
     ("fig12_attention", 2, "Section 8", "Post-hoc", "(a, b) `data/attention_examples.json`; (c) `lab10/results/attention_by_kind.csv`"),
+    ("fig13_original_rn", 2, "Section 9", "Follow-up (rules fixed before running), next to Lab 09 values", "`lab12_followup/results_original_rn.csv`, `lab09/results_test.csv`"),
+    ("fig14_draws", 2, "Section 9", "Follow-up (rules fixed before running)", "`lab12_followup/draws.csv`, `draws_each.csv`"),
+    ("fig15_questions", 2, "Section 9", "Follow-up (rules fixed before running)", "`lab12_followup/questions_each_seed.csv`"),
+    ("fig16_anchor_followup", 2, "Section 9", "Post-hoc, unplanned", "`lab12_followup/unplanned_by_anchor_age.csv`"),
     ("figA1_training", 2, "Appendix", "Method", "`lab09/training_history.csv`"),
     ("figA2_word_order", 1, "Appendix", "Method", "None; constructed example"),
     ("figA3_data", 2, "Appendix", "Method", "`data/story_statistics.csv`; (b) equals `diagnostics/lab08/lab08_distractor_statistics.csv`"),
@@ -50,7 +54,8 @@ def caption_of(name):
     text = " ".join(re.search(r"\\caption\{(.*)\}\n\s*\\label", text, re.S)[1].split())
     text = re.sub(r"\\cref\{fig:(\w+)\}", lambda m: "Figure~" + NUMBERS[m[1]], text)
     text = re.sub(r"\\hop\{(\d)\}", r"\1-hop", text)
-    for command, plain in ((r"\evidence", r"\textit"), (r"\citet{sukhbaatar2015end}", r"Sukhbaatar et al.\ (2015)"), (r"\noRN", "no-RN"), (r"\extRN", "extended-RN"),
+    text = re.sub(r"\\QA\{(\d)\}", r"QA\1", text)
+    for command, plain in ((r"\evidence", r"\textit"), (r"\citet{sukhbaatar2015end}", r"Sukhbaatar et al.\ (2015)"), (r"\noRN", "no-RN"), (r"\origRN", "original RN"), (r"\extRN", "extended-RN"),
                            (r"\memnn", "MemN2N"), (r"\BoW", "BoW classifier"), (r"\budget", "N"), (r"\age", r"\tau"), (r"\pp", "~pp")):
         text = text.replace(command + "{}", plain).replace(command, plain)
     return text
@@ -91,17 +96,17 @@ def markdown(text):
 
 def write_inventory():
     lines = ["# Figures of the paper", "",
-             "**Status: 12 main and 8 appendix figures approved by the team on 2026-12-27.** Written by `make_proof.py`. Captions are edited in [`../floats/`](../floats/), the files that the paper uses.", "",
+             "**Status: Figures 1 to 12 and A1 to A8 approved by the team on 2026-12-27. Figure 3 (Lab 12 added) and Figures 13 to 16 (follow-up) are waiting for review.** Written by `make_proof.py`. Captions are edited in [`../floats/`](../floats/), the files that the paper uses.", "",
              "- **Rules of the look:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). **Print proofs, 100% size:** [color](proof_color.pdf), [grayscale](proof_gray.pdf).",
              "- Each figure exists as PDF, SVG, `_preview.png` and `_gray.png`. Data paths start at `experiments/`, or at this folder for `data/`.",
-             "- No model was trained and no result file was changed. The old figures of the labs are still in place.", "",
+             "- Drawing trains no model and changes no result file. The old figures of the labs are still in place.", "",
              "## Overview", "", "| Fig. | File | Width | Place | Status | Data |", "|---|---|---|---|---|---|"]
     for name, columns, place, status, data in FIGURES:
         lines.append(f"| {label(name)} | [{name.split('_', 1)[1]}]({folder(name)}/{name}.pdf) | {columns} col. | {place} | {status.replace('--', '–')} | {data.replace('--', '–')} |")
     lines += ["", "## What covers which lab", "", "| Labs | Figures |", "|---|---|",
               "| 01–02 data, vocabulary | A3 (story length) |", "| 03–05 embeddings, attention, MemN2N | 2 |", "| 06 training loop | A1 |",
               "| 07 baselines, and the development that followed | A2, A7 |", "| 08 distractors and age-only control | 1, A3 |",
-              "| 09 final runs | 4, 6, 7, 8, A1 |", "| 10 mechanism | 9, 10, 11, 12, A4, A5, A6, A8 |", "| 11 statistics | 4, 5 |", "| all | 3 |", "",
+              "| 09 final runs | 4, 6, 7, 8, A1 |", "| 10 mechanism | 9, 10, 11, 12, A4, A5, A6, A8 |", "| 11 statistics | 4, 5 |", "| 12 follow-up experiments | 13, 14, 15, 16 |", "| all | 3 |", "",
               "## Differences with the approved plan", "",
               "- **Fig. 8 is new:** extended-RN has its own figure, one column wide. The old Figs. 8 to 11 became 9 to 12. The main text has 12 figures instead of 11.",
               "- **Fig. 1** shows the three versions as columns of ages beside one story.",
@@ -111,7 +116,7 @@ def write_inventory():
               "**Not drawn, on purpose:** the test with only `T_A` or only `T_C` changed (invalid), all pilots and one-seed figures, and the figures of old settings.", "",
               "## How to build", "", "| Command | Does |", "|---|---|",
               "| `python fig_data.py` | writes `data/`; needs the dataset and one checkpoint; already done |", "| `python make_figures.py` | draws all figures from saved tables |",
-              "| `python check_figures.py` | compares 395 drawn numbers with values computed again from the raw test results; looks for cut or overlapping text |",
+              "| `python check_figures.py` | compares 395 drawn numbers with the raw test results, and 221 of Figs. 13 to 15 with the raw predictions of Lab 12; looks for cut or overlapping text |",
               "| `python check_files.py` | checks size, fonts and vector content of the files |", "| `python make_proof.py` | writes this file and the proofs |", "", "## Draft captions", ""]
     for name, *_ in FIGURES:
         lines += [f"**Figure {label(name)}.** {markdown(caption_of(name))}", ""]

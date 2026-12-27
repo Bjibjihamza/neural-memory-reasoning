@@ -83,6 +83,8 @@ The open marker is larger and behind: when two conditions give the same result, 
 |---|---|---|
 | Light indigo `#8d7fe0`, long dashes | 3-hop extended-RN, only when no-RN is in the same panel | recency figures |
 | Open and filled triangle | no-RN and extended-RN, one marker per seed | mitigation figure |
+| Open, light and filled triangle, all with solid lines | 3-hop with no-RN, original RN and extended-RN: a darker fill means more noise | follow-up figures (13, 16) |
+| Black diamond with interval | mean and 95% seed interval | hypothesis and draw figures |
 | Teal, filled diamond, solid line / open diamond, dotted line | gap just after / just before the anchor | gap figures |
 | Gray band | ages of the anchor in no-RN training (0 to 4) | mechanism figures |
 | Short dotted line | predicted minimum effect | hypothesis figures |

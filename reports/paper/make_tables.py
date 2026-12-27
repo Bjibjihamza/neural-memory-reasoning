@@ -238,6 +238,13 @@ def posthoc_numbers():
         put(f"onetable.{RN_KEY[training]}.{name}", part.accuracy)
 
 
+def reference_numbers():
+    """The rule "last location mentioned", from checks/reference_facts.py."""
+    for _, row in pd.read_csv(HERE / "checks/reference_facts.csv").iterrows():
+        numbers[f"last.{row.task}.{row.level}"] = number(100 * row["last location is correct"])
+        numbers[f"lastshare.{row.task}.{row.level}"] = number(100 * row["1-hop no-RN answers with it"])
+
+
 def appendix_numbers():
     """Validation values of the gaps, and the effect of H in development, for the appendices."""
     gaps = pd.read_csv(EXP / "lab10/results/interventions.csv")
@@ -333,7 +340,7 @@ def published_table():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for draw in (method_numbers, data_table, setup_table, accuracy_table, hypothesis_table, seeds_table, result_numbers, posthoc_numbers, appendix_numbers, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
+    for draw in (method_numbers, data_table, setup_table, accuracy_table, hypothesis_table, seeds_table, result_numbers, posthoc_numbers, reference_numbers, appendix_numbers, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
         draw()
     lines = [NOTE + r"% Use: \res{P.mean}. Accuracies in %, differences in pp. Keys of accuracies: acc.TASK.MODEL.no|ext.BUDGET"]
     lines += [rf"\defres{{{key}}}{{{value}}}" for key, value in sorted(numbers.items())]

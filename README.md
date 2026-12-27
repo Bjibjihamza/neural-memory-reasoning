@@ -2,7 +2,7 @@
 
 **CS 351 — Natural Language Processing | Research workstation**  
 **Team:** Bjibji Hamza · Elbouk Abderrahimane  
-**Status:** Labs 01–11 covered; final experiment finished ([results](experiments/lab09/RESULTS.md)), exploratory analysis in [Lab 10](experiments/lab10/README.md).
+**Status:** Labs 01–11 covered; complete manuscript draft under revision (`reports/paper/main.pdf`, tag `manuscript-draft-1`), [audit](docs/PAPER_AUDIT.md) done; final experiment finished ([results](experiments/lab09/RESULTS.md)), exploratory analysis in [Lab 10](experiments/lab10/README.md).
 
 > **Research question:** How does the number of memory hops affect multi-fact question answering as distracting facts are added?
 
@@ -17,7 +17,7 @@
 ## Quick start (once Python, uv, Git are installed)
 
 ```powershell
-cd neural-memory-research
+cd neural-memory-reasoning
 uv sync --extra dev
 uv run python -m memn2n doctor
 uv run python -m memn2n inspect-fixture
@@ -47,7 +47,7 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 ## What exists so far
 
 - **Done:** bAbI exploration, Bag-of-Words baseline, real-data pipeline, 1-hop / 3-hop MemN2N model, tests, notebooks for Labs 01–11, the 85 final runs and their [results](experiments/lab09/RESULTS.md).
-- **Not done yet:** final report (Lab 12).
+- **In progress:** revision of the report (Lab 12) and follow-up experiments. The report is not ready for submission.
 - **Decisions:** see [DECISIONS.md](docs/DECISIONS.md). The protocol was frozen on 2026-12-26, before the final runs.
 
 The bAbI benchmark is publicly available under CC BY 3.0: <https://huggingface.co/datasets/facebook/babi_qa>. Cite the dataset and original paper in all reports. Generated files and downloaded literature should stay outside the normal Git commit history.

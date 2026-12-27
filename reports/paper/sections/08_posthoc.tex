@@ -20,7 +20,7 @@ On the test questions, a gap of five after the anchor reduces the accuracy of th
 With \extRN{} training, the differences at a gap of five are at most \res{gapdiff.QA2.ext.5}\pp{} on average. They do not vanish for larger gaps: at a gap of ten, the difference on \QA{2} is \res{gapdiff.QA2.ext.10}\pp, between \res{gapdiff.QA2.ext.10.min} and \res{gapdiff.QA2.ext.10.max}\pp{} depending on the seed.
 
 \paragraph{Limit.}
-A gap before the anchor also increases its distance from older sentences that could be confused with it. This may help the model, so the differences may overstate the cost of the new anchor age.
+A gap before the anchor also increases its distance from older sentences that could be confused with it. This may help the model, so the differences may overstate the effect of the new anchor age.
 
 \subsection{Learned Scores of the Ages}\label{sec:recency}
 \input{floats/fig11_recency}

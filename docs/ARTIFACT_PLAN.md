@@ -39,12 +39,22 @@ Outside the archives: `README.md`, `LICENSE`, `SHA256SUMS.txt`, and the commit o
 4. A search for private information in all files before the upload.
 5. A test of the complete package by the second author, on another computer.
 
+## Third-party material, checked on 2026-12-27
+
+| Material | License | Where we saw it | Consequence |
+|---|---|---|---|
+| bAbI stories (test distractors, examples) | CC BY 3.0 | `LICENSE.txt` inside the official archive | Allowed with attribution and a note that we changed the stories. The original sentences keep CC BY 3.0 |
+| MemN2N code of Facebook | BSD license, `LICENSE` in github.com/facebook/MemNN | official repository | No file is copied. One test function in `experiments/lab12_followup/followup.py` translates a few lines: keep its notice and add the BSD text to the package |
+| `reports/paper/style/paper.bst` | LaTeX Project Public License | header of the file | Changed copy of `plainnat.bst` under a new name. Keep this license; MIT does not apply to this file |
+
+A file `THIRD_PARTY.md` must list these three before the release. This is our reading of the license texts, not legal advice.
+
 ## Decisions for the authors
 
 | Question | Proposal |
 |---|---|
-| License of the code | MIT. The repository is public and has none today, so others have no clear right to reuse it |
-| License of the artifacts | CC BY 4.0, with attribution to bAbI (CC BY 3.0), because archive 3 contains its sentences |
+| License of the code | MIT, approved as a proposal; needs the agreement of **both** authors. The repository is public and has none today, so others have no clear right to reuse it |
+| License of the artifacts | CC BY 4.0, approved as a proposal; needs the agreement of **both** authors, with attribution to bAbI (CC BY 3.0), because archive 3 contains its sentences |
 | Names on the record | the two authors, same order as the paper. **Pending** |
 | When to publish | after the corrections of the [audit](PAPER_AUDIT.md), so that the DOI matches the final paper. Zenodo can reserve the DOI before |
 | Who uploads | one of the authors, with their own account |

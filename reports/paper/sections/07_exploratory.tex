@@ -1,23 +1,31 @@
 \section{Exploratory Results: Ages Against Content}\label{sec:exploratory}
+The comparisons in this section use the same test evaluation but were not among our hypotheses. We describe them without tests. The exceptions, P and H4, are marked.
+\input{floats/fig07_contrasts}
+\input{floats/fig08_mitigation}
+
 \subsection{Accuracy by Distractor Budget}\label{sec:curves}
-\input{floats/fig06_accuracy}
-\plan{\cref{fig:accuracy}.}
-\filler{200}
+With \noRN{} training, the accuracy of every model that learned its task falls as distractors are added (\cref{fig:accuracy}a--c). The \hop{3} model loses \res{total.QA1.3-hop.no.5}, \res{total.QA2.3-hop.no.5}, and \res{total.QA3.3-hop.no.5}\pp{} on \QA{1}, \QA{2}, and \QA{3} with 5 distractors, and \res{total.QA1.3-hop.no.20}, \res{total.QA2.3-hop.no.20}, and \res{total.QA3.3-hop.no.20}\pp{} with 20. In these models, accuracy also falls when only the ages change, and this drop is always the larger part of the total. On \QA{3}, the two curves of the \hop{3} model nearly coincide.
 
 \subsection{Age Contrast and Content Contrast}\label{sec:contrasts}
-\input{floats/fig07_contrasts}
-\plan{The central observation (\cref{fig:contrasts,tab:contrasts}): \emph{in every seed, at every budget}. No test and no ``75 successes'': the budgets and models share questions and seeds.}
-\filler{250}
+\cref{fig:contrasts} compares the two contrasts at $\budget=20$. For the \hop{3} model with \noRN{} training, changing only the ages costs \res{age.QA1.3-hop.no.20}, \res{age.QA2.3-hop.no.20}, and \res{age.QA3.3-hop.no.20}\pp{} on \QA{1}, \QA{2}, and \QA{3}. Adding the distractors at these ages costs a further \res{content.QA1.3-hop.no.20}, \res{content.QA2.3-hop.no.20}, and \res{content.QA3.3-hop.no.20}\pp. The value for \QA{2} is the content contrast tested by P. The \hop{2} model on \QA{2} (\res{age.QA2.2-hop.no.20} and \res{content.QA2.2-hop.no.20}\pp) and the \hop{1} model on \QA{1} (\res{age.QA1.1-hop.no.20} and \res{content.QA1.1-hop.no.20}\pp) show the same ordering.
+
+This is the central observation of the paper: in all five configurations that learned their clean task with \noRN{} training, the age contrast is larger than the content contrast in every seed and at every budget. The margin is not always large. It is smallest, \res{age_minus_content.min}\pp, for the weakest \QA{3} model (seed 43) at $\budget=10$. \cref{tab:contrasts} gives every seed of the \hop{3} model at $\budget=20$.
+
+Three limits apply. First, the comparisons share trained models, test questions, and nested distractors. We therefore do not count them as independent successes or attach a $p$-value; the unit of replication remains the training seed. Second, the two contrasts are ordered and may interact (\cref{sec:agecontrol}), so their ratio is not a share of the loss caused by ages. Third, a small content contrast describes these distractors, which mention only unrelated people. On \QA{3}, it is close to zero and slightly negative in some seeds.
 
 \subsection{Extended-RN Training}\label{sec:mitigation}
-\input{floats/fig08_mitigation}
-\plan{Less loss and less variation between seeds (\cref{fig:mitigation}). Part (b) shows H4a to H4c, which are confirmatory. A stronger form of a known technique, not a new method.}
-\filler{200}
+H4 established the gain in accuracy with 20 distractors (\cref{fig:mitigation}b). Three further observations are exploratory. First, the total drop of the \hop{3} model at $\budget=20$ falls to \res{total.QA1.3-hop.ext.20}, \res{total.QA2.3-hop.ext.20}, and \res{total.QA3.3-hop.ext.20}\pp{} on \QA{1}, \QA{2}, and \QA{3}. Both contrasts become smaller, not only the age contrast: on \QA{2}, the content contrast falls from \res{content.QA2.3-hop.no.20} to \res{content.QA2.3-hop.ext.20}\pp. The ordering of the two contrasts is no longer consistent. For the \hop{1} model on \QA{1}, the content contrast is the larger one (\res{content.QA1.1-hop.ext.20} against \res{age.QA1.1-hop.ext.20}\pp).
+
+Second, the seeds become more similar. On \QA{2} at $\budget=20$, the standard deviation of the \hop{3} model is \res{sd.QA2.3-hop.no.20}\pp{} with \noRN{} training and \res{sd.QA2.3-hop.ext.20}\pp{} with \extRN{} training. The \noRN{} models that differ so much with distractors are almost identical on clean stories (\res{acc.QA2.3-hop.no.0}\%, standard deviation \res{sd.QA2.3-hop.no.0}\pp), so clean accuracy did not reveal this difference.
+
+Third, we see no loss of clean accuracy (\cref{fig:mitigation}a). The mean on \QA{3} is even higher (\res{acc.QA3.3-hop.ext.0}\% against \res{acc.QA3.3-hop.no.0}\%), mostly because of seed 43, which rises from \res{seedacc.QA3.3-hop.no.0.s43}\% to \res{seedacc.QA3.3-hop.ext.0.s43}\%.
+
+These results hold within the tested range of up to 20 empty ages, which is also the range used in training. They show that a stronger form of an existing regularization reduces the losses in our tests. They do not show what the original 10\% noise would achieve.
 
 \subsection{Models That Did Not Learn}\label{sec:notlearned}
-\plan{Why \hop{1} on \QA{2} and \QA{3} says nothing about robustness.}
-\filler{100}
+On \QA{2} and \QA{3}, the \hop{1} model with \noRN{} training has age contrasts of only \res{age.QA2.1-hop.no.20} and \res{age.QA3.1-hop.no.20}\pp{} at $\budget=20$. This is not robustness. The model answers about 40\% of the clean questions, so it has little of the relevant skill to lose. Its content contrasts, \res{content.QA2.1-hop.no.20} and \res{content.QA3.1-hop.no.20}\pp, describe a model that fails the task, and we do not compare them with those of the other models. The same caution applies to the \BoW.
 
-\subsection{Why Our Reasoning Failed}\label{sec:turning}
-\plan{``Only 1\% unseen ages'' counted all sentences, not the ones that carry the answer.}
-\filler{150}
+\subsection{Why Our Rationale for P Was Wrong}\label{sec:turning}
+Our prediction for P was met, but the reasoning that led to it was not confirmed. The written rationale had two parts. The first was that additional sentences would dilute the attention and resemble the relevant movements. The content contrast is compatible with this account, but no experiment here tests it. The second was that ages would matter little on \QA{2}, because only 1\% of its sentences receive an age that never occurs in training. This expectation was wrong: the age contrast is \res{age.QA2.3-hop.no.20}\pp, more than four times the content contrast. H3 relied on the same reasoning, and its predicted size was not supported.
+
+The count itself was correct; the inference from it was not. It treated all sentences of a story equally, although only a few carry the answer, and it asked whether an age had occurred at all, not whether it had occurred on a relevant sentence. Whether this distinction explains the losses is a question that we formulated only after seeing the results. \cref{sec:posthoc} examines it post-hoc.

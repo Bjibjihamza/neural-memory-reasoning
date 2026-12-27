@@ -138,6 +138,47 @@ def hypothesis_table():
     table("tabA1_hypotheses", "llrrrrrrl", [r" & Comparison & Min. & Mean & 95\% seeds & 95\% stories & $p$ & $p$, Holm & Verdict"], body)
 
 
+def seeds_table():
+    """Second part of Table A1: the difference of every hypothesis in every seed."""
+    t = pd.read_csv(EXP / "lab09/hypotheses.csv").set_index("hypothesis")
+    values = {name: [100 * float(v) for v in t["values"][name].split()] for name in t.index}
+    for name, row in values.items():
+        assert len(row) == 5 and abs(sum(row) / 5 - 100 * t["mean"][name]) < 0.0051  # the file keeps 0.01 points
+        numbers[f"{name}.sd"] = number(100 * t["sd"][name])
+        for seed, value in zip(SEEDS, row):
+            numbers[f"{name}.s{seed}"] = number(value)
+    table("tabA1_by_seed", "l" + "r" * len(values), ["Seed & " + " & ".join(values)],
+          [[str(seed)] + [number(values[name][i]) for name in values] for i, seed in enumerate(SEEDS)])
+
+
+def result_numbers():
+    """Numbers for Sections 6 and 7: contrasts of every model and budget, single seeds, runs, sensitivity of P."""
+    effects = pd.read_csv(EXP / "lab09/effects.csv")
+    for (task, model, training, level), part in effects.groupby(["task", "model", "training", "level"]):
+        assert len(part) == 5
+        for column, name in (("total_drop", "total"), ("age_part", "age"), ("content_part", "content")):
+            key = f"{name}.{task}.{model}.{RN_KEY[training]}.{level}"
+            numbers[key] = number(100 * part[column].mean())
+            numbers[f"{key}.min"], numbers[f"{key}.max"] = number(100 * part[column].min()), number(100 * part[column].max())
+    learned = effects[(effects.training == "standard") & ~((effects.model == "1-hop") & (effects.task != "QA1"))]
+    difference = 100 * (learned.age_part - learned.content_part)
+    assert len(learned) == 75 and (difference > 0).all()  # "in every seed and at every budget"
+    numbers["age_minus_content.min"] = number(difference.min())
+    clean = results[(results.condition == "distractors") & (results.model == "3-hop")]
+    for _, r in clean.iterrows():
+        numbers[f"seedacc.{r.task}.3-hop.{RN_KEY[r.training]}.{r.level}.s{r.seed}"] = number(100 * r.accuracy)
+    for (task, training), part in clean[clean.level == 0].groupby(["task", "training"]):
+        numbers[f"allq.{task}.3-hop.{RN_KEY[training]}"] = number(100 * part.clean_accuracy_all_questions.mean())
+    runs = pd.read_csv(EXP / "lab09/runs.csv")
+    numbers["runs.completed"], numbers["runs.notlearned"] = str((runs.status == "completed").sum()), str((~runs.converged).sum())
+    without = pd.read_csv(EXP / "lab11/results/posthoc_P_without_one_seed.csv")
+    for _, r in without.iterrows():
+        for column in ("mean", "low", "high"):
+            numbers[f"P.without{int(r['without seed'])}.{column}"] = number(r[column])
+    both = pd.read_csv(EXP / "lab11/results/posthoc_P_three_intervals.csv").iloc[2]
+    numbers["P.both.low"], numbers["P.both.high"] = number(both.low), number(both.high)
+
+
 def parts_table():
     t = pd.read_csv(EXP / "lab11/results/three_hop_parts_by_seed.csv")
     body = []
@@ -222,7 +263,7 @@ def published_table():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for draw in (method_numbers, data_table, setup_table, accuracy_table, hypothesis_table, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
+    for draw in (method_numbers, data_table, setup_table, accuracy_table, hypothesis_table, seeds_table, result_numbers, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
         draw()
     lines = [NOTE + r"% Use: \res{P.mean}. Accuracies in %, differences in pp. Keys of accuracies: acc.TASK.MODEL.no|ext.BUDGET"]
     lines += [rf"\defres{{{key}}}{{{value}}}" for key, value in sorted(numbers.items())]

@@ -53,7 +53,7 @@ The files, the frozen protocol and this plan keep the old names; only the paper 
 | Random-age training | "A stronger variant of the random noise of Sukhbaatar et al. (2015)" | "a new method". **The original paper already adds 10% of empty memories to regularize `T_A`**, and Ruoss et al. (2023) randomize positions in Transformers |
 | Evaluation | "Hypotheses, minimum effects and rules were fixed and committed before the test set was opened" | "preregistered": there was no public registry and no third party |
 | Mechanism | "A post-hoc analysis suggests" | "we show", "we prove", "the cause is" |
-| Primary result | "small, of uncertain size, supported by our predefined criteria" | "significant" alone, "strong", "robust" |
+| Primary result | "a positive estimated effect with substantial uncertainty in its magnitude, supported by our predefined criteria" | "significant" alone, "strong", "robust" |
 
 "To our knowledge" may appear only after the literature search of Section 5 is finished.
 
@@ -293,7 +293,7 @@ Target: about 35 references, all read at least in the relevant part. "Checked" m
 |---|---|
 | 12.6A (approved) | 1 Introduction, 2 Related Work |
 | 12.6B (approved) | 3 Background, 4 Distractors and the control, 5 Protocol |
-| 12.6C | 6 Confirmatory results, 7 Exploratory results |
+| 12.6C (approved) | 6 Confirmatory results, 7 Exploratory results |
 | 12.6D | 8 Post-hoc analysis |
 | 12.6E | 9 Discussion, 10 Limitations |
 | 12.6F | Abstract, 11 Conclusion, appendices |

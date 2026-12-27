@@ -112,7 +112,7 @@ Closest work includes Sinha et al. (2022), Kiyono et al. (2021) and Tao et al. (
 - 5.2 Development before the freeze: `H` and the recipe were chosen on validation data [D]. 2-hop was added because 1-hop fails on QA2.
 - 5.3 Hypotheses and predicted minimum effects. **What we already knew** for each: H1 and H4a are confirmations.
 - 5.4 Statistical rules: paired differences, two intervals, Holm, three verdicts.
-- 5.5 The three levels of evidence and their order in time. **Fig. 3**. Write "first formal test evaluation after the protocol freeze", **not** "the test set was opened once": Lab 01 read the test files to report their sizes (stories, questions, mean number of sentences and of supporting facts). No model was run on them before Lab 09. Frozen content: `66c95f6`; `a1bee59` marks it as frozen.
+- 5.5 The three levels of evidence and their order in time. **Fig. 3**. Write "first formal test evaluation after the protocol freeze", **not** "the test set was opened once": Lab 01 read the test files to compute descriptive statistics (numbers of stories and questions, mean numbers of sentences and supporting facts). No model was run on them before Lab 09. Frozen content: `66c95f6`; `a1bee59` marks it as frozen.
 
 ### 6 Confirmatory Results (2.6)
 - 6.1 Data checks: 85 of 85 runs, coverage, 13 repeated QA1 questions.
@@ -285,13 +285,13 @@ Target: about 35 references, all read at least in the relevant part. "Checked" m
 7. The failed prediction, the refuted H3, the inconclusive H5 and the invalid test stay in the **main text**.
 8. The frozen protocol, the Lab 09 files and the existing figures are only read.
 
-**Test set, wording:** Lab 01 read the test files to report their sizes, and no model was run on them before Lab 09. The paper says "first formal test evaluation after the protocol freeze". The post-hoc analyses that came later also use test questions, but they are not a second confirmation.
+**Test set, wording:** Lab 01 read the test files to compute descriptive statistics, and no model was run on them before Lab 09. The paper says "first formal test evaluation after the protocol freeze". The post-hoc analyses that came later also use test questions, but they are not a second confirmation.
 
 **Batch 12.6, the text.** Each part is reviewed and approved before the next one starts.
 
 | Part | Sections |
 |---|---|
-| 12.6A | 1 Introduction, 2 Related Work |
+| 12.6A (approved) | 1 Introduction, 2 Related Work |
 | 12.6B | 3 Background, 4 Distractors and the control, 5 Protocol |
 | 12.6C | 6 Confirmatory results, 7 Exploratory results |
 | 12.6D | 8 Post-hoc analysis |
@@ -304,7 +304,7 @@ Then: check of every number, claim and reference, and reading by both authors.
 
 ## 7. Format
 - **Template:** our own style, [`paper.sty`](../reports/paper/style/paper.sty), with the ACL measures: A4 page, two columns of 7.7 cm, Times 11 pt, captions 10 pt, abstract of at most 200 words. It is **not** the official ACL style. Build: `python reports/paper/build.py`.
-- **Page budget measured with filler text:** 11,200 words end on page 20. The target needs about 5% less.
+- **Page budget measured with filler text:** 11,200 words end on page 20. The 19-page target would need about 5% less; the team keeps the 20-page budget for now.
 - **"ACL-inspired" is the right word:** real ACL long papers have 8 pages of content. Ours has 19, so it is a course report in this style, not a submission.
 - ACL puts a *Limitations* section after the conclusion, outside the page limit. We keep it before the conclusion and count it.
 

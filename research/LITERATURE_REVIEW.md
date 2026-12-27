@@ -106,7 +106,7 @@ The search added **three papers to the five we had planned**: Sinha et al. (2022
 - Memory networks needed time information from the start: [Weston et al. (2015)](https://arxiv.org/abs/1410.3916) found **relative** time more successful than absolute time (§ 3.4).
 - MemN2N gives each age its own learned vector. Later models keep a state for entities instead: [EntNet](https://arxiv.org/abs/1612.03969) works on sequences several times longer than in training, on its own synthetic task. [Dynamic Memory Networks](https://proceedings.mlr.press/v48/kumar16.html) also read the facts several times.
 - [Gated MemN2N](https://aclanthology.org/E17-1001/) keeps the 10% random noise. So RN was the **normal recipe**, and our standard training without it is unusual.
-- Results vary between runs. The MemN2N, Gated MemN2N and EntNet papers all report this problem; the first two keep the best of 10 runs. We report all five seeds.
+- Results vary between runs. The MemN2N, Gated MemN2N and EntNet papers all report this problem and keep the best of several runs on bAbI: 10 for MemN2N and EntNet, 100 (1k) or 30 (10k) for Gated MemN2N. We report all five seeds.
 - *Sentence it supports:* age vectors are one design choice among several, and training variation is a known problem.
 
 ### Theme 2: distractors and irrelevant context

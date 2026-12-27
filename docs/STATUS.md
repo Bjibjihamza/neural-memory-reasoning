@@ -20,7 +20,9 @@
 - [x] Lab 11: final statistics, tables and figures. The ten verdicts are recomputed; the primary result is supported but fragile.
 
 ## Now / next
-- [ ] Decide the structure and the story of the paper together, with the [inventory](PAPER_INVENTORY.md).
+- [x] Story of the paper decided, title unchanged ([inventory](PAPER_INVENTORY.md)).
+- [x] [Paper plan](PAPER_PLAN.md) approved: outline, pages, figures, tables.
+- [ ] Literature review, then approve the scientific positioning and the visual identity.
 - [ ] Lab 12: the report. **Not started**, on purpose.
 
 ## Outstanding issues

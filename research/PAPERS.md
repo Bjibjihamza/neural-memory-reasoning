@@ -13,7 +13,7 @@ Focus: memory slots and embeddings; softmax attention; output vectors; iterative
 Focus: QA1/QA2/QA3 distinction; story/question/answer format; supporting fact annotations; synthetic-data limitations; CC BY 3.0 usage.
 
 ## Optional background
-- [Gated End-to-End Memory Networks (2017)](https://aclanthology.org/E17-1055/): later variants and difficulties.
+- [Gated End-to-End Memory Networks (2017)](https://aclanthology.org/E17-1001/): later variants and difficulties.
 - [Attention Is All You Need (2017)](https://arxiv.org/abs/1706.03762): conceptual comparison only; **not** the model implemented here.
 
 ## Paper-file organization

@@ -178,6 +178,7 @@ All are vector files (SVG and PDF). **Use** says if the figure is ready; it does
 | L13 | Tasks differ in length and in share of distractors, so drops cannot be compared between tasks as if the difficulty were equal | H3, F1, F7 |
 | L14 | Seeds 42 to 44 had been used in earlier labs with other settings | small |
 | L15 | Attention shows where the model reads; it does not prove reasoning | F9, heatmaps |
+| L17 | Random-age training is **not new**: the original paper already adds 10% of random empty memories to regularize `T_A`. Ours is a stronger variant | H4, F2, F10 |
 | L16 | We do not know **why** the content effect of P differs between seeds | P |
 
 ## 7. Differences between the proposal and the final work
@@ -203,7 +204,7 @@ The paper should follow the final work and, where useful, say what changed.
 | Course rules | Length, language, sections, and what to declare about tools and help used |
 
 ## 9. Decisions to take together before Lab 12
-Questions only; the facts that limit each answer are given.
+**Decided by the team on 2026-12-27:** the main message is the change of sentence ages in distractor tests; hops are the motivation; the mechanism is the exploratory explanation; the title stays. The other points are treated in the [paper plan](PAPER_PLAN.md), approved on the same day. The original questions are kept below.
 
 1. **What is the main message?** The original question was about hops and distractors. The strongest effect we found is about sentence ages. P is supported but fragile, H5 is inconclusive, and the mechanism is post-hoc.
 2. **Keep the title?** *"Investigating Distractors in Multi-Hop Reasoning"* does not mention ages.

@@ -107,7 +107,7 @@ The first category contains \res{err.QA1.same}\%, \res{err.QA2.same}\%, and \res
 
 \paragraph{Original noise.} \cref{tab:originalrnfull} contains the fixed questions and \cref{tab:originalrnbudgets} every budget. The mean of the 20 new draws leads to the same nine answers as the original draw. On \QA{3}, seed 43 has the smallest age contrast (\res{O1.QA3.s43}\pp) and the lowest clean accuracy (\res{seedacc.QA3.3-hop.orig.0.s43}\%). It learned the task by our criterion and is part of every mean.
 
-\paragraph{Correction of a count.} The frozen protocol motivates its predictions with the oldest age of the anchor in training with the original noise, and gives age 6 for \QA{2} and 7 for \QA{3}. Replaying the exact noise of the 15 runs shows that ages up to \res{ages.QA2.oldest} and \res{ages.QA3.oldest} occur, although very rarely: beyond age~6, in \res{ages.QA2.beyond6}\% and \res{ages.QA3.beyond6}\% of the training presentations. No rule or answer depends on this count.
+\paragraph{Correction of a count.} The frozen protocol motivates its predictions with the oldest age of the anchor in training with the original noise, and gives age 6 for \QA{2} and 7 for \QA{3}. Replaying the exact noise of the 15 runs shows that ages up to \res{ages.QA2.oldest} and \res{ages.QA3.oldest} occur, although very rarely: beyond age~6, in \res{ages.QA2.beyond6}\% and \res{ages.QA3.beyond6}\% of the training presentations. No rule or answer depends on this count. The frozen protocol is unchanged, and a dated corrigendum (\texttt{docs/FOLLOWUP\_CORRIGENDUM.md}) records the correction.
 
 \paragraph{Random questions.} \cref{tab:questions} shows all models. On \QA{2}, the \BoW{} and the \hop{1} model give the new answer about as often as by chance.
 

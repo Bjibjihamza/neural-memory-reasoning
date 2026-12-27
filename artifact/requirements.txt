@@ -1,0 +1,10 @@
+# Versions of the experiments (Python 3.12.15, Windows 11, CPU). Install: python -m pip install -r artifact/requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.1.0
+PyYAML==6.0.3
+matplotlib==3.11.2
+pytest>=8,<10

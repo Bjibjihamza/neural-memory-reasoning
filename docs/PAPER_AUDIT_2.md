@@ -24,7 +24,7 @@
 | Losses depend on ages that rarely carried the answer | post-hoc | incomplete; several findings do not fit |
 
 ## 3. Problems found and corrected during this integration
-- **Wrong count in the frozen follow-up protocol.** Oldest anchor age in training with original RN: 8 and 9 (QA2, QA3), not 6 and 7. No rule depends on it. Recorded in the protocol and in Appendix G.
+- **Wrong count in the frozen follow-up protocol.** Oldest anchor age in training with original RN: 8 and 9 (QA2, QA3), not 6 and 7. No rule depends on it. Recorded in a dated [corrigendum](FOLLOWUP_CORRIGENDUM.md) and in Appendix G; the frozen file is unchanged.
 - The Lab 12.8 figures broke three rules of the visual identity (cut accuracy axis, dashed lines, circle and square markers). The figures of the paper were drawn again.
 - The 57.8% on QA2 concerns only new questions whose answer differs from the original one. The text now says it.
 

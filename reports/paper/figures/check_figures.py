@@ -78,7 +78,7 @@ def check_values(figs):
 
 
 def check_followup(figs):
-    """Figures 13 to 16 against the raw predictions, without the CSV files that the figures read."""
+    """Figures 13 to 15 against the raw predictions, without the CSV files that the figures read."""
     new, old = mf.mp.ROOT / "outputs/predictions/lab12_followup", mf.mp.ROOT / "outputs/predictions/lab09_final/test"
     if not new.exists():
         return print("follow-up figures: raw predictions not on this computer, not checked")

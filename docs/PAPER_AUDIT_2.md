@@ -43,6 +43,6 @@
 ## 5. Remaining weaknesses
 1. Five training seeds. No writing can repair this.
 2. The same test questions were used in every stage.
-3. Length: the main text ends on page 28.
+3. Length: the main text ends on page 28 (25 after Lab 12.11).
 4. Nobody outside the project has read the paper.
 5. Pending from the authors: names and affiliation, acknowledgments, AI-assistance statement, public link, licenses, and the second author's reading of the follow-up protocol.

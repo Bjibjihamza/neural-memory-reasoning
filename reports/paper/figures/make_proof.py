@@ -25,7 +25,6 @@ FIGURES = [
     ("fig13_original_rn", 2, "Section 9", "Follow-up (rules fixed before running), next to Lab 09 values", "`lab12_followup/results_original_rn.csv`, `lab09/results_test.csv`"),
     ("fig14_draws", 2, "Section 9", "Follow-up (rules fixed before running)", "`lab12_followup/draws.csv`, `draws_each.csv`"),
     ("fig15_questions", 2, "Section 9", "Follow-up (rules fixed before running)", "`lab12_followup/questions_each_seed.csv`"),
-    ("fig16_anchor_followup", 2, "Section 9", "Post-hoc, unplanned", "`lab12_followup/unplanned_by_anchor_age.csv`"),
     ("figA1_training", 2, "Appendix", "Method", "`lab09/training_history.csv`"),
     ("figA2_word_order", 1, "Appendix", "Method", "None; constructed example"),
     ("figA3_data", 2, "Appendix", "Method", "`data/story_statistics.csv`; (b) equals `diagnostics/lab08/lab08_distractor_statistics.csv`"),
@@ -34,6 +33,7 @@ FIGURES = [
     ("figA6_attention_success", 2, "Appendix", "Post-hoc", "(a, b) `data/attention_examples.json`; (c) `lab10/results/retrieval_qa2.csv`"),
     ("figA7_development", 2, "Appendix", "Development", "`diagnostics/results/convergence.csv`"),
     ("figA8_errors", 2, "Appendix", "Post-hoc", "`lab10/results/errors.csv`, `known_or_new_anchor_age.csv`"),
+    ("figA9_anchor_followup", 2, "Appendix", "Post-hoc, unplanned", "`lab12_followup/unplanned_by_anchor_age.csv`"),
 ]
 
 HEAD = r"""\documentclass[11pt,a4paper,twocolumn]{article}
@@ -96,7 +96,7 @@ def markdown(text):
 
 def write_inventory():
     lines = ["# Figures of the paper", "",
-             "**Status: Figures 1 to 12 and A1 to A8 approved by the team on 2026-12-27. Figure 3 (Lab 12 added) and Figures 13 to 16 (follow-up) are waiting for review.** Written by `make_proof.py`. Captions are edited in [`../floats/`](../floats/), the files that the paper uses.", "",
+             "**Status: Figures 1 to 15 and A1 to A9 approved by the team on 2026-12-27; the old Figure 16 is now Figure A9.** Written by `make_proof.py`. Captions are edited in [`../floats/`](../floats/), the files that the paper uses.", "",
              "- **Rules of the look:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). **Print proofs, 100% size:** [color](proof_color.pdf), [grayscale](proof_gray.pdf).",
              "- Each figure exists as PDF, SVG, `_preview.png` and `_gray.png`. Data paths start at `experiments/`, or at this folder for `data/`.",
              "- Drawing trains no model and changes no result file. The old figures of the labs are still in place.", "",

@@ -3,7 +3,7 @@
 \subsection{The bAbI Tasks}\label{sec:tasks}
 We use tasks 1 to 3 of the English bAbI data, version 1.2, with 10{,}000 training questions per task \citep{weston2015towards}. A simulator generates short stories in which people move between six locations and, in \QA{2} and \QA{3}, take and drop objects. The answer to every question is a location. \QA{1} asks where a person is and needs one supporting fact. \QA{2} asks where an object is and needs two: for ``Where is the milk?'', the model must find who last held the milk and where that person went. \QA{3} asks where an object was before a given location and needs three.
 
-Each story contains five questions, and each question sees only the sentences that precede it. We split the 2{,}000 official training stories by story into 1{,}800 for training and 200 for validation, and keep the official test files of 200 stories. The vocabulary comes from the training stories only and contains 21, 35, and 36 entries for \QA{1}, \QA{2}, and \QA{3}, including symbols for padding and unknown words. Supporting facts are annotated in the data. We use them for integrity checks and analyses, never as model input. \cref{tab:data} summarizes the data. Because \QA{1} stories are short, 13 of its test questions also occur in our training split, and 3 in our validation split, with an identical story. We kept them, as they are part of the official data.
+Each story contains five questions, and each question sees only the sentences that precede it. We split the 2{,}000 official training stories by story into 1{,}800 for training and 200 for validation, and keep the official test files of 200 stories. The vocabulary comes from the training stories only and contains 21, 35, and 36 entries for \QA{1}, \QA{2}, and \QA{3}, including symbols for padding and unknown words. Supporting facts are annotated in the data. We use them for integrity checks and analyses, never as model input. \cref{tab:data} summarizes the data. Because \QA{1} stories are short, 13 of its test questions also occur in our training split with an identical story. We kept them, as they are part of the official data.
 
 \subsection{End-to-End Memory Networks}\label{sec:model}
 \input{floats/fig02_architecture}
@@ -24,7 +24,7 @@ The softmax runs over the $n$ sentences only; empty slots of a padded batch are 
 \end{equation}
 All hops share $\matA$, $\matC$, $\ageA$, $\ageC$, and $\matH\in\mathbb{R}^{d\times d}$. For a given task, the \hop{1}, \hop{2}, and \hop{3} models therefore have the same number and shapes of parameters and differ only in $K$. No layer has a bias term. With 70 ages, \memnn{} has $4Vd+140d+d^2$ parameters and the \BoW{} below has $3Vd$ (\cref{tab:setup}).
 
-One property of \cref{eq:input,eq:output} is important for this study. The vectors of two ages are separate parameters, and nothing in the model relates age~10 to age~9. An age that never occurs in training receives no gradient, and its vectors keep their random initial values. We confirmed this in the saved weights of all 70 \memnn{} runs.
+One property of \cref{eq:input,eq:output} is important for this study. The vectors of two ages are separate parameters, and nothing in the model relates age~10 to age~9. An age that never occurs in training receives no gradient, and its vectors keep their random initial values, as we confirmed in the saved weights.
 
 \subsection{Differences from the Original Recipe}\label{sec:differences}
 Our implementation follows \citet{sukhbaatar2015end} in the initialization, the initial learning rate, the batch size, the summed loss, the memory of 50 sentences, and the gradient norm limit, which we apply to all parameters together. It is not a full reproduction of their best model, for the following reasons:
@@ -36,7 +36,7 @@ Our implementation follows \citet{sukhbaatar2015end} in the initialization, the 
   \item We train for 60 epochs instead of 100, with $d=32$ instead of 20.
   \item We train each configuration with five seeds and report all of them. The original study repeats each training ten times and keeps the run with the lowest training error.
 \end{itemize}
-Our conclusions about \memnn{} apply to this version. \cref{tab:published} places our errors on clean stories next to the published ones.
+Our conclusions about \memnn{} apply to this version. Its clean errors are plausible next to the published ones (\cref{tab:published}).
 
 \subsection{Baseline}\label{sec:baseline}
 The \BoW{} has no memory and no attention. It has one embedding table $\mat{E}\in\mathbb{R}^{d\times V}$ for stories and questions. It averages the vectors of all word occurrences in the story, $\bar{\vect{e}}_x$, and in the question, $\bar{\vect{e}}_q$, joins the two averages, and predicts

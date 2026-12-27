@@ -156,6 +156,13 @@ Neither MemN2N model learns QA2 or QA3 with these settings, so the hop compariso
 **Evidence:** `artifact/VERIFICATION_REPORT.md`. No new training.  
 **Next:** Review, licenses by both authors, then Lab 12.11.
 
+## 2026-12-27 — Lab 12.11: editorial review
+
+**Goal:** A clearer and shorter manuscript.  
+**Changes:** Main text from 28 to 25 pages; details moved to the appendices; drafts of the statements. Report: `docs/EDITORIAL_REPORT.md`.  
+**Evidence:** All numbers checked again; no result changed.  
+**Next:** Approval, then Lab 12.12.
+
 ---
 
 ## Template for future sessions

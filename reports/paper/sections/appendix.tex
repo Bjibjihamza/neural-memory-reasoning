@@ -2,21 +2,21 @@
 \section{Reproducibility}\label{app:reproducibility}
 \paragraph{Data.} bAbI tasks 1--20, version 1.2, folder \texttt{en-10k}, license CC BY 3.0. The SHA-256 checksum of the archive starts with \texttt{84f5296ab9a1ad0d} and ends with \texttt{75e0fb81573c}. The training stories are split by story with \texttt{train\_test\_split} of scikit-learn (10\% for validation, \texttt{random\_state=42}). Words are lowercased, the final period or question mark is removed, and sentences are split at spaces. Words that do not occur in the training split are mapped to one unknown symbol.
 
-\paragraph{Models and training.} All settings are listed in \cref{tab:setup} and \cref{sec:design}. All weights are drawn from $\mathcal{N}(0,0.1^2)$, padding vectors are fixed at zero, and no layer has a bias. The loss is the cross-entropy summed over a batch of 32 questions; the last batch of an epoch is smaller. If the norm of the gradient of all parameters together exceeds 40, the gradient is rescaled to this norm. The epoch with the lowest mean validation loss is kept, and the earliest one in case of a tie. \cref{fig:training} shows the 85 runs of the main study, and \cref{fig:wordorder} illustrates a limitation of the baseline.
+\paragraph{Models and training.} All settings are listed in \cref{tab:setup}. The models are trained with stochastic gradient descent without momentum or weight decay. The learning rate is 0.01 for epochs 1--25, 0.005 for epochs 26--50, and 0.0025 for epochs 51--60. All weights are drawn from $\mathcal{N}(0,0.1^2)$, padding vectors are fixed at zero, and no layer has a bias. The loss is the cross-entropy summed over a batch of 32 questions; the last batch of an epoch is smaller. If the norm of the gradient of all parameters together exceeds 40, the gradient is rescaled to this norm. The epoch with the lowest mean validation loss is kept, and the earliest one in case of a tie. \cref{fig:training} shows the 85 runs of the main study, and \cref{fig:wordorder} illustrates a limitation of the baseline.
 
 \paragraph{Random generators.} The training seed $s\in\{42,\dots,46\}$ initializes the PyTorch generator that draws the weights and a second one that shuffles the training questions at each epoch. The empty ages of \extRN{} come from a third generator with seed $s+1000$, and those of \origRN{} from one with seed $s+2000$. The distractors of a question come from a Python generator whose seed is the text \texttt{42-}\emph{story}\texttt{-}\emph{question}, so they do not depend on the model, on the training seed, or on the order of the questions. The 20 new draws replace 42 with 101 to 120, and the five assignments of random questions use 201 to 205. The bootstrap of each hypothesis uses the NumPy generator with seed 0.
 
 \paragraph{Software and hardware.} Python 3.12.15, PyTorch 2.14.1 (CPU version), NumPy 2.5.4, scikit-learn 1.9.1, and pandas 3.1.0 on Windows 11. The runs used an Intel Core i5-10300H processor without a graphics card, two runs at a time with one thread each, and took 1 hour and 54 minutes in total. On the same computer, the 15 \origRN{} runs took 36 minutes and the evaluation of the 20 new draws 94 minutes.
 
-\paragraph{Commands.} From the main folder of the project, with commit \texttt{a1bee59}:
+\paragraph{Commands.} The hypotheses, rules, and analysis code are in commit \texttt{66c95f6}. The next commit, \texttt{a1bee59}, marks the protocol as frozen, changes only status notes, and is the version that trained the 85 runs. From the main folder of the project:
 \begin{quote}\small
 \texttt{python experiments/lab09/run.py train -{}-jobs 2}\\
 \texttt{python experiments/lab09/run.py evaluate -{}-split test}\\
 \texttt{python experiments/lab09/analyze.py}
 \end{quote}
-The first command trains the 85 runs, the second applies the integrity checks and evaluates the selected models, and the third computes the hypotheses. The tables and the generated numbers of this paper are written by \texttt{reports/paper/make\_tables.py}, and the facts about age coverage and truncation in \cref{sec:control} by \texttt{method\_facts.py} in the subfolder \texttt{checks}. The same subfolder contains the reference for the error types, the rule of the last location mentioned, the estimate of the number of seeds in \cref{sec:discussion}, and a separate program that recomputes the accuracies, contrasts, seed intervals, and $p$-values from the saved predictions; they agree with the printed values.
+The first command trains the 85 runs, the second applies the integrity checks and evaluates the selected models, and the third computes the hypotheses. The tables and numbers of this paper are written by \texttt{reports/paper/make\_tables.py}; the subfolder \texttt{checks} contains the other counts and the programs that check them.
 
-The follow-up experiments use commit \texttt{f205c18}, which contains their rules (\texttt{docs/FOLLOWUP\_PROTOCOL.md}) and both programs:
+The follow-up experiments use commit \texttt{f205c18}, which contains their rules and both programs:
 \begin{quote}\small
 \texttt{python experiments/lab12\_followup/followup.py train -{}-jobs 2}\\
 \texttt{python experiments/lab12\_followup/followup.py evaluate}\\
@@ -26,7 +26,7 @@ The follow-up experiments use commit \texttt{f205c18}, which contains their rule
 \end{quote}
 The unplanned analysis of \cref{sec:followupages} is \texttt{unplanned.py} in the same folder, added later with the results (commit \texttt{9995810}).
 
-\paragraph{Checks and limits.} An interrupted run continues after its last complete epoch, and a test confirms that the resulting weights are identical to those of an uninterrupted run. The runner refuses to continue if the settings, the code, or the PyTorch version have changed. The predictions, answer probabilities, and attention weights of every question were saved with checksums, and all accuracies were recomputed from the saved predictions without a difference. For the follow-up, we also verified before the runs that our version of the original noise has the same age distribution as a direct translation of the released code, that the training loop gives exactly the weights of the main study when the noise is drawn but not used, and that the original draw reproduces the saved predictions. During the runs, the predictions on clean stories were identical to the saved ones for every new draw. The follow-up results were computed a second time from the raw predictions with separate code. We did not test whether another machine or another PyTorch version gives identical weights.
+\paragraph{Checks and limits.} An interrupted run continues after its last complete epoch, and a test confirms that the resulting weights are identical to those of an uninterrupted run. The runner refuses to continue if the settings, the code, or the PyTorch version have changed. The predictions, answer probabilities, and attention weights of every question were saved with checksums, and all accuracies were recomputed from the saved predictions without a difference. For the follow-up, we also verified before the runs that our version of the original noise has the same age distribution as a direct translation of the released code, that the training loop gives exactly the weights of the main study when the noise is drawn but not used, and that the original draw reproduces the saved predictions. During the runs, the predictions on clean stories were identical to the saved ones for every new draw. Separate code computed the accuracies, contrasts, intervals, $p$-values, bootstraps, and verdicts a second time from the raw predictions, with the same results. In a fresh copy of the project with a new Python environment, the 100 saved models gave the same 16.5 million predictions. We did not repeat the training, and we did not test another computer.
 
 \input{floats/figA1_training}
 \input{floats/figA2_word_order}
@@ -50,10 +50,19 @@ All checks passed for the 2{,}959 eligible test questions.
 
 \paragraph{What the checks do not cover.} They show that the answer is unchanged, not that the stories remain natural. Added movements can make a story repetitive, and we did not evaluate this.
 
+\paragraph{Cut stories.}\label{app:coverage}
+The memory limit cuts the stories of 387 \QA{3} test questions, of which 347 are eligible. In training, the rule-based reader gives no answer for 11 of the 3{,}731 cut \QA{3} questions. In each of them, the cut removed the sentence in which the object was last taken. This sentence is not annotated as a supporting fact, but the reader needs it to follow the object, and it answers all 11 questions when this sentence alone is restored. We kept these questions, and we did not test whether they affected training.
+
+\paragraph{Ages covered by \extRN{} training.}
+Every individual age used in our tests occurs in this training, but not equally often: in \QA{2}, age~69 is presented only \res{cov.oldest.QA2.min} to \res{cov.oldest.QA2.max} times in 60 epochs, depending on the seed. Complete \emph{age patterns}, that is, the ages of all sentences of a story together, are mostly new. With 20 distractors, only \res{cov.pattern.QA1}\%, \res{cov.pattern.QA2}\%, and \res{cov.pattern.QA3}\% of the test patterns of \QA{1}, \QA{2}, and \QA{3} occurred in training (means over seeds). The empty ages are also placed by a different random procedure than the distractors.
+
 \input{floats/figA3_data}
 
 \section{Complete Results}\label{app:results}
 \cref{tab:hypotheses} gives the complete numbers of the ten hypotheses and the difference in each training seed. The $p$-values test a difference of zero, not the predicted minimum. \cref{tab:contrasts} separates the total drop of the \hop{3} model into its two contrasts for each task, training condition, and seed; sums can differ by 0.1 because of rounding. \cref{tab:sensitivity} contains the sensitivity analyses of P. Only its first two lines belong to the frozen protocol. The interval over seeds and stories draws both with replacement, and the lines without one seed repeat the frozen analysis on the four others.
+
+\paragraph{Number of seeds for H5.}\label{app:seeds}
+As a rough guide, a two-sided paired $t$-test at the 5\% level would need about 13 seeds to have 80\% power. This assumes a true difference of 5\pp, independent and normally distributed differences between seeds, and the standard deviation of our five runs (\res{H5.sd}\pp). That value is poorly estimated: over its 95\% interval, the number goes from 6 to 88 seeds. The test compares the difference with zero. Rejecting zero would not establish an effect of at least 5\pp, and it would not by itself satisfy all criteria that we applied to H5 (\cref{sec:statistics}).
 
 \input{floats/tabA1_hypotheses}
 \input{floats/tabA2_contrasts}
@@ -83,6 +92,8 @@ All analyses in this appendix were chosen after the test results and use the sam
 
 \paragraph{Choice of the recipe.} \cref{fig:development,tab:development} summarize how the model and the recipe were chosen, on clean stories and validation questions only. On \QA{2}, the \hop{3} model did not learn without the matrix $\matH$ in any of 9 runs, with either of the two optimizers tried. With $\matH$, all 44 runs learned the task, in both training conditions. On \QA{3}, $\matH$ was not necessary: with the SGD recipe, the three runs without it reached \res{devH.QA3.no}\% on average, against \res{devH.QA3.yes}\% for the ten with it. We kept $\matH$ for all \memnn{} models so that they differ only in the number of hops. The \hop{1} model learned neither \QA{2} nor \QA{3} with either optimizer tried, so its failure is not specific to the final recipe. The SGD recipe was selected because all its \hop{3} runs with $\matH$ learned \QA{2} and \QA{3}. These scores were used to make the choice and are therefore optimistic; they are not results of this study.
 
+\paragraph{Rehearsal before the freeze.} The files of the technical rehearsal (\cref{sec:developmentphase}) were written between 23:09 and 23:14 on December 26, 2026. The hypotheses first appear in the commit of 23:21 on the same day; the previous version of the protocol had left them open. Seeds 42 to 44 had been used earlier with other settings.
+
 \paragraph{Published errors.} \cref{tab:published} places our clean test errors next to those of \citet{sukhbaatar2015end}. It is meant as a check of plausibility. The settings differ in too many ways to say which model is better. The \hop{1} model also fails on \QA{2} and \QA{3} in the original study.
 
 \input{floats/figA7_development}
@@ -91,9 +102,9 @@ All analyses in this appendix were chosen after the test results and use the sam
 
 \FloatBarrier
 \section{Error Analysis}\label{app:errors}
-This analysis is post-hoc and uses validation questions. \cref{fig:errors}a classifies the wrong answers of the \hop{3} \noRN{} models in the age-only control at $\budget=20$, with the five seeds together: \res{err.QA1.total} errors on \QA{1}, \res{err.QA2.total} on \QA{2}, and \res{err.QA3.total} on \QA{3}. The categories are another place where the person of the anchor has been, a place where only other people have been, and an answer that is not a place of the story.
+This analysis is post-hoc and uses validation questions. \cref{fig:errors}a classifies the wrong answers of the \hop{3} \noRN{} models in the age-only control at $\budget=20$, with the five seeds together: \res{err.QA1.total} errors on \QA{1}, \res{err.QA2.total} on \QA{2}, and \res{err.QA3.total} on \QA{3}. The categories are another place where the person of the anchor has been, a place where only other people have been, and an answer that is not a place of the story. Many wrong places belong to the first category anyway, so the shares need a reference. We assume that each of the five wrong locations is equally likely.
 
-The first category contains \res{err.QA1.same}\%, \res{err.QA2.same}\%, and \res{err.QA3.same}\% of the errors. The uniform-wrong-location reference of \cref{sec:example} gives \res{err.QA1.reference}\%, \res{err.QA2.reference}\%, and \res{err.QA3.reference}\%. It averages, over all questions, the share of the five wrong locations that belong to this category. It is not a significance test, and it does not describe how these models choose a wrong answer. The questions that the models get wrong may also differ from the average question.
+The first category contains \res{err.QA1.same}\%, \res{err.QA2.same}\%, and \res{err.QA3.same}\% of the errors. The uniform-wrong-location reference would give \res{err.QA1.reference}\%, \res{err.QA2.reference}\%, and \res{err.QA3.reference}\%. The observed shares are far above it on \QA{1} and \QA{2}, which is consistent with models that keep the person and select the wrong moment. On \QA{3}, the reference is already high, so the observed share says little. The reference is an average over all questions. It is not a significance test, and it does not describe how these models choose a wrong answer.
 
 \cref{fig:errors}b compares questions by the age of their anchor in the control. When it stays between 0 and 4, the \noRN{} models reach \res{knownage.QA1.no}\%, \res{knownage.QA2.no}\%, and \res{knownage.QA3.no}\% on \QA{1}, \QA{2}, and \QA{3}; when it becomes older, \res{newage.QA1.no}\%, \res{newage.QA2.no}\%, and \res{newage.QA3.no}\%. The two groups contain different questions, so this difference is not a controlled comparison, unlike the gaps of \cref{sec:gap}.
 
@@ -101,7 +112,7 @@ The first category contains \res{err.QA1.same}\%, \res{err.QA2.same}\%, and \res
 
 \FloatBarrier
 \section{Follow-Up Experiments in Detail}\label{app:followup}
-\cref{sec:followup} describes the design and the main results. The rules were fixed before the runs but after the results of the main study. No run failed, and no draw, seed, or assignment was left out.
+\cref{sec:followup} describes the design and the main results. The rules are in commit \texttt{f205c18}. No run failed, and no draw, seed, or assignment was left out.
 
 \paragraph{New draws.} \cref{tab:draws} gives every quantity. The intervals use the five averages over draws, one for each training seed. The protocol also planned a bootstrap that draws seeds, distractor draws, and stories together, and warned that it is probably too narrow with five seeds. For H5, it gives [\res{D.H5.crossed_low}, \res{D.H5.crossed_high}], which excludes zero, unlike the seed interval. We do not base any reading on it.
 
@@ -111,8 +122,9 @@ The first category contains \res{err.QA1.same}\%, \res{err.QA2.same}\%, and \res
 
 \paragraph{Random questions.} \cref{tab:questions} shows all models. On \QA{2}, the \BoW{} and the \hop{1} model give the new answer about as often as by chance.
 
-\paragraph{Age of the anchor.} \cref{tab:anchorfollowup} is post-hoc and was not planned. For a new question, the anchor is the last event in which the object was taken or dropped or, in \QA{1}, the last movement of the person.
+\paragraph{Age of the anchor.} \cref{fig:anchorfollowup,tab:anchorfollowup} are post-hoc and were not planned. For a new question, the anchor is the last event in which the object was taken or dropped or, in \QA{1}, the last movement of the person.
 
+\input{floats/figA9_anchor_followup}
 \input{floats/tabA8_draws}
 \input{floats/tabA9_original_rn}
 \input{floats/tabA10_original_rn_budgets}
@@ -124,7 +136,7 @@ The first category contains \res{err.QA1.same}\%, \res{err.QA2.same}\%, and \res
 The approved project proposal asked how the number of hops affects the accuracy of \memnn{} on multi-fact questions as irrelevant sentences are added. It planned to compare the \hop{1} and \hop{3} models and the \BoW{} with 0, 5, 10, and 20 distractors. The final study differs from it as follows. The first five changes were made before the main protocol was frozen.
 \begin{itemize}
   \item \textbf{Age-only control.} Added after we noticed that distractors also change the ages of the original sentences.
-  \item \textbf{\extRN{} training.} Added as a separate training condition, to test whether varied ages in training reduce the losses.
+  \item \textbf{Extended-RN training.} Added as a separate training condition, to test whether varied ages in training reduce the losses.
   \item \textbf{\hop{2} model.} Added on \QA{2}, because the \hop{1} model did not learn this task even without distractors.
   \item \textbf{Memory.} The proposal expected a memory that holds all sentences. The final memory holds the 50 most recent original sentences and all distractors, which cuts long \QA{3} stories (\cref{sec:eligibility}).
   \item \textbf{Data version.} An early version of the proposal named another release of the data. We use \texttt{en-10k} and hold out 10\% of the training stories for validation.

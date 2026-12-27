@@ -2,7 +2,7 @@
 We list the most serious limitations first.
 
 \paragraph{Few seeds and one data split.}
-Each configuration has five seeds. The size of P depends strongly on them, and we do not know why. Twenty new draws of distractors keep the label of P only in \res{D.P.same} cases, the smallest number that we had accepted as stable, and they do not reduce the uncertainty between seeds (\cref{sec:draws}). All runs share one data split, whose variation is not part of any interval, and the intervals of the first evaluation do not include the variation between draws. They are therefore likely to understate the total uncertainty.
+Each configuration has five seeds. The size of P depends strongly on them, and we do not know why. New draws of distractors do not reduce this uncertainty, and P keeps its label in only \res{D.P.same} of 20 of them (\cref{sec:draws}). All runs share one data split, whose variation is not part of any interval, and the intervals of the first evaluation do not include the variation between draws. They are therefore likely to understate the total uncertainty.
 
 \paragraph{The reference condition is not the original recipe.}
 Our \noRN{} training omits the random noise of \citet{sukhbaatar2015end}, and our implementation differs from theirs in other ways (\cref{sec:differences}). The age contrast is smaller with the original noise, and its size on \QA{3} is then inconclusive (\cref{sec:originalrn}). We tested this noise only for the \hop{3} model and without the other parts of the published recipe, so the size of the effect in the original model is unknown. The recipe was also selected so that multi-hop models learn the clean tasks, and we tested one embedding size.
@@ -14,19 +14,19 @@ In bAbI, the anchor is always close to the end of the clean story. This property
 Our distractors are movements of unrelated people. The small content contrasts hold for these sentences only. Distractors about the same person or object may reduce accuracy much more, as competing statements do in language models \citep{gao2026first,liu2026length}.
 
 \paragraph{Contrasts, not independent causes.}
-The two contrasts depend on the order of the changes and may interact (\cref{sec:agecontrol}). We measured only one order. The comparison between them was not a hypothesis, and it is exploratory. With \origRN{} training, it was a secondary follow-up question.
+The two contrasts depend on the order of the changes and may interact (\cref{sec:agecontrol}). We measured only one order, and with \noRN{} training their comparison was not a hypothesis.
 
 \paragraph{A post-hoc and incomplete explanation.}
-The analyses of \cref{sec:posthoc,sec:followupages} were chosen after the test results and use the same generator, mostly with the same models. They do not account for all losses, and \QA{3} fits them less well. The interventions change what the model receives, but the step from their results to what the model learned remains an interpretation.
+The analyses of \cref{sec:posthoc,sec:followupages} were chosen after the test results. They do not account for all losses, and \QA{3} fits them less well. The interventions change what the model receives, but the step from their results to what the model learned remains an interpretation.
 
 \paragraph{Hops and reasoning.}
 The \hop{1} model did not learn clean \QA{2} or \QA{3}, which leaves only one comparison between hop counts. With random questions, our models react to the question, but often incorrectly on \QA{2} and \QA{3} (\cref{sec:randomquestions}). This test uses unusual inputs and a selected group of questions, which is small on \QA{3}. It does not measure what a model trained without useful questions could learn, as \citet{kaushik2018much} do. Neither high accuracy, nor a reaction to the question, nor attention weights show that our models follow the intended steps.
 
 \paragraph{Access to data before the freeze.}
-The test files were read once for descriptive statistics, and a technical rehearsal produced validation scores with distractors for \QA{2} and \QA{3}. The rehearsal ended minutes before the hypotheses were committed. Our records state that these scores were not examined, but this cannot be verified from outside (\cref{sec:developmentphase}). The protocol was fixed in our own repository and not in a public registry.
+The test files were read once for descriptive statistics, and a technical rehearsal produced validation scores with distractors for \QA{2} and \QA{3}. Our records state that these scores were not examined, but this cannot be verified from outside (\cref{sec:developmentphase}). The protocol was fixed in our own repository and not in a public registry.
 
 \paragraph{Follow-up experiments are not a replication.}
-Their rules were fixed before they were run, but we wrote them after seeing all earlier results. They use the same test questions, which have now been used several times, and the same training seeds. The 20 draws are repeated measurements of the same models. An independent replication would need new data, new seeds, and preferably other authors.
+Their rules were fixed before they were run, but we wrote them after seeing all earlier results. They use the same test questions, which have now been used several times, and the same training seeds. An independent replication would need new data, new seeds, and preferably other authors.
 
 \paragraph{Selection in \QA{3}.}
 The 41 \QA{3} questions without an eligible distractor come from longer stories, and the memory limit cuts the story of more than a third of the \QA{3} test questions (\cref{sec:eligibility}). The \QA{3} results do not represent very long stories.

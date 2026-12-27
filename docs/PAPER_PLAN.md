@@ -298,7 +298,9 @@ Target: about 35 references, all read at least in the relevant part. "Checked" m
 | 12.6E (approved) | 9 Discussion, 10 Limitations, 11 Conclusion |
 | 12.6F (approved as complete draft, not submission-ready) | Abstract, appendices |
 
-**Lab 12.9, after the follow-up experiments (waiting for review).** New Section 9, Follow-Up Experiments; Discussion, Limitations and Conclusion are now 10, 11 and 12. New Figures 13 to 16, Table 4, Tables A8 to A12 and Appendix G; the old Table 4 is now Table 5. The page budget below no longer applies: clarity comes first.
+**Lab 12.9, after the follow-up experiments (approved).** New Section 9, Follow-Up Experiments; Discussion, Limitations and Conclusion are now 10, 11 and 12. New Figures 13 to 16, Table 4, Tables A8 to A12 and Appendix G; the old Table 4 is now Table 5. The page budget below no longer applies: clarity comes first.
+
+**Lab 12.11, editorial review:** main text 25 pages; Figure 16 became Figure A9. See [EDITORIAL_REPORT.md](EDITORIAL_REPORT.md).
 
 Then: check of every number, claim and reference, and reading by both authors.
 

@@ -565,7 +565,7 @@ def fig15_questions():
     return fig
 
 
-def fig16_anchor_followup():
+def figA9_anchor_followup():
     table = pd.read_csv(FOLLOW / "unplanned_by_anchor_age.csv").query("model == '3-hop'")
     fig = ps.new_figure(ps.DOUBLE, 62)
     axes = fig.subplots(1, 4, sharey=True, gridspec_kw={"left": 0.08, "right": 0.99, "bottom": 0.17, "top": 0.83, "wspace": 0.1})
@@ -584,7 +584,7 @@ def fig16_anchor_followup():
     axes[0].set_ylabel("Test accuracy, 3-hop")
     fig.legend(handles=three_keys(lw=0.8) + [Line2D([], [], color=HOP3, ls="", marker="|", ms=7, mew=0.7, label="range of seeds")],
                loc="upper center", bbox_to_anchor=(0.54, 1.02), ncol=4, columnspacing=2, handlelength=2.2)
-    ps.save(fig, "fig16_anchor_followup", MAIN)
+    ps.save(fig, "figA9_anchor_followup", APPENDIX)
     return fig
 
 

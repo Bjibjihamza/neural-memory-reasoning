@@ -167,7 +167,7 @@ All are vector files (SVG and PDF). **Use** says if the figure is ready; it does
 | L2 | **One distractor draw.** Its variation was never measured and is in no interval | all distractor results |
 | L3 | **Simple distractors:** moves of unrelated people only | any general sentence on "distractors" |
 | L4 | **Synthetic data.** The key fact is always close to the end. This property may itself create the age effect | F1, F6 to F10, any sentence on real language |
-| L5 | **Age part and content part come from a subtraction.** They can interact | P, F1 |
+| L5 | **Age part and content part come from a subtraction.** They can interact, and they depend on the order of the two changes. They are contrasts, not independent causal effects | P, F1 |
 | L6 | **1-hop fails on clean QA2 and QA3,** so 1-hop against 3-hop says nothing about robustness there | the original research question |
 | L7 | **The mechanism is post-hoc,** on the same trained models and the same generator | F5 to F11 |
 | L8 | **The mechanism is incomplete.** With a known anchor age, QA2 still falls to 88% (validation). A gap of 10 before the anchor costs 10 points on QA2 and 14 on QA3 (test) | F6 to F9 |
@@ -180,6 +180,9 @@ All are vector files (SVG and PDF). **Use** says if the figure is ready; it does
 | L15 | Attention shows where the model reads; it does not prove reasoning | F9, heatmaps |
 | L17 | Random-age training is **not new**: the original paper already adds 10% of random empty memories to regularize `T_A`. Ours is a stronger variant | H4, F2, F10 |
 | L16 | We do not know **why** the content effect of P differs between seeds | P |
+| L18 | **Standard training is no-RN:** it omits the 10% random noise of the original recipe. We never trained that condition, so the age effect may be smaller with it | F1, H2, H4, any sentence on "MemN2N" |
+| L19 | **No test with a random question.** Kaushik and Lipton (2018) reach 86% on QA2 that way with another memory network. 18% of our QA2 test questions mention only one object | the word "reasoning" |
+| L20 | Extends L2: the seeds change **only the training**. One data split and one set of distractors | all intervals |
 
 ## 7. Differences between the proposal and the final work
 The paper should follow the final work and, where useful, say what changed.

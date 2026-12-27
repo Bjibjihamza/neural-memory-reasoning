@@ -21,3 +21,6 @@ Local copies of the PDFs may be placed in `research/papers/` and are ignored by 
 
 ## Reading workflow
 Each reader adds a few points to `LITERATURE_NOTES.md`: problem, main mechanism, equations, assumptions, reproducibility questions, relevant figure numbers. Discuss open points together before coding.
+
+## Literature review for the paper
+See [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md) (synthesis, comparison matrix, reading level of each paper) and [references.bib](references.bib).

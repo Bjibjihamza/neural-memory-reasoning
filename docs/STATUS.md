@@ -22,7 +22,8 @@
 ## Now / next
 - [x] Story of the paper decided, title unchanged ([inventory](PAPER_INVENTORY.md)).
 - [x] [Paper plan](PAPER_PLAN.md) approved: outline, pages, figures, tables.
-- [ ] Literature review, then approve the scientific positioning and the visual identity.
+- [x] [Literature review](../research/LITERATURE_REVIEW.md) and scientific positioning approved.
+- [ ] Visual identity: design system and three pilot figures to approve.
 - [ ] Lab 12: the report. **Not started**, on purpose.
 
 ## Outstanding issues

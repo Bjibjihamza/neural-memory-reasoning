@@ -31,6 +31,20 @@ This comparison was **not** one of our hypotheses. The abstract must say "we obs
 
 **The 75 comparisons are not 75 independent observations.** The three levels use the same models, the same questions and nested distractors, and the models share the test stories. So: no test, no p-value and no "75 successes" argument. We describe the pattern as *"in every seed, at every level"*, and the unit of replication stays the training seed (5 per configuration). The confirmatory support around it is P, H2 and H4.
 
+### Names used in the paper
+
+| Name in the paper | Meaning | Name in our files |
+|---|---|---|
+| **no-RN** | MemN2N trained with normal ages, **without** the random noise (RN) of the original recipe | `standard` |
+| **extended-RN** | the RN principle with 0 to 20 empty ages, whatever the story length | `random_age` |
+| **original RN** | 0 to 10% of empty ages (Sukhbaatar et al., 2015). **We did not train this condition** | none |
+| **age contrast** | accuracy on clean stories − accuracy on the same sentences with shifted ages | `age_part` |
+| **content contrast** | accuracy with shifted ages − accuracy with the distractors | `content_part` |
+
+**The two contrasts are not an independent causal decomposition.** They add up to the total drop by construction, because the shifted condition is between the two others. The content contrast is measured **at the shifted ages**; the other order (distractors present, ages normal) was not measured, and the two changes may interact. So we write "the drop when only the ages change" and "the further drop when the distractor sentences are added". We do not write "caused by", "due to", "explains x% of the loss" or "independent effects".
+
+The files, the frozen protocol and this plan keep the old names; only the paper and its figures use the new ones.
+
 ### What we may claim as a contribution
 
 | Claim | Allowed wording | Not allowed |
@@ -78,19 +92,19 @@ About 4 pages are floats and 15 pages are text, so roughly 12,000 words. This is
 - Say here, and not only at the end, that our reasoning about ages on QA2 was wrong.
 
 ### 2 Related Work (1.8)
-Five paragraphs, one per theme of Section 5: memory networks and bAbI; distractors and irrelevant context; position, length and time; shortcuts and multi-hop evaluation; attention as explanation, and good practice in evaluation. Each paragraph ends with the difference to our work.
+Closest work includes Sinha et al. (2022), Kiyono et al. (2021) and Tao et al. (2023). Five paragraphs, one per theme of Section 5: memory networks and bAbI; distractors and irrelevant context; position, length and time; shortcuts and multi-hop evaluation; attention as explanation, and good practice in evaluation. Each paragraph ends with the difference to our work.
 
 ### 3 Background: Tasks and Model (1.7)
 - 3.1 bAbI QA1–QA3: one example, supporting facts, sizes, split. **Table 1**.
 - 3.2 MemN2N: memory, attention, hops, `H`, temporal encoding with equations for `T_A` and `T_C`. **Fig. 2**.
-- 3.3 What we changed from the original paper: no position encoding, no linear start, no random noise in standard training, 60 epochs, no choice of the best of 10 runs. Not a full reproduction.
+- 3.3 What we changed from the original paper: no position encoding, no linear start, no RN in the no-RN condition, 60 epochs, no choice of the best of 10 runs. Not a full reproduction.
 - 3.4 Baseline. Call it **"BoW classifier"**: in the original paper, "BoW" is the name of a sentence encoding, and readers could confuse them.
 
 ### 4 Distractors and the Age-Shift Control (1.7)
 - 4.1 How distractors are made: unrelated people, nested levels, answer checked by a rule-based reader.
 - 4.2 The confound, with the definition of age.
-- 4.3 The control, and the equation *total drop = age part + content part*. Say at once that the two parts may interact.
-- 4.4 Random-age training, presented as a variant of the original random noise.
+- 4.3 The control, next to the position shifts of Sinha et al. (2022) and the length control of Levy et al. (2024). Definition of the **age contrast** and the **content contrast**. Say at once that they add up by construction, depend on the order of the two changes, and are not independent causal effects.
+- 4.4 Opens with the original RN, then defines **extended-RN** and **no-RN**, with the small table of the literature review (largest number of empty ages: 1, 5 and 5 against 20).
 - 4.5 Eligible questions and memory limit (QA3).
 
 ### 5 Experimental Protocol (1.9)
@@ -108,8 +122,8 @@ Five paragraphs, one per theme of Section 5: memory networks and bAbI; distracto
 
 ### 7 Exploratory Results: Ages Against Content (1.5)
 - 7.1 Curves by level. **Fig. 6**.
-- 7.2 The central claim: age part against content part. **Fig. 7**.
-- 7.3 Random-age training reduces the loss **and** the variation between seeds.
+- 7.2 The central observation: age contrast next to content contrast. **Fig. 7**.
+- 7.3 Extended-RN training reduces the loss **and** the variation between seeds.
 - 7.4 Why 1-hop on QA2 and QA3 says nothing about robustness.
 - 7.5 The turning point: why "only 1% unseen ages" was the wrong count.
 
@@ -117,7 +131,7 @@ Five paragraphs, one per theme of Section 5: memory networks and bAbI; distracto
 Opens with a fixed sentence: *"All analyses in this section were chosen after the test results. They use the same trained models."*
 - 8.1 The age of the anchor in training, and the step at age 5. **Fig. 8**.
 - 8.2 The same gap at two places, with the claims written before the check. **Fig. 9**.
-- 8.3 Temporal embeddings: ages seen but never useful (QA1), and the different picture of QA3. **Fig. 10**.
+- 8.3 Temporal embeddings: ages seen but never useful (QA1), and the different picture of QA3. Frequency of a position (Tao et al., 2023) against its role for the answer (Ko et al., 2020). **Fig. 10**.
 - 8.4 One example of failure, chosen by a rule. **Fig. 11**. Errors keep the person and lose the order.
 - 8.5 What the explanation does not cover: 88% with a known anchor age; QA3 varies between seeds; the test with only one table was invalid.
 
@@ -129,7 +143,7 @@ Opens with a fixed sentence: *"All analyses in this section were chosen after th
 - 9.5 The next experiment: the new hypothesis of Lab 10, and more seeds.
 
 ### 10 Limitations (0.8)
-L1 to L8 and L16 of the inventory, the most serious first. The others go where they matter (QA3 selection in Section 4, for example).
+L1 to L8, L16 and the new L18 (no-RN is not the original recipe), L19 (no test with a random question) and L20 (seeds change only the training) of the inventory, the most serious first. The others go where they matter (QA3 selection in Section 4, for example).
 
 ### 11 Conclusion (0.4)
 Three sentences of results with their strength, one of limits, one of advice.
@@ -221,6 +235,7 @@ A. Hyperparameters and reproducibility. B. Distractor algorithm and integrity ch
 ---
 
 ## 5. Related-work strategy
+**Done on 2026-12-27:** see the [literature review](../research/LITERATURE_REVIEW.md). It adds three very close papers and proposes changes to Sections 2, 4, 8 and 10 of the paper. **Approved on 2026-12-27** and applied here.
 
 ### Closest work: read these first
 They decide how we may describe our contribution.

@@ -1,6 +1,6 @@
 # Verification report of the reproducibility package
 
-**Date:** 2026-12-27 (Lab 12.10). **Tested code:** commit `5704820`. Later changes: this report, two numbers of the README, and one line of `verify_artifacts.py` that avoids unpacking the same file twice; `extract` and `files` were tested again. **Published:** no. **License:** none chosen yet.
+**Date:** 2026-12-27 (Lab 12.10). **Tested code:** commit `5704820`. Later changes: this report, two numbers of the README, and one line of `verify_artifacts.py` that avoids unpacking the same file twice; `extract` and `files` were tested again. `code.zip` was built again in Lab 12.12A with the edited paper (Labs 12.11 and 12.12A); the data archives are the same files. **Published:** no. **License:** none chosen yet.
 **Limit:** all tests ran on **one computer**, the one of the experiments, with new copies and a new Python environment. The scripts were written with the same assistance as the study. A test by the second author on another computer is still needed.
 
 ## 1. Package

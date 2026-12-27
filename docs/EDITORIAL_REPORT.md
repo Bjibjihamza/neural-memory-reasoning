@@ -22,7 +22,9 @@
 | Types of errors and their reference | F |
 | Old Figure 16 (unplanned analysis), now Figure A9 | G |
 
-Removed: repeated sentences, three test questions of QA1 in the validation split, and some values of single seeds that Table A1 and Table A8 contain.
+Removed: repeated sentences and some values of single seeds that Table A1 and Table A8 contain.
+
+**Correction (Lab 12.12A):** this review had also removed the note that three QA1 test questions occur in our validation split. That was a mistake; the note is back in Section 3.1. A caveat about H5 was put back in the Discussion.
 
 ## 3. Claims made more careful
 | Before | Now |
@@ -38,7 +40,7 @@ Added: with the original noise, new QA2 questions with an anchor at age 8 or mor
 
 ## 4. Figures, tables, references
 - All 24 figures and 18 tables are kept and cited in the text. Every page was read in its final layout.
-- 42 references, all cited, none missing. Titles and authors of the 11 references with an arXiv link agree with arXiv. We did not check the other entries against their source again in this lab.
+- 42 references, all cited, none missing. Titles and authors of the 11 references with an arXiv link agree with arXiv. The other entries were checked in Lab 12.12A (all but Holm, 1979).
 - Captions of Figures 3 and A2 and Table 1 rewritten.
 - Two bibliography lines are 0.5 mm too wide. Not visible in print.
 

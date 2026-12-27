@@ -30,7 +30,8 @@
 - [x] Lab 12.7: [audit](PAPER_AUDIT.md). Lab 12.8: corrections and three follow-up experiments ([protocol](FOLLOWUP_PROTOCOL.md), [results](../experiments/lab12_followup/RESULTS.md)).
 - [x] Lab 12.9: follow-up results integrated in the paper, approved.
 - [x] Lab 12.10: reproducibility package ([report](../artifact/VERIFICATION_REPORT.md)), approved. Not published, no license yet.
-- [ ] Lab 12.11: shorter manuscript and editorial review ([report](EDITORIAL_REPORT.md)); waiting for approval.
+- [x] Lab 12.11: shorter manuscript and editorial review ([report](EDITORIAL_REPORT.md)), provisionally approved.
+- [ ] Lab 12.12A: [author review](AUTHOR_REVIEW.md) and [check on another computer](VERIFY_ON_ANOTHER_COMPUTER.md); waiting for both authors.
 - [ ] Zenodo package ([plan](ARTIFACT_PLAN.md)), after the review. Not to be published yet.
 
 ## Outstanding issues

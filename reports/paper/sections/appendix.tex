@@ -1,7 +1,23 @@
 \startappendix
 \section{Reproducibility}\label{app:reproducibility}
-\plan{Hyperparameters, random generators, machine, versions, commands. Training curves: \cref{fig:training}. Baseline: \cref{fig:wordorder}.}
-\filler{300}
+\paragraph{Data.} bAbI tasks 1--20, version 1.2, folder \texttt{en-10k}, license CC BY 3.0. The SHA-256 checksum of the archive starts with \texttt{84f5296ab9a1ad0d} and ends with \texttt{75e0fb81573c}. The training stories are split by story with \texttt{train\_test\_split} of scikit-learn (10\% for validation, \texttt{random\_state=42}). Words are lowercased, the final period or question mark is removed, and sentences are split at spaces. Words that do not occur in the training split are mapped to one unknown symbol.
+
+\paragraph{Models and training.} All settings are listed in \cref{tab:setup} and \cref{sec:design}. All weights are drawn from $\mathcal{N}(0,0.1^2)$, padding vectors are fixed at zero, and no layer has a bias. The loss is the cross-entropy summed over a batch of 32 questions; the last batch of an epoch is smaller. If the norm of the gradient of all parameters together exceeds 40, the gradient is rescaled to this norm. The epoch with the lowest mean validation loss is kept, and the earliest one in case of a tie. \cref{fig:training} shows all 85 runs, and \cref{fig:wordorder} illustrates a limitation of the baseline.
+
+\paragraph{Random generators.} The training seed $s\in\{42,\dots,46\}$ initializes the PyTorch generator that draws the weights and a second one that shuffles the training questions at each epoch. The empty ages of \extRN{} come from a third generator with seed $s+1000$. The distractors of a question come from a Python generator whose seed is the text \texttt{42-}\emph{story}\texttt{-}\emph{question}, so they do not depend on the model, on the training seed, or on the order of the questions. The bootstrap of each hypothesis uses the NumPy generator with seed 0.
+
+\paragraph{Software and hardware.} Python 3.12.15, PyTorch 2.14.1 (CPU version), NumPy 2.5.4, scikit-learn 1.9.1, and pandas 3.1.0 on Windows 11. The runs used an Intel Core i5-10300H processor without a graphics card, two runs at a time with one thread each, and took 1 hour and 54 minutes in total.
+
+\paragraph{Commands.} From the main folder of the project, with commit \texttt{a1bee59}:
+\begin{quote}\small
+\texttt{python experiments/lab09/run.py train -{}-jobs 2}\\
+\texttt{python experiments/lab09/run.py evaluate -{}-split test}\\
+\texttt{python experiments/lab09/analyze.py}
+\end{quote}
+The first command trains the 85 runs, the second applies the integrity checks and evaluates the selected models, and the third computes the hypotheses. The tables and the generated numbers of this paper are written by \texttt{reports/paper/make\_tables.py}, and the facts about age coverage and truncation in \cref{sec:control} by \texttt{reports/paper/checks/method\_facts.py}.
+
+\paragraph{Checks and limits.} An interrupted run continues after its last complete epoch, and a test confirms that the resulting weights are identical to those of an uninterrupted run. The runner refuses to continue if the settings, the code, or the PyTorch version have changed. The predictions, answer probabilities, and attention weights of every question were saved with checksums, and all accuracies were recomputed from the saved predictions without a difference. We did not test whether another machine or another PyTorch version gives identical weights.
+
 \input{floats/figA1_training}
 \input{floats/figA2_word_order}
 
@@ -29,7 +45,9 @@
 
 \FloatBarrier
 \section{Development Study}\label{app:development}
-\plan{Choice of $\matH$ and of the recipe, on validation questions (\cref{fig:development,tab:development}). Our clean errors next to the published ones (\cref{tab:published}).}
+\paragraph{Runs outside the table.} \cref{tab:development} contains the 132 runs of the convergence study. Two groups of development runs are not in it. Six runs tested the \hop{2} model on clean stories: all three seeds learned \QA{2} (validation accuracy \res{dev2.QA2.min}\% to \res{dev2.QA2.max}\%), and two of three learned \QA{3} (\res{dev2.QA3.list}). Six further runs of the \hop{3} model, with $\matH$ initialized as the identity matrix, also learned \QA{2} according to our notes. Their results were not saved in the data file, and the current script does not offer this option, so we cannot report their values. The final models do not use this initialization.
+
+\plan{To write in 12.6F: choice of $\matH$ and of the recipe, on validation questions (\cref{fig:development,tab:development}). Our clean errors next to the published ones (\cref{tab:published}).}
 \filler{200}
 \input{floats/figA7_development}
 \input{floats/tabA6_development}

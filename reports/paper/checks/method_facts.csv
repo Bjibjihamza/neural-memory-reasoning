@@ -1,0 +1,115 @@
+fact,task,seed,value
+parameters BoW,QA1,,2016.0
+parameters 1-hop,QA1,,8192.0
+parameters 2-hop,QA1,,8192.0
+parameters 3-hop,QA1,,8192.0
+"new age for no-RN, share of original sentences, N=5",QA1,,0.194
+"new age for no-RN, share of original sentences, N=10",QA1,,0.4151666666666667
+"new age for no-RN, share of original sentences, N=20",QA1,,0.6261666666666666
+"extended-RN, oldest age in training",QA1,42,29.0
+"extended-RN, times the oldest age was presented",QA1,42,810.0
+"extended-RN, times the most frequent age was presented",QA1,42,235371.0
+"extended-RN, share of test age patterns also in training, N=5",QA1,42,0.962
+"extended-RN, share of test age patterns also in training, N=10",QA1,42,0.61
+"extended-RN, share of test age patterns also in training, N=20",QA1,42,0.254
+"extended-RN, oldest age in training",QA1,43,29.0
+"extended-RN, times the oldest age was presented",QA1,43,748.0
+"extended-RN, times the most frequent age was presented",QA1,43,235677.0
+"extended-RN, share of test age patterns also in training, N=5",QA1,43,0.963
+"extended-RN, share of test age patterns also in training, N=10",QA1,43,0.629
+"extended-RN, share of test age patterns also in training, N=20",QA1,43,0.25
+"extended-RN, oldest age in training",QA1,44,29.0
+"extended-RN, times the oldest age was presented",QA1,44,803.0
+"extended-RN, times the most frequent age was presented",QA1,44,235189.0
+"extended-RN, share of test age patterns also in training, N=5",QA1,44,0.97
+"extended-RN, share of test age patterns also in training, N=10",QA1,44,0.624
+"extended-RN, share of test age patterns also in training, N=20",QA1,44,0.247
+"extended-RN, oldest age in training",QA1,45,29.0
+"extended-RN, times the oldest age was presented",QA1,45,746.0
+"extended-RN, times the most frequent age was presented",QA1,45,235797.0
+"extended-RN, share of test age patterns also in training, N=5",QA1,45,0.958
+"extended-RN, share of test age patterns also in training, N=10",QA1,45,0.613
+"extended-RN, share of test age patterns also in training, N=20",QA1,45,0.244
+"extended-RN, oldest age in training",QA1,46,29.0
+"extended-RN, times the oldest age was presented",QA1,46,782.0
+"extended-RN, times the most frequent age was presented",QA1,46,234928.0
+"extended-RN, share of test age patterns also in training, N=5",QA1,46,0.974
+"extended-RN, share of test age patterns also in training, N=10",QA1,46,0.622
+"extended-RN, share of test age patterns also in training, N=20",QA1,46,0.245
+parameters BoW,QA2,,3360.0
+parameters 1-hop,QA2,,9984.0
+parameters 2-hop,QA2,,9984.0
+parameters 3-hop,QA2,,9984.0
+"new age for no-RN, share of original sentences, N=5",QA2,,0.0017704918032786885
+"new age for no-RN, share of original sentences, N=10",QA2,,0.0032131147540983606
+"new age for no-RN, share of original sentences, N=20",QA2,,0.009836065573770493
+"extended-RN, oldest age in training",QA2,42,69.0
+"extended-RN, times the oldest age was presented",QA2,42,37.0
+"extended-RN, times the most frequent age was presented",QA2,42,337692.0
+"extended-RN, share of test age patterns also in training, N=5",QA2,42,0.44
+"extended-RN, share of test age patterns also in training, N=10",QA2,42,0.109
+"extended-RN, share of test age patterns also in training, N=20",QA2,42,0.019
+"extended-RN, oldest age in training",QA2,43,69.0
+"extended-RN, times the oldest age was presented",QA2,43,26.0
+"extended-RN, times the most frequent age was presented",QA2,43,337768.0
+"extended-RN, share of test age patterns also in training, N=5",QA2,43,0.438
+"extended-RN, share of test age patterns also in training, N=10",QA2,43,0.095
+"extended-RN, share of test age patterns also in training, N=20",QA2,43,0.019
+"extended-RN, oldest age in training",QA2,44,69.0
+"extended-RN, times the oldest age was presented",QA2,44,24.0
+"extended-RN, times the most frequent age was presented",QA2,44,337482.0
+"extended-RN, share of test age patterns also in training, N=5",QA2,44,0.452
+"extended-RN, share of test age patterns also in training, N=10",QA2,44,0.113
+"extended-RN, share of test age patterns also in training, N=20",QA2,44,0.018
+"extended-RN, oldest age in training",QA2,45,69.0
+"extended-RN, times the oldest age was presented",QA2,45,20.0
+"extended-RN, times the most frequent age was presented",QA2,45,337448.0
+"extended-RN, share of test age patterns also in training, N=5",QA2,45,0.443
+"extended-RN, share of test age patterns also in training, N=10",QA2,45,0.107
+"extended-RN, share of test age patterns also in training, N=20",QA2,45,0.023
+"extended-RN, oldest age in training",QA2,46,69.0
+"extended-RN, times the oldest age was presented",QA2,46,29.0
+"extended-RN, times the most frequent age was presented",QA2,46,337530.0
+"extended-RN, share of test age patterns also in training, N=5",QA2,46,0.426
+"extended-RN, share of test age patterns also in training, N=10",QA2,46,0.102
+"extended-RN, share of test age patterns also in training, N=20",QA2,46,0.021
+parameters BoW,QA3,,3456.0
+parameters 1-hop,QA3,,10112.0
+parameters 2-hop,QA3,,10112.0
+parameters 3-hop,QA3,,10112.0
+"new age for no-RN, share of original sentences, N=5",QA3,,0.049974998611033945
+"new age for no-RN, share of original sentences, N=10",QA3,,0.09933885215845324
+"new age for no-RN, share of original sentences, N=20",QA3,,0.20234457469859438
+"extended-RN, oldest age in training",QA3,42,69.0
+"extended-RN, times the oldest age was presented",QA3,42,7731.0
+"extended-RN, times the most frequent age was presented",QA3,42,423408.0
+"extended-RN, share of test age patterns also in training, N=5",QA3,42,0.043795620437956206
+"extended-RN, share of test age patterns also in training, N=10",QA3,42,0.004171011470281543
+"extended-RN, share of test age patterns also in training, N=20",QA3,42,0.0031282586027111575
+"extended-RN, oldest age in training",QA3,43,69.0
+"extended-RN, times the oldest age was presented",QA3,43,7595.0
+"extended-RN, times the most frequent age was presented",QA3,43,423539.0
+"extended-RN, share of test age patterns also in training, N=5",QA3,43,0.04275286757038582
+"extended-RN, share of test age patterns also in training, N=10",QA3,43,0.009384775808133473
+"extended-RN, share of test age patterns also in training, N=20",QA3,43,0.0020855057351407717
+"extended-RN, oldest age in training",QA3,44,69.0
+"extended-RN, times the oldest age was presented",QA3,44,7439.0
+"extended-RN, times the most frequent age was presented",QA3,44,423580.0
+"extended-RN, share of test age patterns also in training, N=5",QA3,44,0.045881126173096975
+"extended-RN, share of test age patterns also in training, N=10",QA3,44,0.0072992700729927005
+"extended-RN, share of test age patterns also in training, N=20",QA3,44,0.0010427528675703858
+"extended-RN, oldest age in training",QA3,45,69.0
+"extended-RN, times the oldest age was presented",QA3,45,7505.0
+"extended-RN, times the most frequent age was presented",QA3,45,423445.0
+"extended-RN, share of test age patterns also in training, N=5",QA3,45,0.04171011470281543
+"extended-RN, share of test age patterns also in training, N=10",QA3,45,0.009384775808133473
+"extended-RN, share of test age patterns also in training, N=20",QA3,45,0.0020855057351407717
+"extended-RN, oldest age in training",QA3,46,69.0
+"extended-RN, times the oldest age was presented",QA3,46,7611.0
+"extended-RN, times the most frequent age was presented",QA3,46,423490.0
+"extended-RN, share of test age patterns also in training, N=5",QA3,46,0.0364963503649635
+"extended-RN, share of test age patterns also in training, N=10",QA3,46,0.005213764337851929
+"extended-RN, share of test age patterns also in training, N=20",QA3,46,0.0010427528675703858
+truncated training questions,QA3,,3731.0
+reader gives no answer after truncation,QA3,,11.0
+fixed by restoring only the cut sentence where the object was taken,QA3,,11.0

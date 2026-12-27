@@ -1,27 +1,56 @@
 \section{Distractors and the Age-Only Control}\label{sec:control}
 \subsection{Distractor Generation}\label{sec:distractors}
-\plan{Unrelated people, nested budgets $\budget\in\{5,10,20\}$, answer checked by a rule-based reader (\cref{app:distractors}).}
-\filler{250}
+A distractor is a sentence such as ``Sandra travelled to the office.'' It describes a movement of a person who is \emph{unrelated} to the question. In \QA{1}, this is anyone except the person asked about. In \QA{2} and \QA{3}, it is anyone who never takes or drops the object asked about in the sentences before the question. For each question, we insert 20 distractors one after another:
+\begin{enumerate}
+  \item Draw a position uniformly among all gaps of the current story, including the gap after the last sentence. In a story of more than 50 sentences, only gaps next to or between its 50 most recent original sentences are used.
+  \item Choose an unrelated person at random among those whose next event after this gap, if any, is a movement. This prevents a contradiction with a later action on an object. If there is no such person, draw another gap.
+  \item Choose at random one of the five movement verbs of bAbI and a location that differs from those of the person's previous and next movements.
+\end{enumerate}
+The stories after 5, 10, and 20 insertions are the test stories for the budgets $\budget\in\{5,10,20\}$, so that the smaller sets are contained in the larger ones. The wording and order of the original sentences do not change.
+
+An independent rule-based reader, which contains no learned component, checked every generated story: the correct answer is unchanged and no event contradicts another. All words belong to the training vocabulary (\cref{app:distractors}). Distractors may still mention the location that is the correct answer. All models and training seeds are tested on the same single draw of distractors, whose variation we did not measure. We tested only this type of distractor, and the same budget fills a larger share of the memory in a short story than in a long one.
 
 \subsection{Two Changes in One Test}\label{sec:confound}
-\plan{A distractor test changes the content of the memory and the age of the sentences.}
-\filler{200}
+Let $g_i(\budget)$ be the number of distractors inserted after original sentence $i$. In the story with distractors, the age of this sentence becomes
+\begin{equation}
+  \age_i(\budget)=\age_i+g_i(\budget). \label{eq:shift}
+\end{equation}
+Older sentences are shifted at least as much as more recent ones, so their order is preserved, but the distances between them can grow. A test with distractors thus changes the content of the memory and, through $\ageA$ and $\ageC$, the representation of the original sentences.
 
-\subsection{A Matched Control}\label{sec:agecontrol}
-\plan{The control, next to the position shifts of \citet{sinha2022curious} and the length control of \citet{levy2024same}. The definitions below are final.}
-\filler{200}
-Let $\acc{clean}$ be the accuracy on clean stories, $\acc{age}(\budget)$ the accuracy on the same sentences with the ages of the longer story, and $\acc{dist}(\budget)$ the accuracy with $\budget$ distractors. We define
+Some shifted ages never occur in \noRN{} training. The longest training story of \QA{1} has 10 sentences, so that ages above 9 are new. In \QA{2} and \QA{3}, the memory limit makes ages above 49 new. With 20 distractors, \res{new.QA1}\%, \res{new.QA2}\%, and \res{new.QA3}\% of the original sentences in memory receive a new age (\QA{1}, \QA{2}, \QA{3}; eligible test questions). The low value for \QA{2} was the basis of our expectation that ages would matter little there. As \cref{sec:turning} explains, it counts all sentences equally, whether or not they carry the answer.
+
+\subsection{The Age-Only Control}\label{sec:agecontrol}
+The control separates these two changes. For each question and each budget $\budget$:
+\begin{enumerate}
+  \item Build the memory of the clean story and the memory of the same story with $\budget$ distractors, after truncation (\cref{sec:eligibility}).
+  \item Identify each clean sentence in the longer memory by its line number in the story, not by its words, since the same sentence can occur twice.
+  \item Read its age $\age_i(\budget)$ there, the number of sentences after it.
+  \item Present the clean sentences to the model with $\age_i(\budget)$ in place of $\age_i$ in \cref{eq:input,eq:output}.
+\end{enumerate}
+The words, the order, and the number of sentences in the softmax are those of the clean story. Only the two age vectors of each sentence change, and they are exactly those that the sentence has in the test with distractors. Before any accuracy was computed, a separate check compared the ages by sentence identity for every question and budget; the evaluation would have stopped at the first difference. The idea of changing positions while keeping the text follows \citet{sinha2022curious}; here, the shifts are those created by the distractors of each question.
+
+Let $\acc{clean}$ be the accuracy on clean stories, $\acc{age}(\budget)$ the accuracy of the control, and $\acc{dist}(\budget)$ the accuracy with $\budget$ distractors, all on the same questions. Accuracy is the share of correct answers. We give accuracies in percent and their differences in percentage points; the axes of the figures show accuracy from 0 to 1. We define
 \begin{align}
   \dage(\budget) &= \acc{clean}-\acc{age}(\budget), \label{eq:age}\\
-  \dcontent(\budget) &= \acc{age}(\budget)-\acc{dist}(\budget). \label{eq:content}
+  \dcontent(\budget) &= \acc{age}(\budget)-\acc{dist}(\budget), \label{eq:content}
 \end{align}
-\plan{Say at once: \cref{eq:age,eq:content} add up to the total drop by construction, depend on the order of the two changes, and are not independent causal effects.}
-\filler{150}
+the \emph{age contrast} and the \emph{content contrast}. Their sum is the total drop, $\dtotal(\budget)=\acc{clean}-\acc{dist}(\budget)$.
+
+The sum is exact by construction and is not evidence of two separate mechanisms. The two changes may interact, and the contrasts depend on their order: $\dcontent$ is measured when the ages are already shifted, and we did not measure the effect of added content at the original ages. The content contrast also covers everything that comes with the added sentences: their words, their own age vectors, and their share of the softmax. We therefore read $\dage$ as the drop when only the ages change and $\dcontent$ as the further drop when the distractors are added, not as independent causal effects. The \BoW{} has no ages, so the control does not apply to it.
 
 \subsection{Random Noise and Training Conditions}\label{sec:rn}
-\plan{The original RN \citep{sukhbaatar2015end} comes first. Then \noRN{} and \extRN, with the largest number of empty ages (1, 5 and 5 against 20). We did not train the original RN.}
-\filler{250}
+\citet{sukhbaatar2015end} regularize $\ageA$ by adding about 10\% of empty memories to the training stories. In their released code, a story of $n$ sentences receives between 0 and $\lceil 0.1n\rceil$ empty positions, and its sentences keep their words and order but take an ordered random subset of the longer range of ages. With our data and memory limit, this is at most 1 empty position in \QA{1} and 5 in \QA{2} and \QA{3}. We did not train this condition. We compare two others:
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[\noRN.] Clean stories with their normal ages. This is the reference condition for our hypotheses.
+  \item[\extRN.] Clean stories with $b$ empty ages, where $b$ is drawn uniformly from $\{0,\dots,20\}$ for each question at each epoch, whatever the length of the story. Each empty age is assigned independently and uniformly to one of the $n+1$ gaps, before, between, or after the sentences. The age of a sentence increases by the number of empty ages after it.
+\end{description}
+No sentence and no memory slot is added in \extRN{} training: only the ages change. For the same model and seed, the two conditions share their initial weights and the order of the training batches.
 
-\subsection{Eligible Questions and Memory Limit}\label{sec:eligibility}
-\plan{Coverage and cut stories (\cref{tab:data}); selection of \QA{3} questions.}
-\filler{200}
+Two limits follow. First, the augmentation budget of 0 to 20 empty ages equals the largest budget in our tests, and we cannot say what happens beyond it. This budget must be distinguished from what the models actually saw. Every individual age used in our tests occurs in \extRN{} training, but not equally often: in \QA{2}, age~69 is presented only \res{cov.oldest.QA2.min} to \res{cov.oldest.QA2.max} times in 60 epochs, depending on the seed. Complete \emph{age patterns}, that is, the ages of all sentences of a story together, are mostly new. With 20 distractors, only \res{cov.pattern.QA1}\%, \res{cov.pattern.QA2}\%, and \res{cov.pattern.QA3}\% of the test patterns of \QA{1}, \QA{2}, and \QA{3} occurred in training (means over seeds). The empty ages are also placed by a different random procedure than the distractors. Second, since the original noise was not tested, the age contrasts of \noRN{} models do not show what the original recipe would give.
+
+\subsection{Memory Limit and Eligible Questions}\label{sec:eligibility}
+\paragraph{Memory limit.}
+The memory keeps the 50 most recent original sentences and then the $\budget$ distractors inserted among them, at most 70 sentences in total. Distractors therefore never push an original sentence out of the memory, and every condition contains the same original sentences. The limit cuts 6 test questions in \QA{2} and 387 in \QA{3}, of which 347 are eligible. No supporting fact is lost in the training, validation, or test questions. For all cut questions that are eligible for testing, the rule-based reader still finds the correct answer from the remaining sentences. In training, it gives no answer for 11 of the 3{,}731 cut \QA{3} questions. In each of them, the cut removed the sentence in which the object was last taken. This sentence is not annotated as a supporting fact, but the reader needs it to follow the object, and it answers all 11 questions when this sentence alone is restored. We kept these questions, and we did not test whether they affected training.
+
+\paragraph{Eligibility.}
+Distractors require at least one unrelated person. A question without one is removed from all conditions, including the clean one, and for all models, so that all comparisons use the same questions. All test questions of \QA{1} and \QA{2} are eligible, and 959 of 1{,}000 in \QA{3}. This selection is not random: the 41 removed questions come from longer stories, with 107 sentences on average against 49 for the others. Our \QA{3} results therefore underrepresent very long stories.

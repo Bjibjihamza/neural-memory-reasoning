@@ -1,22 +1,52 @@
 \section{Experimental Protocol}\label{sec:protocol}
 \input{floats/fig03_pipeline}
 \subsection{Design and Training}\label{sec:design}
-\plan{85 runs, seeds, recipe (\cref{tab:setup,app:reproducibility}).}
-\filler{200}
+With \noRN{} training, we train the \BoW, the \hop{1} model, and the \hop{3} model on each task, and the \hop{2} model on \QA{2}. With \extRN{} training, we train the same \memnn{} models. Each configuration uses the seeds 42 to 46, which gives $10\times5+7\times5=85$ runs. No run is restarted, replaced, or selected.
+
+All models use the same recipe (\cref{tab:setup}): stochastic gradient descent without momentum or weight decay on the cross-entropy, summed over the batch. The learning rate is 0.01 for epochs 1--25, 0.005 for epochs 26--50, and 0.0025 for epochs 51--60. Weights are initialized from a normal distribution with standard deviation 0.1, and padding vectors are zero. The seed sets the initial weights and the order of the batches; the random ages of \extRN{} use a separate generator.
+
+After each epoch, we compute the loss on all 1{,}000 clean validation questions with normal ages, in both training conditions. The epoch with the lowest loss is the only one that is tested. Distractors, shifted ages, and test questions never influence this choice. We measure exact-match accuracy: the prediction is correct if $\ahat$ is the annotated answer. A run whose accuracy on the clean \emph{training} questions is below 60\% is marked as not having learned the task. It remains in all tables and means, but a small drop of such a model is not evidence of robustness.
+
 \input{floats/tab02_setup}
 
 \subsection{Development before the Freeze}\label{sec:developmentphase}
-\plan{$\matH$ and the recipe were chosen on validation questions (\cref{app:development}). Why \hop{2} was added on \QA{2}.}
-\filler{200}
+The recipe was chosen in a study of 132 runs on clean stories, using training and validation questions and other seeds (\cref{app:development}). In that study, the \hop{3} model did not learn \QA{2} without $\matH$ in any of 9 runs, and learned it with $\matH$ and the final recipe in 10 of 10. The \hop{1} model did not learn \QA{2} or \QA{3}, so comparing it with the \hop{3} model cannot measure robustness on these tasks. For this reason, we added the \hop{2} model as a secondary condition before the final runs. It is limited to \QA{2}, because one of three development runs on \QA{3} did not learn the task. The settings were thus chosen so that multi-hop models learn the clean tasks, and our results depend on this choice.
+
+Before the freeze, we had examined the effects of distractors and of shifted ages on \QA{1} validation questions only. A technical rehearsal of the complete pipeline, with two epochs per run, also produced validation scores with distractors for \QA{2} and \QA{3}. Our records state that these scores were not examined, but this cannot be verified from outside. Seeds 42 to 44 had been used earlier with other settings.
 
 \subsection{Hypotheses}\label{sec:hypotheses}
-\plan{P and H1 to H5, with minimum effects. What we already knew: H1 and H4a are confirmations.}
-\filler{300}
+We fixed one primary hypothesis (P) and nine secondary ones. Each predicts a difference of at least a given size on the test questions. All concern clean stories or $\budget=20$, and the \noRN{} condition unless stated otherwise.
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[P.] \hop{3}, \QA{2}: $\dcontent\geq5\pp$.
+  \item[H1.] $\acc{clean}$ of \hop{3} minus \hop{1} $\geq20\pp$, on \QA{2} (a) and \QA{3} (b).
+  \item[H2.] \hop{3}: $\dtotal\geq5\pp$, on \QA{2} (a) and \QA{3} (b).
+  \item[H3.] \hop{3}: $\dage$ on \QA{1} minus $\dage$ on \QA{2} $\geq10\pp$.
+  \item[H4.] \hop{3}: $\acc{dist}$ with \extRN{} minus $\acc{dist}$ with \noRN{} $\geq5\pp$, on \QA{1} (a), \QA{2} (b), and \QA{3} (c).
+  \item[H5.] \QA{2}: $\dtotal$ of \hop{2} minus $\dtotal$ of \hop{3} $\geq5\pp$.
+\end{description}
+The minimum sizes are our own judgments, not values from earlier work. The protocol also recorded what we already knew. H1a, H1b, and H4a repeat effects seen on validation questions and are \emph{confirmations} of development results. The others are predictions about effects that we had not examined. The written rationale for P was that 20 additional sentences dilute the attention at every hop and resemble the movements that \QA{2} requires, whereas new ages are rare in \QA{2}. H3 compares two tasks that also differ in story length and in the share of distractors, so it does not isolate the role of unseen ages.
 
 \subsection{Statistical Rules}\label{sec:statistics}
-\plan{Paired differences inside each seed; interval over seeds and interval over stories; \citet{holm1979simple}; three verdicts.}
-\filler{250}
+For each hypothesis, we compute the difference $\delta_s$ inside each training seed $s$ and its mean $\bar{\delta}$ over the $S=5$ seeds. Two 95\% intervals describe different sources of variation:
+\begin{itemize}
+  \item The \emph{seed interval} $\bar{\delta}\pm t_{0.975,4}\,\hat{\sigma}/\sqrt{S}$, where $\hat{\sigma}$ is the sample standard deviation of the $\delta_s$. It reflects the variation of training and assumes approximately normal differences.
+  \item The \emph{story interval}, a percentile bootstrap with 10{,}000 draws. The five questions of a story are dependent, so whole stories are drawn, and the results are averaged over the five trained models. For H3, stories of the two tasks are drawn separately.
+\end{itemize}
+Neither interval includes the variation of the data split or of the distractor draw. We also compute a two-sided paired $t$-test over seeds. P is a single test at the 5\% level. The nine secondary tests are corrected together with the method of \citet{holm1979simple}.
+
+A hypothesis with predicted minimum $\delta_{\min}$ receives one of three verdicts:
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[Supported:] $\bar{\delta}\geq\delta_{\min}$, $\delta_s>0$ for every seed, both intervals are above zero, and, for a secondary hypothesis, the corrected $p$-value is below 0.05.
+  \item[Not supported:] the upper limit of the seed interval is below $\delta_{\min}$.
+  \item[Inconclusive:] all other cases.
+\end{description}
+In this rule, the minimum size applies to the \emph{observed} mean, while the intervals and tests are compared with \emph{zero}. ``Supported'' therefore means that the direction is consistent under these criteria and that the observed mean reaches the predicted size. It does not establish that the effect in the population of training runs is at least $\delta_{\min}$; that claim would require an interval entirely above $\delta_{\min}$. With only five seeds, the $t$-test also has little power, and we show the value of every seed.
+
+Two further rules were set in advance. P and H5 would have been declared not interpretable if the mean clean accuracy of the \hop{3} model on \QA{2} had been below 80\%. A hypothesis with a failed run could not have been more than inconclusive.
 
 \subsection{Levels of Evidence}\label{sec:evidence}
-\plan{Confirmatory, exploratory, post-hoc, and their order in time (\cref{fig:pipeline}). Write ``first formal test evaluation after the protocol freeze''. Lab~01 read the test files only to compute descriptive statistics.}
-\filler{200}
+\cref{fig:pipeline} shows the order of the work. ``Lab'' refers to the numbered stages of our project. We distinguish three levels. \emph{Confirmatory} results are the ten hypotheses above, judged by the frozen rules. \emph{Exploratory} results are all other comparisons in the same evaluation, including budgets 5 and 10 and the comparison of $\dage$ with $\dcontent$. \emph{Post-hoc} analyses were chosen after we had seen the test results.
+
+The hypotheses, the rules, and the analysis code were committed together before the final runs were trained (commit \texttt{66c95f6}). The next commit (\texttt{a1bee59}) marks the protocol as frozen and is the version that trained them; it changes only status notes. The protocol, the training code, and the analysis code have not changed since. The dates come from our own repository, and no third party registered the protocol.
+
+The test files were not untouched before this point. At the start of the project, we read them to compute descriptive statistics: the numbers of stories and questions, and the mean numbers of sentences and supporting facts. No model was run on them. After the freeze, the 85 selected models were evaluated in one pass, which we call the \emph{first formal test evaluation}. The post-hoc analyses use these models again, and some of them use the same test questions. For one of them, we wrote seven claims based on validation questions and committed them before checking them on the test questions (\cref{sec:gap}). This order limits the freedom of the analysis, but it does not make the check an independent confirmation.

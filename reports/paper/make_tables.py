@@ -52,6 +52,21 @@ results = pd.read_csv(EXP / "lab09/results_test.csv")
 numbers = {}
 
 
+def method_numbers():
+    """Coverage of ages by extended-RN training, from checks/method_facts.py, and the 2-hop development runs."""
+    facts = pd.read_csv(HERE / "checks/method_facts.csv")
+    for task in TASKS:
+        of = lambda name: facts[(facts.fact == name) & (facts.task == task)].value  # noqa: E731
+        oldest = of("extended-RN, times the oldest age was presented")
+        numbers[f"cov.oldest.{task}.min"], numbers[f"cov.oldest.{task}.max"] = f"{oldest.min():,.0f}", f"{oldest.max():,.0f}"
+        numbers[f"cov.pattern.{task}"] = number(100 * of("extended-RN, share of test age patterns also in training, N=20").mean())
+        numbers[f"new.{task}"] = number(100 * of("new age for no-RN, share of original sentences, N=20").iloc[0], 0)
+    two = pd.read_csv(EXP / "diagnostics/results/two_hop_dev.csv").groupby("task").val_accuracy
+    numbers["dev2.QA2.min"], numbers["dev2.QA2.max"] = (number(100 * v) for v in (two.min()["QA2"], two.max()["QA2"]))
+    a, b, c = (number(100 * v) + r"\%" for v in two.get_group("QA3"))
+    numbers["dev2.QA3.list"] = f"{a}, {b}, and {c}"
+
+
 def data_table():
     d = pd.read_csv(EXP / "lab09/data_test.csv").set_index("task")
     mean_length = {}
@@ -62,8 +77,8 @@ def data_table():
     body = [["Training questions"] + ["9,000"] * 3, ["Validation questions"] + ["1,000"] * 3, ["Test questions"] + ["1,000"] * 3, None,
             ["Supporting facts", "1", "2", "3"], ["Sentences, training mean"] + [f"{mean_length[t]:.1f}" for t in TASKS], None,
             ["Eligible test questions"] + [f"{d.eligible[t]:,}" for t in TASKS],
-            ["Test stories cut to 50"] + [str(d.stories_cut_to_memory[t]) for t in TASKS],
-            ["Test questions in training"] + [str(d.also_in_training[t]) for t in TASKS]]
+            ["Test questions, story cut"] + [str(d.stories_cut_to_memory[t]) for t in TASKS],
+            ["Test questions seen in training"] + [str(d.also_in_training[t]) for t in TASKS]]
     table("tab01_data", "lrrr", [" & QA1 & QA2 & QA3"], body)
     for t in TASKS:
         numbers[f"eligible.{t}"] = f"{d.eligible[t]:,}"
@@ -207,7 +222,7 @@ def published_table():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for draw in (data_table, setup_table, accuracy_table, hypothesis_table, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
+    for draw in (method_numbers, data_table, setup_table, accuracy_table, hypothesis_table, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
         draw()
     lines = [NOTE + r"% Use: \res{P.mean}. Accuracies in %, differences in pp. Keys of accuracies: acc.TASK.MODEL.no|ext.BUDGET"]
     lines += [rf"\defres{{{key}}}{{{value}}}" for key, value in sorted(numbers.items())]

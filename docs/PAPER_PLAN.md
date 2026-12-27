@@ -292,7 +292,7 @@ Target: about 35 references, all read at least in the relevant part. "Checked" m
 | Part | Sections |
 |---|---|
 | 12.6A (approved) | 1 Introduction, 2 Related Work |
-| 12.6B | 3 Background, 4 Distractors and the control, 5 Protocol |
+| 12.6B (approved) | 3 Background, 4 Distractors and the control, 5 Protocol |
 | 12.6C | 6 Confirmatory results, 7 Exploratory results |
 | 12.6D | 8 Post-hoc analysis |
 | 12.6E | 9 Discussion, 10 Limitations |
@@ -304,7 +304,7 @@ Then: check of every number, claim and reference, and reading by both authors.
 
 ## 7. Format
 - **Template:** our own style, [`paper.sty`](../reports/paper/style/paper.sty), with the ACL measures: A4 page, two columns of 7.7 cm, Times 11 pt, captions 10 pt, abstract of at most 200 words. It is **not** the official ACL style. Build: `python reports/paper/build.py`.
-- **Page budget measured with filler text:** 11,200 words end on page 20. The 19-page target would need about 5% less; the team keeps the 20-page budget for now.
+- **Page budget measured with filler text:** 11,200 words end on page 20. The team accepts 21 pages for now.
 - **"ACL-inspired" is the right word:** real ACL long papers have 8 pages of content. Ours has 19, so it is a course report in this style, not a submission.
 - ACL puts a *Limitations* section after the conclusion, outside the page limit. We keep it before the conclusion and count it.
 

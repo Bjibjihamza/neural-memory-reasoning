@@ -1,34 +1,46 @@
 \section{Background: Tasks and Model}\label{sec:background}
-\subsection{The bAbI Tasks}\label{sec:tasks}
-\plan{\QA{1} to \QA{3}: one example, supporting facts, sizes, split (\cref{tab:data}).}
-\filler{200}
 \input{floats/tab01_data}
+\subsection{The bAbI Tasks}\label{sec:tasks}
+We use tasks 1 to 3 of the English bAbI data, version 1.2, with 10{,}000 training questions per task \citep{weston2015towards}. A simulator generates short stories in which people move between six locations and, in \QA{2} and \QA{3}, take and drop objects. The answer to every question is a location. \QA{1} asks where a person is and needs one supporting fact. \QA{2} asks where an object is and needs two: for ``Where is the milk?'', the model must find who last held the milk and where that person went. \QA{3} asks where an object was before a given location and needs three.
+
+Each story contains five questions, and each question sees only the sentences that precede it. We split the 2{,}000 official training stories by story into 1{,}800 for training and 200 for validation, and keep the official test files of 200 stories. The vocabulary comes from the training stories only and contains 21, 35, and 36 entries for \QA{1}, \QA{2}, and \QA{3}, including symbols for padding and unknown words. Supporting facts are annotated in the data. We use them for integrity checks and analyses, never as model input. \cref{tab:data} summarizes the data. Because \QA{1} stories are short, 13 of its test questions also occur in our training split, and 3 in our validation split, with an identical story. We kept them, as they are part of the official data.
 
 \subsection{End-to-End Memory Networks}\label{sec:model}
 \input{floats/fig02_architecture}
-\plan{Memory, attention, hops, $\matH$, temporal encoding (\cref{fig:architecture}). The equations below are final; they were checked against the code.}
-\filler{100}
-A story has sentences $x_1,\dots,x_n$, and $x_{ij}$ is word $j$ of sentence $i$. Its age $\age_i=n-i$ is the number of sentences after it.
-Two memories are built from word vectors and age vectors:
+\cref{fig:architecture} shows the model. Its memory holds $n$ sentences $x_1,\dots,x_n$ in story order, so that $x_n$ is the most recent one, and $x_{ij}$ is the one-hot vector of word $j$ in sentence $i$. The \emph{age} of a sentence is the number of sentences after it in the memory, $\age_i=n-i$. Let $V$ be the vocabulary size and $d$ the embedding size. Two memories are built from word embeddings $\matA,\matC\in\mathbb{R}^{d\times V}$ and from tables $\ageA$ and $\ageC$, which contain one learned vector in $\mathbb{R}^d$ for each age:
 \begin{align}
   \vect{m}_i &= \textstyle\sum_j \matA x_{ij} + \ageA(\age_i), \label{eq:input}\\
   \vect{c}_i &= \textstyle\sum_j \matC x_{ij} + \ageC(\age_i). \label{eq:output}
 \end{align}
-The question $q$ gives the first state, $\vect{u}^1=\sum_j\matB q_j$. Hop $k=1,\dots,K$ reads the memory and updates the state:
+A question with words $q_j$ gives the first state, $\vect{u}^1=\sum_j\matB q_j$, with $\matB\in\mathbb{R}^{d\times V}$. Hop $k=1,\dots,K$ reads the memory and updates the state:
 \begin{align}
   p_i^k &= \softmax_i\bigl(\vect{u}^k\cdot\vect{m}_i\bigr), \label{eq:attention}\\
   \vect{o}^k &= \textstyle\sum_i p_i^k\,\vect{c}_i, \label{eq:readout}\\
   \vect{u}^{k+1} &= \matH\vect{u}^k+\vect{o}^k. \label{eq:update}
 \end{align}
-After $K$ hops, the model gives a distribution over the vocabulary, and its most probable word is the predicted answer:
+The softmax runs over the $n$ sentences only; empty slots of a padded batch are masked. After $K$ hops, the model gives a distribution over the vocabulary, and its most probable word is the predicted answer:
 \begin{equation}
   \yhat=\softmax\bigl(\matW\vect{u}^{K+1}\bigr),\quad \ahat=\argmax_w \hat{y}_w. \label{eq:answer}
 \end{equation}
+All hops share $\matA$, $\matC$, $\ageA$, $\ageC$, and $\matH\in\mathbb{R}^{d\times d}$. For a given task, the \hop{1}, \hop{2}, and \hop{3} models therefore have the same number and shapes of parameters and differ only in $K$. No layer has a bias term. With 70 ages, \memnn{} has $4Vd+140d+d^2$ parameters and the \BoW{} below has $3Vd$ (\cref{tab:setup}).
+
+One property of \cref{eq:input,eq:output} is important for this study. The vectors of two ages are separate parameters, and nothing in the model relates age~10 to age~9. An age that never occurs in training receives no gradient, and its vectors keep their random initial values. We confirmed this in the saved weights of all 70 \memnn{} runs.
 
 \subsection{Differences from the Original Recipe}\label{sec:differences}
-\plan{No position encoding, no linear start, no random noise (RN) in the \noRN{} condition, 60 epochs, no choice of the best of 10 runs. Not a full reproduction.}
-\filler{250}
+Our implementation follows \citet{sukhbaatar2015end} in the initialization, the initial learning rate, the batch size, the summed loss, the memory of 50 sentences, and the gradient norm limit, which we apply to all parameters together. It is not a full reproduction of their best model, for the following reasons:
+\begin{itemize}
+  \item Sentences are sums of word vectors, without position encoding of the words.
+  \item We do not use linear start, a first training phase without the softmax in the hops.
+  \item We use the layer-wise weight sharing of the original paper, with the matrix $\matH$. Most of its bAbI results use adjacent sharing instead.
+  \item The reference condition omits random noise (\cref{sec:rn}).
+  \item We train for 60 epochs instead of 100, with $d=32$ instead of 20.
+  \item We train each configuration with five seeds and report all of them. The original study repeats each training ten times and keeps the run with the lowest training error.
+\end{itemize}
+Our conclusions about \memnn{} apply to this version. \cref{tab:published} places our errors on clean stories next to the published ones.
 
 \subsection{Baseline}\label{sec:baseline}
-\plan{\BoW: mean of the word vectors, no order and no ages (\cref{fig:wordorder}). Not the ``BoW'' sentence encoding of \citet{sukhbaatar2015end}.}
-\filler{150}
+The \BoW{} has no memory and no attention. It has one embedding table $\mat{E}\in\mathbb{R}^{d\times V}$ for stories and questions. It averages the vectors of all word occurrences in the story, $\bar{\vect{e}}_x$, and in the question, $\bar{\vect{e}}_q$, joins the two averages, and predicts
+\begin{equation}
+  \yhat=\softmax\bigl(\matW'[\bar{\vect{e}}_x;\bar{\vect{e}}_q]\bigr). \label{eq:bow}
+\end{equation}
+with $\matW'\in\mathbb{R}^{V\times 2d}$ and no hidden layer. It reads the same sentences as \memnn{} but represents neither their order nor their ages (\cref{fig:wordorder}). It should not be confused with the ``BoW'' sentence encoding of \citet{sukhbaatar2015end}, which is the word sum in \cref{eq:input}.

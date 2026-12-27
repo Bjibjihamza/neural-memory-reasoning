@@ -1,9 +1,9 @@
 # Plan: publishing the reproducibility package
 
-**Status, 2026-12-27:** package prepared and tested in Lab 12.10 ([verification report](../artifact/VERIFICATION_REPORT.md)). **Nothing is uploaded and no license is chosen.**
+**Status, 2026-12-27:** package prepared and tested in Lab 12.10 ([verification report](../artifact/VERIFICATION_REPORT.md)). **Nothing is uploaded.** Updated in Lab 12.12: sole author Hamza Bjibji; MIT and CC BY 4.0; two linked Zenodo records, one for the manuscript and one for the package.
 
 ## Recommendation
-One record on **[Zenodo](https://zenodo.org/)**, linked from GitHub and from the paper. It is free, gives a permanent DOI and keeps versions. Its [limit](https://support.zenodo.org/help/en-gb/1-upload-deposit/80-what-are-the-size-limitations-of-zenodo) is 50 GB and 100 files for each record. We need **172 MB in 5 archives and 9 small files**.
+Two linked records, manuscript and package, on **[Zenodo](https://zenodo.org/)**, linked from GitHub and from the paper. It is free, gives a permanent DOI and keeps versions. Its [limit](https://support.zenodo.org/help/en-gb/1-upload-deposit/80-what-are-the-size-limitations-of-zenodo) is 50 GB and 100 files for each record. We need **172 MB in 5 archives and 9 small files**.
 
 | Option | For | Against |
 |---|---|---|
@@ -37,22 +37,12 @@ All **100 final runs** (85 of the main study, 15 with the original noise) and al
 | Title | Reproducibility package for "When Does Neural Memory Fail? Investigating Distractors in Multi-Hop Reasoning" |
 | Description | Final models, predictions, test stories and checks of a study of end-to-end memory networks on bAbI QA1 to QA3 with distractors. Evidence: 5 training seeds, synthetic stories |
 | Keywords | memory networks, bAbI, distractors, multi-hop question answering, temporal encoding, reproducibility |
-| Creators, affiliation, ORCID | **pending: both authors** |
-| License | **pending: both authors** |
+| Creator | Hamza Bjibji, ENSA Tétouan, Abdelmalek Essaâdi University, ORCID 0009-0006-5906-9805 |
+| License | CC BY 4.0; original code MIT; third-party material keeps its license |
 | Related identifiers | GitHub repository; bAbI source; the paper |
 
-## Decisions for the authors
-| Question | Proposal |
-|---|---|
-| License of the code | MIT, a proposal; needs the agreement of **both** authors |
-| License of our data, models and figures | CC BY 4.0, a proposal; needs the agreement of **both** authors. The bAbI sentences keep CC BY 3.0 |
-| Exceptions | `paper.bst` keeps the LPPL; the notice of facebook/MemNN stays ([list](../artifact/THIRD_PARTY.md)) |
-| Names on the record | the two authors, same order as the paper. **Pending** |
-| When to publish | after Lab 12.11, so that the DOI matches the final paper. Zenodo can reserve the DOI before |
-| Who uploads | one of the authors, with their own account |
-
-## Before the upload
-1. Both authors choose the licenses. Then add `LICENSE`, and change the notes in `pyproject.toml` and `artifact/README.md`.
-2. Finish Lab 12.11, commit, and run `make_artifacts.py code` again, because `code.zip` contains the paper.
-3. The second author runs levels 0 to 2 on **another computer**.
-4. Run `scan_private.py` again on the final files.
+## Before the publication
+1. The author finishes the review of the manuscript.
+2. Reserve both DOIs, and put them in the manuscript, `CITATION.cff` and `artifact/README.md`.
+3. Commit, then `make_artifacts.py public`, all checks, and `scan_private.py`.
+4. Upload to the drafts, compare the checksums, final approval of the author, publish.

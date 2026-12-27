@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "CS 351 research workstation for MemN2N robustness experiments"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
-license = { text = "For academic coursework; license to be selected before public release" }
+license = { text = "MIT" }
 dependencies = [
     "pyyaml>=6.0,<7",
 ]

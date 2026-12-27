@@ -1,8 +1,12 @@
 # Reproducibility package
 
-Data, models and checks of *When Does Neural Memory Fail? Investigating Distractors in Multi-Hop Reasoning* (Hamza Bjibji and Abderrahimane Elbouk, CS 351 NLP).
+Data, models and checks of *When Does Neural Memory Fail? Investigating Distractors in Multi-Hop Reasoning* by Hamza Bjibji (ENSA Tétouan, Abdelmalek Essaâdi University, Morocco). The work began as a group project for the course CS 351.
 
-> **Draft, not published.** The license, the author details and the DOI are waiting for the decision of both authors. Until then, nobody receives a right to reuse the files.
+**License:** MIT for the original code, CC BY 4.0 for the original models, predictions, figures and texts. Third-party material keeps its own license. Details: `LICENSES.md` and `THIRD_PARTY.md`.
+
+**DOI:** PENDING
+
+**Limit:** verified only on the computer of the experiments, in fresh copies and new environments ([report](VERIFICATION_REPORT.md), in `code.zip`). No other person or computer has repeated it, and the training was not repeated.
 
 ## Files
 
@@ -15,6 +19,7 @@ Data, models and checks of *When Does Neural Memory Fail? Investigating Distract
 | `predictions_attention.zip` | the prediction files of the 100 models exactly as they were saved, with attention weights | 138.5 MB | optional |
 | `CONTENTS.csv`, `SHA256SUMS.txt` | checksum of every file inside the archives, and of the package files | | |
 | `requirements.txt`, `requirements-tested.txt`, `environment.yml`, `verify_artifacts.py` | also in `code.zip`, folder `artifact/` | | |
+| `LICENSE`, `LICENSES.md`, `CITATION.cff` | licenses, and how to cite; also in the main folder of `code.zip` | | |
 | `THIRD_PARTY.md` | origin and licenses of the material of others | | |
 
 **Not included:** the bAbI archive (download it from its source, see below), models of the development phase, and the text logs. Two logs contain a local path. The training curves of every run are inside its checkpoint.

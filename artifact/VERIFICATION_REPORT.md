@@ -1,7 +1,7 @@
 # Verification report of the reproducibility package
 
-**Date:** 2026-12-27 (Lab 12.10). **Tested code:** commit `5704820`. Later changes: this report, two numbers of the README, and one line of `verify_artifacts.py` that avoids unpacking the same file twice; `extract` and `files` were tested again. `code.zip` was built again in Lab 12.12A with the edited paper (Labs 12.11 and 12.12A); the data archives are the same files. **Published:** no. **License:** none chosen yet.
-**Limit:** all tests ran on **one computer**, the one of the experiments, with new copies and a new Python environment. The scripts were written with the same assistance as the study. A test by the second author on another computer is still needed.
+**Date:** 2026-12-27 (Lab 12.10). **Tested code:** commit `5704820`. Later changes: this report, two numbers of the README, and one line of `verify_artifacts.py` that avoids unpacking the same file twice; `extract` and `files` were tested again. `code.zip` was built again in Lab 12.12A with the edited paper (Labs 12.11 and 12.12A); the data archives are the same files. **License:** see `LICENSES.md`.
+**Limit:** all tests ran on **one computer**, the one of the experiments, with new copies and a new Python environment. The scripts were written with the same assistance as the study. No other person or computer has repeated them: this is not an independent verification.
 
 ## 1. Package
 
@@ -66,12 +66,10 @@ H3 is *inconclusive* instead of *not supported* in 2 draws. H5 is *supported* in
 - Two text logs contain a local path. They are not in the package. The checksum list of Lab 09 still names the logs.
 - The checkpoints' launch records are not included either.
 - The **history of the public GitHub repository** shows the e-mail address of the commits. This is outside the package and was already public.
-- The package names both authors, as the public repository already does.
+- The README of the project names the two members of the original course project.
 
 ## 6. Open
 | Point | Who |
 |---|---|
-| Licenses: MIT for the code and CC BY 4.0 for our data are only proposals | both authors |
-| Author details, ORCID, Zenodo account | both authors |
-| Levels 0 to 2 on another computer | second author |
-| New `code.zip` after Lab 12.11, because it contains the paper | next lab |
+| Levels 0 to 2 on another computer, by another person | not done; a stated limitation |
+| Level 3, training from zero | not repeated |

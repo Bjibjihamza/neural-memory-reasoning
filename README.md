@@ -1,8 +1,8 @@
 # When Does Neural Memory Fail?
 
-**CS 351 — Natural Language Processing | Research workstation**  
-**Team:** Bjibji Hamza · Elbouk Abderrahimane  
-**Status:** Labs 01–11 covered; complete manuscript draft under revision (`reports/paper/main.pdf`, tag `manuscript-draft-1`), [audit](docs/PAPER_AUDIT.md) done; final experiment finished ([results](experiments/lab09/RESULTS.md)), exploratory analysis in [Lab 10](experiments/lab10/README.md).
+**Author of the public manuscript:** Hamza Bjibji  
+**Origin:** group project of the course CS 351, Natural Language Processing. Original project members: Hamza Bjibji and Elbouk Abderrahimane  
+**Status:** manuscript in final review by the author (`reports/public/public_manuscript.pdf`), not yet published; [audit](docs/PAPER_AUDIT.md) done; final experiment finished ([results](experiments/lab09/RESULTS.md)), exploratory analysis in [Lab 10](experiments/lab10/README.md).
 
 > **Research question:** How does the number of memory hops affect multi-fact question answering as distracting facts are added?
 
@@ -44,12 +44,16 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 | `configs/` | Experimental settings (frozen) |
 | `tests/` | Offline fixture and unit tests |
 | `outputs/` | Checkpoints, metrics and figures (ignored by Git) |
-| `reports/` | Approved proposal, conceptual figures, future report |
+| `reports/` | Shared science of the paper (`paper/`), public manuscript (`public/`), proposal, conceptual figures |
 
 ## What exists so far
 
 - **Done:** bAbI exploration, Bag-of-Words baseline, real-data pipeline, 1-hop / 3-hop MemN2N model, tests, notebooks for Labs 01–11, the 85 final runs and their [results](experiments/lab09/RESULTS.md).
-- **In progress:** the [reproducibility package](artifact/README.md) (Lab 12.10), then a shorter report (Lab 12.11). The report includes the [follow-up experiments](experiments/lab12_followup/RESULTS.md). The report is not ready for submission.
+- **Done:** the [follow-up experiments](experiments/lab12_followup/RESULTS.md) and the [reproducibility package](artifact/README.md).
+- **In progress:** publication of the manuscript and the package.
 - **Decisions:** see [DECISIONS.md](docs/DECISIONS.md). The protocol was frozen on 2026-12-26, before the final runs.
+
+## License
+Original code: [MIT](LICENSE). Original models, results, figures and texts: CC BY 4.0. Third-party material keeps its license: see [LICENSES.md](LICENSES.md). To cite: [CITATION.cff](CITATION.cff).
 
 The bAbI benchmark is publicly available under CC BY 3.0: <https://huggingface.co/datasets/facebook/babi_qa>. Cite the dataset and original paper in all reports. Generated files and downloaded literature should stay outside the normal Git commit history.

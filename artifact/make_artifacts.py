@@ -2,6 +2,7 @@
 
 python artifact/make_artifacts.py data      four data archives and CONTENTS.csv; stops if a source file differs from its recorded checksum
 python artifact/make_artifacts.py code      archive of the committed code, the documents and SHA256SUMS.txt; needs a clean commit
+python artifact/make_artifacts.py public    the package for publication, in outputs/artifact_public/: the same four data archives, byte for byte, and new code.zip
 
 Output: outputs/artifact/ (not in Git). The same files always give the same archives: names are sorted, dates are fixed.
 Inside the archives, every path starts at the main folder of the project.
@@ -23,6 +24,10 @@ OUT = ROOT / "outputs/artifact"
 DOCUMENTS = ["README.md", "THIRD_PARTY.md", "CONTENTS.csv", "requirements.txt", "requirements-tested.txt", "environment.yml", "verify_artifacts.py"]
 # AI-assisted illustration of the proposal: not our model, and not used in the paper
 LEFT_OUT = [":(exclude)reports/proposal/*.png"]
+# course documents, and the older draft of the manuscript (the final one is in reports/public)
+LEFT_OUT_PUBLIC = [":(exclude)reports/proposal", ":(exclude)reports/paper/main.pdf", ":(exclude)docs/VERIFY_ON_ANOTHER_COMPUTER.md"]
+DATA = ["predictions_core.zip", "stories.zip", "checkpoints.zip", "predictions_attention.zip"]
+LICENSES = ["LICENSE", "LICENSES.md", "CITATION.cff"]
 STORIES_NOTE = """Test stories of bAbI tasks QA1 to QA3 (version 1.2, folder en-10k), changed: some sentences were removed or added.
 Original: bAbI tasks data, Copyright (c) 2015-present, Facebook, Inc., license CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz
@@ -94,7 +99,22 @@ def data_archives():
             print(f"{archive:28}{len(files):4} files {(OUT / archive).stat().st_size / 1e6:8.1f} MB")
 
 
-def code_archive():
+def public_package():
+    """Never changes outputs/artifact: its data archives are checked and copied."""
+    global OUT
+    old, OUT = OUT, OUT.with_name("artifact_public")
+    sums = dict(reversed(line.split(maxsplit=1)) for line in (old / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines())
+    OUT.mkdir(exist_ok=True)
+    for name in DATA:
+        if sha((old / name).read_bytes()) != sums[name]:
+            sys.exit(f"{name}: checksum")
+        shutil.copyfile(old / name, OUT / name)
+    for name in LICENSES:
+        shutil.copyfile(ROOT / name, OUT / name)
+    code_archive(LEFT_OUT + LEFT_OUT_PUBLIC)
+
+
+def code_archive(left_out=LEFT_OUT):
     def git(*command):
         return subprocess.run(["git", *command], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
@@ -102,7 +122,7 @@ def code_archive():
     if changed:
         sys.exit("Commit first:\n" + "\n".join(changed))
     commit = git("rev-parse", "HEAD")
-    subprocess.run(["git", "-c", "core.autocrlf=false", "archive", "--format=zip", "-9", "--prefix=neural-memory-reasoning/", "-o", str(OUT / "code.zip"), commit, "--", ".", *LEFT_OUT], cwd=ROOT, check=True)
+    subprocess.run(["git", "-c", "core.autocrlf=false", "archive", "--format=zip", "-9", "--prefix=neural-memory-reasoning/", "-o", str(OUT / "code.zip"), commit, "--", ".", *left_out], cwd=ROOT, check=True)
     for name in DOCUMENTS:
         shutil.copyfile(HERE / name, OUT / name)
     (OUT / "COMMIT.txt").write_text(commit + "\n", encoding="utf-8", newline="\n")
@@ -112,6 +132,6 @@ def code_archive():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in (["data"], ["code"]):
+    if sys.argv[1:] not in (["data"], ["code"], ["public"]):
         sys.exit(__doc__)
-    data_archives() if sys.argv[1] == "data" else code_archive()
+    {"data": data_archives, "code": code_archive, "public": public_package}[sys.argv[1]]()

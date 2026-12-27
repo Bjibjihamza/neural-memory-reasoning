@@ -3,7 +3,7 @@
 **Status, 2026-12-27:** package prepared and tested in Lab 12.10 ([verification report](../artifact/VERIFICATION_REPORT.md)). **Nothing is uploaded and no license is chosen.**
 
 ## Recommendation
-One record on **[Zenodo](https://zenodo.org/)**, linked from GitHub and from the paper. It is free, gives a permanent DOI and keeps versions. Its [limit](https://support.zenodo.org/help/en-gb/1-upload-deposit/80-what-are-the-size-limitations-of-zenodo) is 50 GB and 100 files for each record. We need **172 MB in 5 archives and 8 small files**.
+One record on **[Zenodo](https://zenodo.org/)**, linked from GitHub and from the paper. It is free, gives a permanent DOI and keeps versions. Its [limit](https://support.zenodo.org/help/en-gb/1-upload-deposit/80-what-are-the-size-limitations-of-zenodo) is 50 GB and 100 files for each record. We need **172 MB in 5 archives and 9 small files**.
 
 | Option | For | Against |
 |---|---|---|

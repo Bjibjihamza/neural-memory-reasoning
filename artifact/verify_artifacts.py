@@ -65,8 +65,8 @@ def extract(folder):
             for path in archive.namelist():
                 target = ROOT / path
                 present = sha(target) if target.exists() else None
-                if present == known[path].get("predictions_attention.zip", known[path][name]):
-                    kept += 1  # already complete
+                if present is not None and present in (known[path][name], known[path].get("predictions_attention.zip")):
+                    kept += 1  # the same file, or the complete one with attention
                 elif present is not None and present not in known[path].values():
                     say(False, f"{path} exists and is different; it was not replaced")
                 else:

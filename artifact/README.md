@@ -42,13 +42,13 @@ python artifact/verify_artifacts.py evaluate
 | Level | Command | What it shows | Time, laptop of 2020 |
 |---|---|---|---|
 | 0 | `extract`, `files` | the files are complete, and equal to the checksums written directly after the experiments | seconds |
-| 1 | `numbers` | the numbers of the paper follow from the saved predictions. Three programs that do not use the analysis code. Without bAbI, the second one skips one unplanned analysis and says so | TIME1 |
-| 2 | `evaluate` | the saved models give the saved predictions, on stories that are built again from bAbI | TIME2 |
+| 1 | `numbers` | the numbers of the paper follow from the saved predictions. Three programs that do not use the analysis code. Without bAbI, the second one skips one unplanned analysis and says so | about 5 min |
+| 2 | `evaluate` | the saved models give the saved predictions, on stories that are built again from bAbI | 7 to 10 min |
 | 3 | see below | the training gives these models | about 2.5 h |
 
 **Level 2 and 3 need bAbI.** Download `https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz` and put it in `data/raw/`. Its SHA-256 must be `84f5296ab9a1ad0dc9464e08c491d65cd08830fca3acae9ab86f75e0fb81573c`; the program checks it.
 
-By default, level 2 evaluates the first draw, one new draw and one random question set. `--draws all --questions all` evaluates everything (TIME3).
+By default, level 2 evaluates the first draw, one new draw and one random question set. `--draws all --questions all` evaluates everything (about 45 min).
 
 **Another processor or PyTorch version** can round differently. Level 2 therefore accepts up to 0.1% different predictions for each group and says how many it found. Files that are identical byte for byte are possible only on a similar system.
 

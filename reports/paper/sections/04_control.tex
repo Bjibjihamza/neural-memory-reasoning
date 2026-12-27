@@ -1,0 +1,27 @@
+\section{Distractors and the Age-Only Control}\label{sec:control}
+\subsection{Distractor Generation}\label{sec:distractors}
+\plan{Unrelated people, nested budgets $\budget\in\{5,10,20\}$, answer checked by a rule-based reader (\cref{app:distractors}).}
+\filler{250}
+
+\subsection{Two Changes in One Test}\label{sec:confound}
+\plan{A distractor test changes the content of the memory and the age of the sentences.}
+\filler{200}
+
+\subsection{A Matched Control}\label{sec:agecontrol}
+\plan{The control, next to the position shifts of \citet{sinha2022curious} and the length control of \citet{levy2024same}. The definitions below are final.}
+\filler{200}
+Let $\acc{clean}$ be the accuracy on clean stories, $\acc{age}(\budget)$ the accuracy on the same sentences with the ages of the longer story, and $\acc{dist}(\budget)$ the accuracy with $\budget$ distractors. We define
+\begin{align}
+  \dage(\budget) &= \acc{clean}-\acc{age}(\budget), \label{eq:age}\\
+  \dcontent(\budget) &= \acc{age}(\budget)-\acc{dist}(\budget). \label{eq:content}
+\end{align}
+\plan{Say at once: \cref{eq:age,eq:content} add up to the total drop by construction, depend on the order of the two changes, and are not independent causal effects.}
+\filler{150}
+
+\subsection{Random Noise and Training Conditions}\label{sec:rn}
+\plan{The original RN \citep{sukhbaatar2015end} comes first. Then \noRN{} and \extRN, with the largest number of empty ages (1, 5 and 5 against 20). We did not train the original RN.}
+\filler{250}
+
+\subsection{Eligible Questions and Memory Limit}\label{sec:eligibility}
+\plan{Coverage and cut stories (\cref{tab:data}); selection of \QA{3} questions.}
+\filler{200}

@@ -1,0 +1,12 @@
+\begin{figure*}[t]
+  \centering
+  \includegraphics{fig12_attention.pdf}
+  \caption{\evidence{Post-hoc exploratory, validation questions.} Attention of the \hop{3} \noRN{} model on QA2.
+  The \emph{anchor} is the supporting fact about the object: the last time it was taken or dropped.
+  (a,\,b)~Seed 42, first of 44 questions with 6 to 10 sentences that become wrong under the age-only control.
+  Values below 0.05 are not printed.
+  (c)~Attention of hop~1, summed over the sentences of each kind and then averaged over all 1{,}000 validation questions; a question without an older event about the object counts as 0.
+  One line per seed.
+  Attention shows where the model reads, not how it reasons.}
+  \label{fig:attention}
+\end{figure*}

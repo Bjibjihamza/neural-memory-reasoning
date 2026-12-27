@@ -1,0 +1,23 @@
+% Written by make_tables.py. Do not edit by hand.
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Value \\
+\midrule
+Embedding size & 32 \\
+Memory limit & 50 sentences $+\,\budget$ \\
+Ages in $\ageA$ and $\ageC$ & 70 \\
+Parameters, \memnn & 8,192 / 9,984 / 10,112 \\
+Parameters, \BoW & 2,016 / 3,360 / 3,456 \\
+\midrule
+Optimizer & SGD, batch size 32 \\
+Learning rate & 0.01, halved every 25 epochs \\
+Epochs & 60 \\
+Gradient norm & at most 40 \\
+Selected epoch & lowest clean validation loss \\
+\midrule
+Empty ages, \noRN & 0 \\
+Empty ages, \extRN & 0 to 20, uniform \\
+Training seeds & 42 to 46 \\
+Final runs & 85 \\
+\bottomrule
+\end{tabular}

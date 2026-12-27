@@ -1,0 +1,10 @@
+\begin{figure*}[t]
+  \centering
+  \includegraphics{fig02_architecture.pdf}
+  \caption{\memnn{} with sentence ages.
+  (a)~One hop. $\mathbf{B}$ is used once, to build $\mathbf{u}^1$ from the question.
+  Each sentence is the sum of its word vectors, without word-position encoding, plus the learned vector of its age (teal).
+  (b)~Variants, trained separately; \hop{2} on QA2 only. $\hat{\mathbf{y}}$ is the probability distribution over the vocabulary, $\hat a$ its most probable word.
+  The example is the first question of the QA2 test file.}
+  \label{fig:architecture}
+\end{figure*}

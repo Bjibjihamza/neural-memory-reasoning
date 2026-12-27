@@ -1,6 +1,6 @@
 # Paper plan
 
-**Status: narrative, outline, figures and tables approved by the team on 2026-12-27.** No text of the paper is written. No new training or experiment is planned. Also approved the same day: literature review, scientific positioning, visual identity and the 20 final figures. Next: LaTeX foundation, then the text.
+**Status: narrative, outline, figures and tables approved by the team on 2026-12-27.** No new training or experiment is planned. Also approved the same day: literature review, scientific positioning, visual identity, the 20 final figures and the LaTeX foundation (one-column appendix, new order of the appendices). The text is written and approved in batches: see Section 6.
 
 **Title (unchanged):** *When Does Neural Memory Fail? Investigating Distractors in Multi-Hop Reasoning*
 
@@ -233,7 +233,7 @@ Acknowledgments; statement on tools and assistance (course rules); data and code
 This is **context, not a competition**: other weight sharing, other sentence encoding, another embedding size, joint training for one line, and the original authors report choosing the best of 10 runs. We must not write that our model is better. It does show that 1 hop also fails in the original paper.
 
 ### Appendices
-A. Hyperparameters and reproducibility. B. Distractor algorithm and integrity checks. C. Convergence study and choice of `H` [D]. D. Complete results and every seed. E. More post-hoc analyses. F. Deviations from the proposal.
+A. Reproducibility. B. Distractors and integrity checks. C. Complete results and every seed. D. More post-hoc analyses [H]. E. Development study and choice of `H` [D]. F. Error analysis [H]. G. Changes from the proposal. Order approved with the LaTeX foundation; the appendix has **one column**, so that each figure and table stays in its section.
 
 ---
 
@@ -285,12 +285,26 @@ Target: about 35 references, all read at least in the relevant part. "Checked" m
 7. The failed prediction, the refuted H3, the inconclusive H5 and the invalid test stay in the **main text**.
 8. The frozen protocol, the Lab 09 files and the existing figures are only read.
 
-**Order of the work after approval:** 1. template and empty sections; 2. five closest papers and bibliography; 3. figures, reviewed by the team; 4. Sections 3 to 5; 5. Sections 6 to 8; 6. Sections 2, 1, 9 to 11 and the abstract; 7. check of every number, claim and reference; 8. reading by both authors.
+**Test set, wording:** Lab 01 read the test files to report their sizes, and no model was run on them before Lab 09. The paper says "first formal test evaluation after the protocol freeze". The post-hoc analyses that came later also use test questions, but they are not a second confirmation.
+
+**Batch 12.6, the text.** Each part is reviewed and approved before the next one starts.
+
+| Part | Sections |
+|---|---|
+| 12.6A | 1 Introduction, 2 Related Work |
+| 12.6B | 3 Background, 4 Distractors and the control, 5 Protocol |
+| 12.6C | 6 Confirmatory results, 7 Exploratory results |
+| 12.6D | 8 Post-hoc analysis |
+| 12.6E | 9 Discussion, 10 Limitations |
+| 12.6F | Abstract, 11 Conclusion, appendices |
+
+Then: check of every number, claim and reference, and reading by both authors.
 
 ---
 
 ## 7. Format
-- **Template:** official [acl-style-files](https://github.com/acl-org/acl-style-files), which must not be modified. A4 page, two columns of 7.7 cm, Times 11 pt, captions 10 pt, abstract of at most 200 words.
+- **Template:** our own style, [`paper.sty`](../reports/paper/style/paper.sty), with the ACL measures: A4 page, two columns of 7.7 cm, Times 11 pt, captions 10 pt, abstract of at most 200 words. It is **not** the official ACL style. Build: `python reports/paper/build.py`.
+- **Page budget measured with filler text:** 11,200 words end on page 20. The target needs about 5% less.
 - **"ACL-inspired" is the right word:** real ACL long papers have 8 pages of content. Ours has 19, so it is a course report in this style, not a submission.
 - ACL puts a *Limitations* section after the conclusion, outside the page limit. We keep it before the conclusion and count it.
 

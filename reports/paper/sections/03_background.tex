@@ -1,0 +1,34 @@
+\section{Background: Tasks and Model}\label{sec:background}
+\subsection{The bAbI Tasks}\label{sec:tasks}
+\plan{\QA{1} to \QA{3}: one example, supporting facts, sizes, split (\cref{tab:data}).}
+\filler{200}
+\input{floats/tab01_data}
+
+\subsection{End-to-End Memory Networks}\label{sec:model}
+\input{floats/fig02_architecture}
+\plan{Memory, attention, hops, $\matH$, temporal encoding (\cref{fig:architecture}). The equations below are final; they were checked against the code.}
+\filler{100}
+A story has sentences $x_1,\dots,x_n$, and $x_{ij}$ is word $j$ of sentence $i$. Its age $\age_i=n-i$ is the number of sentences after it.
+Two memories are built from word vectors and age vectors:
+\begin{align}
+  \vect{m}_i &= \textstyle\sum_j \matA x_{ij} + \ageA(\age_i), \label{eq:input}\\
+  \vect{c}_i &= \textstyle\sum_j \matC x_{ij} + \ageC(\age_i). \label{eq:output}
+\end{align}
+The question $q$ gives the first state, $\vect{u}^1=\sum_j\matB q_j$. Hop $k=1,\dots,K$ reads the memory and updates the state:
+\begin{align}
+  p_i^k &= \softmax_i\bigl(\vect{u}^k\cdot\vect{m}_i\bigr), \label{eq:attention}\\
+  \vect{o}^k &= \textstyle\sum_i p_i^k\,\vect{c}_i, \label{eq:readout}\\
+  \vect{u}^{k+1} &= \matH\vect{u}^k+\vect{o}^k. \label{eq:update}
+\end{align}
+After $K$ hops, the model gives a distribution over the vocabulary, and its most probable word is the predicted answer:
+\begin{equation}
+  \yhat=\softmax\bigl(\matW\vect{u}^{K+1}\bigr),\quad \ahat=\argmax_w \hat{y}_w. \label{eq:answer}
+\end{equation}
+
+\subsection{Differences from the Original Recipe}\label{sec:differences}
+\plan{No position encoding, no linear start, no random noise (RN) in the \noRN{} condition, 60 epochs, no choice of the best of 10 runs. Not a full reproduction.}
+\filler{250}
+
+\subsection{Baseline}\label{sec:baseline}
+\plan{\BoW: mean of the word vectors, no order and no ages (\cref{fig:wordorder}). Not the ``BoW'' sentence encoding of \citet{sukhbaatar2015end}.}
+\filler{150}

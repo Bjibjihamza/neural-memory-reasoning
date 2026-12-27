@@ -1,0 +1,39 @@
+% Mathematical notation and names. Same symbols as in the figures (figures/DESIGN_SYSTEM.md).
+% Always use these commands in the text, so that a symbol or a name changes in one place.
+
+% matrices and vectors
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\matA}{\mat{A}} \newcommand{\matB}{\mat{B}} \newcommand{\matC}{\mat{C}}
+\newcommand{\matH}{\mat{H}} \newcommand{\matW}{\mat{W}}
+\newcommand{\ageA}{\mat{T}_{A}} \newcommand{\ageC}{\mat{T}_{C}} % one vector for each age
+\newcommand{\yhat}{\hat{\vect{y}}}  % probability distribution over the vocabulary
+\newcommand{\ahat}{\hat{a}}         % predicted answer
+\DeclareMathOperator{\softmax}{softmax}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+% quantities of the study
+\newcommand{\age}{\tau}
+\newcommand{\budget}{N}
+\newcommand{\acc}[1]{\mathrm{Acc}_{\mathrm{#1}}}
+\newcommand{\dage}{\Delta_{\mathrm{age}}}
+\newcommand{\dcontent}{\Delta_{\mathrm{content}}}
+\newcommand{\dtotal}{\Delta_{\mathrm{total}}}
+
+% names
+\newcommand{\QA}[1]{QA#1}
+\newcommand{\hop}[1]{\mbox{#1-hop}}
+\newcommand{\noRN}{\mbox{no-RN}}
+\newcommand{\extRN}{\mbox{extended-RN}}
+\newcommand{\BoW}{BoW classifier}
+\newcommand{\memnn}{MemN2N}
+\newcommand{\pp}{\,pp} % write \pp{} before a space
+
+% first words of a caption: scientific status and questions used
+\newcommand{\evidence}[1]{\textit{#1}}
+
+% \res{key}: a number from tables/numbers.tex, written by make_tables.py. Never type a result by hand.
+\makeatletter
+\newcommand{\defres}[2]{\expandafter\gdef\csname res@#1\endcsname{#2}}
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textbf{??}\PackageWarning{paper}{Unknown result `#1'}\fi}
+\makeatother

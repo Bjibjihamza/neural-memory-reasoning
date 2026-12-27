@@ -1,0 +1,23 @@
+\section{Exploratory Results: Ages Against Content}\label{sec:exploratory}
+\subsection{Accuracy by Distractor Budget}\label{sec:curves}
+\input{floats/fig06_accuracy}
+\plan{\cref{fig:accuracy}.}
+\filler{200}
+
+\subsection{Age Contrast and Content Contrast}\label{sec:contrasts}
+\input{floats/fig07_contrasts}
+\plan{The central observation (\cref{fig:contrasts,tab:contrasts}): \emph{in every seed, at every budget}. No test and no ``75 successes'': the budgets and models share questions and seeds.}
+\filler{250}
+
+\subsection{Extended-RN Training}\label{sec:mitigation}
+\input{floats/fig08_mitigation}
+\plan{Less loss and less variation between seeds (\cref{fig:mitigation}). Part (b) shows H4a to H4c, which are confirmatory. A stronger form of a known technique, not a new method.}
+\filler{200}
+
+\subsection{Models That Did Not Learn}\label{sec:notlearned}
+\plan{Why \hop{1} on \QA{2} and \QA{3} says nothing about robustness.}
+\filler{100}
+
+\subsection{Why Our Reasoning Failed}\label{sec:turning}
+\plan{``Only 1\% unseen ages'' counted all sentences, not the ones that carry the answer.}
+\filler{150}

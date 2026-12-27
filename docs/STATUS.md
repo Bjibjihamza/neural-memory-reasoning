@@ -25,8 +25,8 @@
 - [x] [Literature review](../research/LITERATURE_REVIEW.md) and scientific positioning approved.
 - [x] Visual identity approved: [design system](../reports/paper/figures/DESIGN_SYSTEM.md) and three pilot figures.
 - [x] Final figures approved: 12 for the main text, 8 for the appendix ([inventory](../reports/paper/figures/FIGURES.md)).
-- [ ] LaTeX foundation of the paper, without scientific text, to approve.
-- [ ] Lab 12: the report. **Not started**, on purpose.
+- [x] LaTeX foundation of the paper, approved.
+- [ ] Lab 12: the text of the paper, in approved batches ([plan](PAPER_PLAN.md), Section 6). First: 12.6A, Introduction and Related Work.
 
 ## Outstanding issues
 - **The test set is open.** Every new analysis of it is exploratory. The frozen method and the verdicts do not change.

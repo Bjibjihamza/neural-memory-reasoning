@@ -1,0 +1,29 @@
+% Written by make_tables.py. Do not edit by hand.
+\begin{tabular}{@{}lllrrrrrr@{}}
+\toprule
+ & & & \multicolumn{5}{c}{Seed} & \\
+\cmidrule(lr){4-8}
+Task & Training & Loss at $\budget=20$ & 42 & 43 & 44 & 45 & 46 & Mean \\
+\midrule
+QA1 & \noRN & total & 33.0 & 33.1 & 32.6 & 33.9 & 32.1 & 32.9 \\
+ &  & age contrast & 31.2 & 30.2 & 31.5 & 32.1 & 30.4 & 31.1 \\
+ &  & content contrast & 1.8 & 2.9 & 1.1 & 1.8 & 1.7 & 1.9 \\
+QA1 & \extRN & total & 0.4 & 0.6 & 1.1 & 0.4 & 0.6 & 0.6 \\
+ &  & age contrast & 0.1 & 0.3 & 0.3 & 0.3 & 0.4 & 0.3 \\
+ &  & content contrast & 0.3 & 0.3 & 0.8 & 0.1 & 0.2 & 0.3 \\
+\midrule
+QA2 & \noRN & total & 24.6 & 22.7 & 33.1 & 34.3 & 28.5 & 28.6 \\
+ &  & age contrast & 22.3 & 21.2 & 23.8 & 25.0 & 24.0 & 23.3 \\
+ &  & content contrast & 2.3 & 1.5 & 9.3 & 9.3 & 4.5 & 5.4 \\
+QA2 & \extRN & total & 3.3 & 3.3 & 3.9 & 3.2 & 4.0 & 3.5 \\
+ &  & age contrast & 2.2 & 2.1 & 3.0 & 2.0 & 2.8 & 2.4 \\
+ &  & content contrast & 1.1 & 1.2 & 0.9 & 1.2 & 1.2 & 1.1 \\
+\midrule
+QA3 & \noRN & total & 16.9 & 9.5 & 16.1 & 13.2 & 13.9 & 13.9 \\
+ &  & age contrast & 16.2 & 8.2 & 15.1 & 13.2 & 14.4 & 13.4 \\
+ &  & content contrast & 0.7 & 1.3 & 0.9 & 0.0 & $-$0.5 & 0.5 \\
+QA3 & \extRN & total & 5.1 & 4.0 & 4.4 & 3.6 & 3.5 & 4.1 \\
+ &  & age contrast & 5.1 & 3.4 & 4.0 & 3.6 & 3.1 & 3.9 \\
+ &  & content contrast & 0.0 & 0.5 & 0.4 & 0.0 & 0.4 & 0.3 \\
+\bottomrule
+\end{tabular}

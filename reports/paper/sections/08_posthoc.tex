@@ -1,0 +1,26 @@
+\section{Post-Hoc Analysis: Why Do Ages Matter?}\label{sec:posthoc}
+\plan{Fixed first sentence: all analyses in this section were chosen after the test results and use the same trained models.}
+\filler{50}
+\subsection{The Age of the Anchor in Training}\label{sec:anchor}
+\input{floats/fig09_anchor_ages}
+\plan{\cref{fig:anchorages}. In training, the anchor is never older than age 4. Say that accuracy is still 90\% at age 5 when the anchor was the last sentence.}
+\filler{350}
+
+\subsection{One Gap, Two Places}\label{sec:gap}
+\input{floats/fig10_gap}
+\plan{\cref{fig:gap,tab:claims}. The claims were written before the check.}
+\filler{350}
+
+\subsection{Learned Scores of the Ages}\label{sec:recency}
+\input{floats/fig11_recency}
+\plan{\cref{fig:recency}. Ages seen but never useful (\QA{1}); the different picture of \QA{3}. Frequency of a position \citep{tao2023frustratingly} against its role for the answer \citep{ko2020look}.}
+\filler{350}
+
+\subsection{One Failure}\label{sec:example}
+\input{floats/fig12_attention}
+\plan{\cref{fig:attention}, chosen by a rule. Errors keep the person and lose the order (\cref{app:errors}).}
+\filler{250}
+
+\subsection{What This Does Not Explain}\label{sec:unexplained}
+\plan{88\% with a known anchor age on \QA{2}; \QA{3} varies between seeds; the test with only one age table was invalid.}
+\filler{200}

@@ -1,6 +1,6 @@
 # Figures of the paper
 
-**Status: 12 main and 8 appendix figures approved by the team on 2026-12-27.** Written by `make_proof.py`; edit the captions there.
+**Status: 12 main and 8 appendix figures approved by the team on 2026-12-27.** Written by `make_proof.py`. Captions are edited in [`../floats/`](../floats/), the files that the paper uses.
 
 - **Rules of the look:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). **Print proofs, 100% size:** [color](proof_color.pdf), [grayscale](proof_gray.pdf).
 - Each figure exists as PDF, SVG, `_preview.png` and `_gray.png`. Data paths start at `experiments/`, or at this folder for `data/`.

@@ -96,28 +96,12 @@
   \renewcommand{\theHtable}{A\arabic{table}}%
   \renewcommand{\theHequation}{A\arabic{equation}}}
 
-% ---------------------------------------------------------------- draft tools: \plan notes and gray filler text
-% \showplanfalse hides the notes, \showfillerfalse hides the filler. The final paper uses neither.
-\newif\ifshowplan \showplantrue
-\newif\ifshowfiller \showfillertrue
-\definecolor{fillergray}{HTML}{9A9A9A}
+% ---------------------------------------------------------------- information that only the authors can give
 \definecolor{plancolor}{HTML}{7A3E00}
-\newcommand{\plan}[1]{\ifshowplan{\parindent=0pt\leavevmode\fontsize{9}{11}\selectfont\color{plancolor}\textsf{[}#1\textsf{]}\par}\fi}
 \newcommand{\pending}[1]{\leavevmode{\color{plancolor}[#1]}}
-\newcommand{\fillersentences}{Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-  ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-  ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse. } % 50 words
-\newcount\fillercount \newcount\fillerpart
-\newcommand{\filler}[1]{% #1 = number of words, a multiple of 50; one paragraph for 100 words
-  \ifshowfiller\begingroup\color{fillergray}\fillercount=#1\relax \divide\fillercount by 50 \fillerpart=0
-  \loop\ifnum\fillercount>0
-    \fillersentences \advance\fillercount by -1 \advance\fillerpart by 1
-    \ifnum\fillerpart=2 \par\fillerpart=0 \fi
-  \repeat\par\endgroup\fi}
 
 \RequirePackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyfoot[C]{\thepage}
-\AtBeginDocument{\ifshowfiller\fancyhead[C]{\footnotesize\color{plancolor}Layout draft: gray text is filler, brown text is a note}\fi}
 \setlength{\headheight}{13.6pt}
 \endinput

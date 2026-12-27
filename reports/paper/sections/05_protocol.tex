@@ -32,6 +32,8 @@ For each hypothesis, we compute the difference $\delta_s$ inside each training s
   \item The \emph{seed interval} $\bar{\delta}\pm t_{0.975,4}\,\hat{\sigma}/\sqrt{S}$, where $\hat{\sigma}$ is the sample standard deviation of the $\delta_s$. It reflects the variation of training and assumes approximately normal differences.
   \item The \emph{story interval}, a percentile bootstrap with 10{,}000 draws. The five questions of a story are dependent, so whole stories are drawn, and the results are averaged over the five trained models. For H3, stories of the two tasks are drawn separately.
 \end{itemize}
+\input{floats/tab03_accuracy} % discussed in Section 6.2; placed here so that it appears on the same page
+
 Neither interval includes the variation of the data split or of the distractor draw. We also compute a two-sided paired $t$-test over seeds. P is a single test at the 5\% level. The nine secondary tests are corrected together with the method of \citet{holm1979simple}.
 
 A hypothesis with predicted minimum $\delta_{\min}$ receives one of three verdicts:
@@ -45,6 +47,7 @@ In this rule, the minimum size applies to the \emph{observed} mean, while the in
 Two further rules were set in advance. P and H5 would have been declared not interpretable if the mean clean accuracy of the \hop{3} model on \QA{2} had been below 80\%. A hypothesis with a failed run could not have been more than inconclusive.
 
 \subsection{Levels of Evidence}\label{sec:evidence}
+\input{floats/fig04_hypotheses} % discussed in Section 6; placed here so that it appears next to it
 \cref{fig:pipeline} shows the order of the work. ``Lab'' refers to the numbered stages of our project. We distinguish three levels. \emph{Confirmatory} results are the ten hypotheses above, judged by the frozen rules. \emph{Exploratory} results are all other comparisons in the same evaluation, including budgets 5 and 10 and the comparison of $\dage$ with $\dcontent$. \emph{Post-hoc} analyses were chosen after we had seen the test results.
 
 The hypotheses, the rules, and the analysis code were committed together before the final runs were trained (commit \texttt{66c95f6}). The next commit (\texttt{a1bee59}) marks the protocol as frozen and is the version that trained them; it changes only status notes. The protocol, the training code, and the analysis code have not changed since. The dates come from our own repository, and no third party registered the protocol.

@@ -24,16 +24,13 @@ def sources():
     return files
 
 
-def compile_paper(name="main.pdf", before=""):
+def compile_paper():
     """The sources are copied, so that this folder stays without temporary files and the zip is what we test."""
     with tempfile.TemporaryDirectory() as folder:
         for file in sources():
             target = Path(folder) / file.relative_to(HERE)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(file, target)
-        if before:
-            main = Path(folder) / "main.tex"
-            main.write_text(main.read_text(encoding="utf-8").replace("\\title{", before + "\n\\title{", 1), encoding="utf-8")
         for command in ("pdflatex", "bibtex", "pdflatex", "pdflatex", "pdflatex"):
             args = [command, "main"] if command == "bibtex" else [command, "-interaction=nonstopmode", "-file-line-error", "main.tex"]
             run = subprocess.run(args, cwd=folder, capture_output=True, stdin=subprocess.DEVNULL, timeout=300)
@@ -41,7 +38,7 @@ def compile_paper(name="main.pdf", before=""):
         log = (out / "main.log").read_text(encoding="latin-1")
         if not (out / "main.pdf").exists():
             sys.exit("No PDF.\n" + "\n".join(re.findall(r"^.*:\d+:.*$", log, re.M)[:10]))
-        shutil.copy(out / "main.pdf", HERE / name)
+        shutil.copy(out / "main.pdf", HERE / "main.pdf")
         return log.replace("\r", ""), (out / "main.aux").read_text(encoding="latin-1"), (out / "main.blg").read_text(encoding="latin-1")
 
 
@@ -65,10 +62,8 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, str(HERE / "make_tables.py")], check=True)
     shutil.copy(ROOT / "research/references.bib", HERE / "references.bib")
     report(*compile_paper())
-    _, aux, _ = compile_paper("no_notes.pdf", before="\\showplanfalse")
-    (HERE / "no_notes.pdf").unlink()
-    words = sum(int(n) for file in (HERE / "sections").glob("[01]*.tex") for n in re.findall(r"\\filler\{(\d+)\}", file.read_text(encoding="utf-8")))
-    print("page budget without the notes: main text ends on page", re.search(r"\\newlabel\{end:main\}\{\{[^}]*\}\{(\d+)\}", aux)[1], "with", f"{words:,} words of filler")
+    text = "".join(file.read_text(encoding="utf-8") for file in sources() if file.suffix == ".tex")
+    print("still pending:", *re.findall(r"\\pending\{(.*?)\}", text), sep="\n  ")
     if "--overleaf" in sys.argv:
         target = ROOT / "outputs/share/paper_overleaf.zip"
         target.parent.mkdir(parents=True, exist_ok=True)

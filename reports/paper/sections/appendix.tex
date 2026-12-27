@@ -14,7 +14,7 @@
 \texttt{python experiments/lab09/run.py evaluate -{}-split test}\\
 \texttt{python experiments/lab09/analyze.py}
 \end{quote}
-The first command trains the 85 runs, the second applies the integrity checks and evaluates the selected models, and the third computes the hypotheses. The tables and the generated numbers of this paper are written by \texttt{reports/paper/make\_tables.py}, and the facts about age coverage and truncation in \cref{sec:control} by \texttt{reports/paper/checks/method\_facts.py}.
+The first command trains the 85 runs, the second applies the integrity checks and evaluates the selected models, and the third computes the hypotheses. The tables and the generated numbers of this paper are written by \texttt{reports/paper/make\_tables.py}, and the facts about age coverage and truncation in \cref{sec:control} by \texttt{method\_facts.py} in the subfolder \texttt{checks}. The same subfolder contains the reference for the error types, the estimate of the number of seeds in \cref{sec:discussion}, and a separate program that recomputes the accuracies, contrasts, seed intervals, and $p$-values from the saved predictions; they agree with the printed values.
 
 \paragraph{Checks and limits.} An interrupted run continues after its last complete epoch, and a test confirms that the resulting weights are identical to those of an uninterrupted run. The runner refuses to continue if the settings, the code, or the PyTorch version have changed. The predictions, answer probabilities, and attention weights of every question were saved with checksums, and all accuracies were recomputed from the saved predictions without a difference. We did not test whether another machine or another PyTorch version gives identical weights.
 
@@ -22,21 +22,45 @@ The first command trains the 85 runs, the second applies the integrity checks an
 \input{floats/figA2_word_order}
 
 \section{Distractors and Integrity Checks}\label{app:distractors}
-\plan{Algorithm, unrelated people, memory limit, rule-based reader, age check. Data: \cref{fig:data}.}
-\filler{300}
+\paragraph{Generation.} \cref{sec:distractors} describes the procedure. A distractor combines one of four names (Daniel, John, Mary, Sandra), one of five verbs (\emph{went to}, \emph{went back to}, \emph{moved to}, \emph{journeyed to}, \emph{travelled to}), and one of six locations (bathroom, bedroom, garden, hallway, kitchen, office), all of which occur in the original stories. If no valid gap is found in 10{,}000 draws, the program stops with an error instead of returning a story with fewer distractors. This never happened. \cref{fig:data} shows the length of the stories, how far the oldest supporting fact is from the question, and where the distractors are placed.
+
+\paragraph{Rule-based reader.} The reader applies written rules and contains no learned component. It follows where each person is, who holds each object, and the successive locations of each object. It answers the three types of questions and reports four kinds of contradiction: a person moves to the place where they already are, takes an object that is already held, takes an object that is somewhere else, or drops an object that they do not hold.
+
+\paragraph{Checks before the evaluation.} For every eligible question and every budget, the program verified the following properties, and it would have stopped at the first failure:
+\begin{itemize}
+  \item the story contains exactly $\budget$ distractors;
+  \item the rule-based reader still finds the annotated answer in the complete story;
+  \item the reader finds no contradiction;
+  \item every word belongs to the training vocabulary;
+  \item all supporting facts and all distractors are in the memory after truncation;
+  \item the memory contains the same original sentences, in the same order, as in the clean condition;
+  \item the age of each sentence in the age-only control equals its age in the story with distractors, compared by sentence identity.
+\end{itemize}
+All checks passed for the 2{,}959 eligible test questions.
+
+\paragraph{What the checks do not cover.} They show that the answer is unchanged, not that the stories remain natural. Added movements can make a story repetitive, and we did not evaluate this.
+
 \input{floats/figA3_data}
 
 \section{Complete Results}\label{app:results}
-\plan{All hypotheses (\cref{tab:hypotheses}), every seed (\cref{tab:contrasts}), sensitivity of P (\cref{tab:sensitivity}).}
-\filler{150}
+\cref{tab:hypotheses} gives the complete numbers of the ten hypotheses and the difference in each training seed. The $p$-values test a difference of zero, not the predicted minimum. \cref{tab:contrasts} separates the total drop of the \hop{3} model into its two contrasts for each task, training condition, and seed; sums can differ by 0.1 because of rounding. \cref{tab:sensitivity} contains the sensitivity analyses of P. Only its first two lines belong to the frozen protocol. The interval over seeds and stories draws both with replacement, and the lines without one seed repeat the frozen analysis on the four others.
+
 \input{floats/tabA1_hypotheses}
 \input{floats/tabA2_contrasts}
 \input{floats/tabA3_sensitivity}
 
 \FloatBarrier
 \section{More Post-Hoc Analyses}\label{app:posthoc}
-\plan{Claims (\cref{tab:claims}); score by age for all hops (\cref{fig:recencyall}); validation version of the gap (\cref{fig:gapvalidation}); an example that stays correct (\cref{fig:success}); attention by kind of sentence (\cref{tab:attention}).}
-\filler{250}
+All analyses in this appendix were chosen after the test results and use the same trained models.
+
+\paragraph{Seven claims.} After exploring validation questions, we wrote the claims of \cref{tab:claims} with their limits, committed them (commit \texttt{8e702a4}), and then evaluated them on the test questions. All held. \cref{fig:gapvalidation} shows the validation analysis on which most of them were based. There, a gap of five after the anchor reduced the accuracy of the \noRN{} models to \res{valgap.QA1.no.after.5}\%, \res{valgap.QA2.no.after.5}\%, and \res{valgap.QA3.no.after.5}\% on \QA{1}, \QA{2}, and \QA{3}, against \res{valgap.QA1.no.before.5}\%, \res{valgap.QA2.no.before.5}\%, and \res{valgap.QA3.no.before.5}\% for the same gap before it.
+
+\paragraph{Scores of the ages at every hop.} \cref{fig:recencyall} extends \cref{fig:recency} to hops 2 and 3. There, the state $\vect{u}^k$ also depends on what the model has already read, so these curves describe average behavior on clean stories and are harder to interpret. On \QA{1}, the three hops with \noRN{} training have a similar shape. On \QA{2} and \QA{3}, they do not: at hop~3, for example, the highest mean score on \QA{2} is at age~2 and not at age~0.
+
+\paragraph{A question that stays correct.} \cref{fig:success}a,\,b shows the counterpart of \cref{fig:attention}. The anchor moves from age 1 to 7, and hop~1 divides its attention between the anchor (0.55) and an older event about the same object (0.45). Both concern the same person, and the later hops still read the movement that gives the answer. \cref{fig:success}c shows that accuracy is higher when hop~1 reads the anchor most, in every seed. This is an association between attention and accuracy, not evidence of a cause.
+
+\paragraph{Attention by kind of sentence.} \cref{tab:attention} gives the averages for every task and hop. With shifted ages, the later hops of the \noRN{} models on \QA{2} also put less attention on the other supporting fact.
+
 \input{floats/tabA4_claims}
 \input{floats/figA4_recency_all}
 \input{floats/figA5_gap_validation}
@@ -47,19 +71,32 @@ The first command trains the 85 runs, the second applies the integrity checks an
 \section{Development Study}\label{app:development}
 \paragraph{Runs outside the table.} \cref{tab:development} contains the 132 runs of the convergence study. Two groups of development runs are not in it. Six runs tested the \hop{2} model on clean stories: all three seeds learned \QA{2} (validation accuracy \res{dev2.QA2.min}\% to \res{dev2.QA2.max}\%), and two of three learned \QA{3} (\res{dev2.QA3.list}). Six further runs of the \hop{3} model, with $\matH$ initialized as the identity matrix, also learned \QA{2} according to our notes. Their results were not saved in the data file, and the current script does not offer this option, so we cannot report their values. The final models do not use this initialization.
 
-\plan{To write in 12.6F: choice of $\matH$ and of the recipe, on validation questions (\cref{fig:development,tab:development}). Our clean errors next to the published ones (\cref{tab:published}).}
-\filler{200}
+\paragraph{Choice of the recipe.} \cref{fig:development,tab:development} summarize how the model and the recipe were chosen, on clean stories and validation questions only. On \QA{2}, the \hop{3} model did not learn without the matrix $\matH$ in any of 9 runs, with either of the two optimizers tried. With $\matH$, all 44 runs learned the task, in both training conditions. On \QA{3}, $\matH$ was not necessary: with the SGD recipe, the three runs without it reached \res{devH.QA3.no}\% on average, against \res{devH.QA3.yes}\% for the ten with it. We kept $\matH$ for all \memnn{} models so that they differ only in the number of hops. The \hop{1} model learned neither \QA{2} nor \QA{3} with either optimizer tried, so its failure is not specific to the final recipe. The SGD recipe was selected because all its \hop{3} runs with $\matH$ learned \QA{2} and \QA{3}. These scores were used to make the choice and are therefore optimistic; they are not results of this study.
+
+\paragraph{Published errors.} \cref{tab:published} places our clean test errors next to those of \citet{sukhbaatar2015end}. It is meant as a check of plausibility. The settings differ in too many ways to say which model is better. The \hop{1} model also fails on \QA{2} and \QA{3} in the original study.
+
 \input{floats/figA7_development}
 \input{floats/tabA6_development}
 \input{floats/tabA7_published}
 
 \FloatBarrier
 \section{Error Analysis}\label{app:errors}
-\plan{\cref{fig:errors}.}
-\filler{150}
+This analysis is post-hoc and uses validation questions. \cref{fig:errors}a classifies the wrong answers of the \hop{3} \noRN{} models in the age-only control at $\budget=20$, with the five seeds together: \res{err.QA1.total} errors on \QA{1}, \res{err.QA2.total} on \QA{2}, and \res{err.QA3.total} on \QA{3}. The categories are another place where the person of the anchor has been, a place where only other people have been, and an answer that is not a place of the story.
+
+The first category contains \res{err.QA1.same}\%, \res{err.QA2.same}\%, and \res{err.QA3.same}\% of the errors. The uniform-wrong-location reference of \cref{sec:example} gives \res{err.QA1.reference}\%, \res{err.QA2.reference}\%, and \res{err.QA3.reference}\%. It averages, over all questions, the share of the five wrong locations that belong to this category. It is not a significance test, and it does not describe how these models choose a wrong answer. The questions that the models get wrong may also differ from the average question.
+
+\cref{fig:errors}b compares questions by the age of their anchor in the control. When it stays between 0 and 4, the \noRN{} models reach \res{knownage.QA1.no}\%, \res{knownage.QA2.no}\%, and \res{knownage.QA3.no}\% on \QA{1}, \QA{2}, and \QA{3}; when it becomes older, \res{newage.QA1.no}\%, \res{newage.QA2.no}\%, and \res{newage.QA3.no}\%. The two groups contain different questions, so this difference is not a controlled comparison, unlike the gaps of \cref{sec:gap}.
+
 \input{floats/figA8_errors}
 
 \FloatBarrier
 \section{Changes from the Proposal}\label{app:changes}
-\plan{\hop{2} added, \extRN{} added, age-only control added, and why.}
-\filler{150}
+The approved project proposal asked how the number of hops affects the accuracy of \memnn{} on multi-fact questions as irrelevant sentences are added. It planned to compare the \hop{1} and \hop{3} models and the \BoW{} with 0, 5, 10, and 20 distractors. The final study differs from it as follows. The first five changes were made before the protocol was frozen.
+\begin{itemize}
+  \item \textbf{Age-only control.} Added after we noticed that distractors also change the ages of the original sentences.
+  \item \textbf{\extRN{} training.} Added as a separate training condition, to test whether varied ages in training reduce the losses.
+  \item \textbf{\hop{2} model.} Added on \QA{2}, because the \hop{1} model did not learn this task even without distractors.
+  \item \textbf{Memory.} The proposal expected a memory that holds all sentences. The final memory holds the 50 most recent original sentences and all distractors, which cuts long \QA{3} stories (\cref{sec:eligibility}).
+  \item \textbf{Data version.} An early version of the proposal named another release of the data. We use \texttt{en-10k} and hold out 10\% of the training stories for validation.
+  \item \textbf{Focus of the paper.} The original hypothesis about robustness became H5 and remained inconclusive. The comparison of ages and content was not one of our hypotheses. It became central only after the test results, and we report it as exploratory.
+\end{itemize}

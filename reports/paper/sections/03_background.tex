@@ -41,6 +41,6 @@ Our conclusions about \memnn{} apply to this version. \cref{tab:published} place
 \subsection{Baseline}\label{sec:baseline}
 The \BoW{} has no memory and no attention. It has one embedding table $\mat{E}\in\mathbb{R}^{d\times V}$ for stories and questions. It averages the vectors of all word occurrences in the story, $\bar{\vect{e}}_x$, and in the question, $\bar{\vect{e}}_q$, joins the two averages, and predicts
 \begin{equation}
-  \yhat=\softmax\bigl(\matW'[\bar{\vect{e}}_x;\bar{\vect{e}}_q]\bigr). \label{eq:bow}
+  \yhat=\softmax\bigl(\matW'[\bar{\vect{e}}_x;\bar{\vect{e}}_q]\bigr), \label{eq:bow}
 \end{equation}
 with $\matW'\in\mathbb{R}^{V\times 2d}$ and no hidden layer. It reads the same sentences as \memnn{} but represents neither their order nor their ages (\cref{fig:wordorder}). It should not be confused with the ``BoW'' sentence encoding of \citet{sukhbaatar2015end}, which is the word sum in \cref{eq:input}.

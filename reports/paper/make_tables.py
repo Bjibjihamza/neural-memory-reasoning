@@ -238,6 +238,17 @@ def posthoc_numbers():
         put(f"onetable.{RN_KEY[training]}.{name}", part.accuracy)
 
 
+def appendix_numbers():
+    """Validation values of the gaps, and the effect of H in development, for the appendices."""
+    gaps = pd.read_csv(EXP / "lab10/results/interventions.csv")
+    for (task, training, where, amount), part in gaps.groupby(["task", "training", "where", "amount"]):
+        numbers[f"valgap.{task}.{RN_KEY[training]}.{where}.{amount}"] = number(100 * part.accuracy.mean())
+    runs = pd.read_csv(EXP / "diagnostics/results/convergence.csv")
+    runs = runs[(runs.model == "3-hop") & (runs.training == "standard") & (runs.optimizer == "sgd")]
+    for (task, matrix), part in runs.groupby(["task", "hop_matrix"]):
+        numbers[f"devH.{task}.{'yes' if matrix else 'no'}"] = number(100 * part.val_accuracy.mean())
+
+
 def parts_table():
     t = pd.read_csv(EXP / "lab11/results/three_hop_parts_by_seed.csv")
     body = []
@@ -322,7 +333,7 @@ def published_table():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for draw in (method_numbers, data_table, setup_table, accuracy_table, hypothesis_table, seeds_table, result_numbers, posthoc_numbers, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
+    for draw in (method_numbers, data_table, setup_table, accuracy_table, hypothesis_table, seeds_table, result_numbers, posthoc_numbers, appendix_numbers, parts_table, sensitivity_table, claims_table, attention_table, development_table, published_table):
         draw()
     lines = [NOTE + r"% Use: \res{P.mean}. Accuracies in %, differences in pp. Keys of accuracies: acc.TASK.MODEL.no|ext.BUDGET"]
     lines += [rf"\defres{{{key}}}{{{value}}}" for key, value in sorted(numbers.items())]

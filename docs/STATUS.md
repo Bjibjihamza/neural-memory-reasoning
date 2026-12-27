@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-27  
 **Phase:** 5 — Paper  
-**Status:** Labs 01–11 covered. Lab 12: draft, audit, [follow-up experiments](../experiments/lab12_followup/RESULTS.md) and their integration are done; the revised paper waits for review and is not submission-ready. The final experiment is finished: [results](../experiments/lab09/RESULTS.md). Exploratory analysis: [Lab 10](../experiments/lab10/README.md).
+**Status:** Labs 01–11 covered. Lab 12: draft, audit, [follow-up experiments](../experiments/lab12_followup/RESULTS.md) and their integration are done; the revised paper is approved as a draft and is not submission-ready. The final experiment is finished: [results](../experiments/lab09/RESULTS.md). Exploratory analysis: [Lab 10](../experiments/lab10/README.md).
 
 ## Completed
 - [x] Proposal approved; paper notes written; GitHub repository connected.
@@ -28,7 +28,9 @@
 - [x] LaTeX foundation of the paper, approved.
 - [x] Lab 12.6: complete draft of the paper, in approved batches ([plan](PAPER_PLAN.md), Section 6).
 - [x] Lab 12.7: [audit](PAPER_AUDIT.md). Lab 12.8: corrections and three follow-up experiments ([protocol](FOLLOWUP_PROTOCOL.md), [results](../experiments/lab12_followup/RESULTS.md)).
-- [ ] Lab 12.9: follow-up results integrated in the paper; waiting for review.
+- [x] Lab 12.9: follow-up results integrated in the paper, approved.
+- [ ] Lab 12.10: reproducibility package ([report](../artifact/VERIFICATION_REPORT.md)); waiting for review. Not published, no license yet.
+- [ ] Lab 12.11: shorter manuscript and final editorial review.
 - [ ] Zenodo package ([plan](ARTIFACT_PLAN.md)), after the review. Not to be published yet.
 
 ## Outstanding issues

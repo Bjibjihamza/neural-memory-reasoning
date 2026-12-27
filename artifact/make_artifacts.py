@@ -20,7 +20,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / "outputs/artifact"
-DOCUMENTS = ["README.md", "THIRD_PARTY.md", "CONTENTS.csv", "requirements.txt", "environment.yml", "verify_artifacts.py"]
+DOCUMENTS = ["README.md", "THIRD_PARTY.md", "CONTENTS.csv", "requirements.txt", "requirements-tested.txt", "environment.yml", "verify_artifacts.py"]
 # AI-assisted illustration of the proposal: not our model, and not used in the paper
 LEFT_OUT = [":(exclude)reports/proposal/*.png"]
 STORIES_NOTE = """Test stories of bAbI tasks QA1 to QA3 (version 1.2, folder en-10k), changed: some sentences were removed or added.
@@ -102,7 +102,7 @@ def code_archive():
     if changed:
         sys.exit("Commit first:\n" + "\n".join(changed))
     commit = git("rev-parse", "HEAD")
-    subprocess.run(["git", "archive", "--format=zip", "-9", "--prefix=neural-memory-reasoning/", "-o", str(OUT / "code.zip"), commit, "--", ".", *LEFT_OUT], cwd=ROOT, check=True)
+    subprocess.run(["git", "-c", "core.autocrlf=false", "archive", "--format=zip", "-9", "--prefix=neural-memory-reasoning/", "-o", str(OUT / "code.zip"), commit, "--", ".", *LEFT_OUT], cwd=ROOT, check=True)
     for name in DOCUMENTS:
         shutil.copyfile(HERE / name, OUT / name)
     (OUT / "COMMIT.txt").write_text(commit + "\n", encoding="utf-8", newline="\n")

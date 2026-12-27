@@ -8,13 +8,13 @@ Data, models and checks of *When Does Neural Memory Fail? Investigating Distract
 
 | File | Content | Size | Needed for |
 |---|---|---|---|
-| `code.zip` | the project at the commit in `COMMIT.txt`: code, protocols, results tables, paper | see below | everything, or use the same commit from GitHub |
+| `code.zip` | the project at the commit in `COMMIT.txt`: code, protocols, results tables, paper | 15.8 MB | everything, or use the same commit from GitHub |
 | `predictions_core.zip` | answers, predictions and probabilities of the 100 final models on the first distractor draw; predictions on the 20 new draws and the 5 random question sets | 9.7 MB | level 1 |
 | `stories.zip` | the test stories with 0, 5, 10 and 20 distractors, with the identity of each sentence | 1.1 MB | level 1 |
 | `checkpoints.zip` | the 100 final models: 85 of the main study, 15 with the original random noise | 6.7 MB | level 2 |
 | `predictions_attention.zip` | the prediction files of the 100 models exactly as they were saved, with attention weights | 138.5 MB | optional |
 | `CONTENTS.csv`, `SHA256SUMS.txt` | checksum of every file inside the archives, and of the package files | | |
-| `requirements.txt`, `environment.yml`, `verify_artifacts.py` | also in `code.zip`, folder `artifact/` | | |
+| `requirements.txt`, `requirements-tested.txt`, `environment.yml`, `verify_artifacts.py` | also in `code.zip`, folder `artifact/` | | |
 | `THIRD_PARTY.md` | origin and licenses of the material of others | | |
 
 **Not included:** the bAbI archive (download it from its source, see below), models of the development phase, and the text logs. Two logs contain a local path. The training curves of every run are inside its checkpoint.
@@ -26,7 +26,7 @@ Python 3.12, no graphics card. In a virtual environment, from the main folder of
 python -m pip install -r artifact/requirements.txt
 ```
 
-or `conda env create -f artifact/environment.yml`.
+or `conda env create -f artifact/environment.yml`. `requirements-tested.txt` lists every package of the environment of our test, for an exact copy on Windows. Building the PDF of the paper also needs LaTeX (we used MiKTeX 25.12) and `pymupdf==2.2`.
 
 ## Verify
 
@@ -42,7 +42,7 @@ python artifact/verify_artifacts.py evaluate
 | Level | Command | What it shows | Time, laptop of 2020 |
 |---|---|---|---|
 | 0 | `extract`, `files` | the files are complete, and equal to the checksums written directly after the experiments | seconds |
-| 1 | `numbers` | the numbers of the paper follow from the saved predictions. Three programs that do not use the analysis code | TIME1 |
+| 1 | `numbers` | the numbers of the paper follow from the saved predictions. Three programs that do not use the analysis code. Without bAbI, the second one skips one unplanned analysis and says so | TIME1 |
 | 2 | `evaluate` | the saved models give the saved predictions, on stories that are built again from bAbI | TIME2 |
 | 3 | see below | the training gives these models | about 2.5 h |
 
@@ -62,9 +62,9 @@ python experiments/lab12_followup/followup.py train --jobs 2
 Level 3 was not repeated for this package. The study itself trained every run once.
 
 ## How to read the results
-- [`docs/EXPERIMENT_PROTOCOL.md`](../docs/EXPERIMENT_PROTOCOL.md): hypotheses and rules, fixed before the formal test (commits `66c95f6`, `a1bee59`).
-- [`docs/FOLLOWUP_PROTOCOL.md`](../docs/FOLLOWUP_PROTOCOL.md): rules of the follow-up experiments, fixed before their runs (commit `f205c18`). One background count was wrong: see the dated [corrigendum](../docs/FOLLOWUP_CORRIGENDUM.md).
-- [`experiments/lab09/RESULTS.md`](../experiments/lab09/RESULTS.md) and [`experiments/lab12_followup/RESULTS.md`](../experiments/lab12_followup/RESULTS.md): all results, also those against our predictions.
+- `docs/EXPERIMENT_PROTOCOL.md`: hypotheses and rules, fixed before the formal test (commits `66c95f6`, `a1bee59`).
+- `docs/FOLLOWUP_PROTOCOL.md`: rules of the follow-up experiments, fixed before their runs (commit `f205c18`). One background count was wrong: see the dated corrigendum, `docs/FOLLOWUP_CORRIGENDUM.md`.
+- `experiments/lab09/RESULTS.md` and `experiments/lab12_followup/RESULTS.md`: all results, also those against our predictions.
 
 **Names in the files:** `standard` is no-RN in the paper, `random_age` is extended-RN, `original_rn` is original RN. `distractors` is the test with distractors, `age_shift` is the age-only control.
 

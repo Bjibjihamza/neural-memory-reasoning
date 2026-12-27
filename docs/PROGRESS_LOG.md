@@ -149,6 +149,13 @@ Neither MemN2N model learns QA2 or QA3 with these settings, so the hop compariso
 **Finding:** With the original noise, the age contrast is smaller but persists (QA2: 23.3 to 15.8 points); QA3 is inconclusive. P holds in 16 of 20 draws, the minimum. Clean accuracy overstates what the models can do.  
 **Next:** Review by both authors, then the Zenodo package.
 
+## 2026-12-27 — Lab 12.10: reproducibility package
+
+**Goal:** Let a reader check the paper without us. Nothing published.  
+**Changes:** `artifact/` (build, verification and privacy scripts, environment, third-party notices), second computation of the remaining statistics, dated corrigendum of the follow-up protocol.  
+**Evidence:** `artifact/VERIFICATION_REPORT.md`. No new training.  
+**Next:** Review, licenses by both authors, then Lab 12.11.
+
 ---
 
 ## Template for future sessions

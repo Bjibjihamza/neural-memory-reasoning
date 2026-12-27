@@ -9,7 +9,7 @@
 | **M1** The effect may come from leaving out the original noise | **Answered in part.** It is smaller but persists (QA2: 23.3 to 15.8 points). QA3 is inconclusive. The complete published model is still untested |
 | **M2** One draw of distractors | **Answered.** 20 new draws; P holds in 16, the minimum of our rule. Five training seeds remain the main weakness |
 | **O2** No test with random questions | **Done.** The result weakens the paper's view of clean accuracy and is in the abstract |
-| **M7** Readers cannot verify the numbers | **Open.** Needs the Zenodo package |
+| **M7** Readers cannot verify the numbers | **Open.** The package is ready ([report](../artifact/VERIFICATION_REPORT.md)), not published |
 | The other findings | Corrected in Lab 12.8A; checked again here |
 
 ## 2. Where each claim stands
@@ -32,13 +32,13 @@
 | Check | Result |
 |---|---|
 | Original numbers against raw predictions (`raw_check.py`) | 758 recomputed, none wrong |
-| Follow-up numbers against raw predictions (`followup_check.py`) | 738 recomputed, none wrong |
+| Follow-up numbers against raw predictions (`followup_check.py`) | 741 recomputed, none wrong |
 | Drawn values of the figures (`check_figures.py`) | 395 and 221 agree; Figure 16 is covered by `followup_check.py` only |
 | Numbers printed before the integration | none changed |
 | Build | no undefined reference or number; two bibliography lines 0.5 mm too wide |
 | Lab 09 files, frozen protocol, `src/`, `configs/` | unchanged |
 
-**Not recomputed a second time:** story intervals and crossed bootstraps of the follow-up, and the numbers of draws with the same label for H3 and H5. They come from the frozen analysis script.
+**Completed in Lab 12.10** with separate code (`statistics_check.py`): story intervals, crossed bootstraps, Holm values, answers O1 to O3, and the label of each of the 160 pairs of hypothesis and draw. 732 statistics, none wrong; H3 keeps its label in 18 of 20 draws, H5 in 19. Bootstrap limits use other random numbers, so they agree only up to a small random error (largest difference 0.12 points).
 
 ## 5. Remaining weaknesses
 1. Five training seeds. No writing can repair this.

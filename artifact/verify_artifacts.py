@@ -105,6 +105,9 @@ def numbers():
         lines = [line for line in run.stdout.splitlines() if "wrong:" in line]
         say(run.returncode == 0 and len(lines) == 1 and success in lines[0],
             f"{name}: {lines[0] if lines else run.stderr[-500:]} ({time.perf_counter() - start:.0f} s)")
+        for line in run.stdout.splitlines():
+            if line.startswith("not checked"):
+                print("     ", line)
 
 
 def evaluate(args):

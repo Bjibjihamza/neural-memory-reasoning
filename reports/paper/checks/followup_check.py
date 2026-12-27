@@ -111,6 +111,7 @@ assert new["H4a"].mean(axis=0).max() < float(printed["H4a.mean"])  # original dr
 
 # ---- random questions
 questions = [dict(np.load(NEW / f"questions{q}.npz")) for q in range(201, 206)]
+chance, wrong_recent = [], []
 for t in TASKS:
     groups = [(f[f"{t}|new"] >= 0) & (f[f"{t}|new"] != f[f"{t}|old"]) for f in questions]
     print(t, "main group:", min(g.sum() for g in groups), "to", max(g.sum() for g in groups))
@@ -119,7 +120,11 @@ for t in TASKS:
         key = f"Q.{t}.{model}.{ {v: k for k, v in LONG.items()}[training] }"
         for column, (which, target) in {"new": ("random", "new"), "old": ("random", "old"), "acc": ("original", "old"), "chance": ("original", "new")}.items():
             v = 100 * np.array([np.mean([(f[f"{name}_seed{s}|{which}"] == f[f"{t}|{target}"])[g].mean() for f, g in zip(questions, groups)]) for s in SEEDS])
+            if column == "chance" and (model in ("2-hop", "3-hop") or (t, model) == ("QA1", "1-hop")):  # models that learned their task
+                chance.append(v.mean())
             compare(f"{key}.{column}", v.mean()), compare(f"{key}.{column}.min", v.min()), compare(f"{key}.{column}.max", v.max())
+
+compare("Q.chance.max", max(chance))
 
 # ---- unplanned: age-only control by age of the anchor, read directly from the stories
 for t in TASKS:
@@ -136,12 +141,15 @@ for t in TASKS:
             compare(f"U.{t}.{training}.{name}", v.mean())
 
 # ---- unplanned: new questions by age of the anchor. Only the choice of the question comes from the frozen program
+# (PyTorch and the bAbI archive are needed for this part only)
 import sys  # noqa: E402
 
-sys.path.insert(0, str(ROOT / "experiments/lab12_followup"))
-from followup import random_questions  # noqa: E402
+BABI = (ROOT / "data/raw/babi_tasks_1-20_v1-2.tar.gz").exists()
+if BABI:
+    sys.path.insert(0, str(ROOT / "experiments/lab12_followup"))
+    from followup import random_questions  # noqa: E402
 
-for t in ("QA1", "QA2"):
+for t in ("QA1", "QA2") if BABI else ():
     ages = []
     for q, f in zip(range(201, 206), questions):
         row = []
@@ -156,8 +164,15 @@ for t in ("QA1", "QA2"):
     for training in LONG:
         for label, (low, high) in {"0-4": (0, 4), "5-7": (5, 7), "8+": (8, 99)}.items():
             v = 100 * np.array([np.concatenate([(f[f"{t}_3-hop_{LONG[training]}_seed{s}|random"] == f[f"{t}|new"])[(a >= low) & (a <= high)] for f, a in zip(questions, ages)]).mean() for s in SEEDS])
+            if (t, label) == ("QA2", "0-4"):
+                wrong_recent.append(100 - v.mean())
             compare(f"UQ.{t}.{training}.{label}", v.mean()), compare(f"UQ.{t}.{training}.{label}.min", v.min()), compare(f"UQ.{t}.{training}.{label}.max", v.max())
+
+if BABI:
+    compare("UQ.QA2.wrong.min", min(wrong_recent), 0), compare("UQ.QA2.wrong.max", max(wrong_recent), 0)
 
 follow = {k for k in used if k.startswith(("O1", "O2", "O3", "D.", "Q.", "U.", "UQ.", "share", "ages")) or ".orig" in k}
 print(f"{len(checked)} numbers recomputed, {len(checked & used)} of them used in the text; wrong: {wrong or 'none'}")
+if not BABI:
+    print("not checked: UQ.* (new questions by age of the anchor), because the bAbI archive is not in data/raw")
 print("follow-up numbers used in the text, not covered here:", sorted(follow - checked))

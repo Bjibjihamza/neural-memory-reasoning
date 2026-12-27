@@ -11,4 +11,5 @@ questions_per_task: {train: 9000, validation: 1000, test: 1000}
 validation_split: 10% of the training stories, by story, seed 42
 notes: >-
   The archive has no en-valid-10k folder, so the validation split is ours.
-  Test counts come from Lab 01. No model has been evaluated on the test set.
+  Test counts come from Lab 01. The test set was opened once, on 2026-12-27, after the
+  protocol was frozen (Lab 09). Lab 10 used it again for a post-hoc check.

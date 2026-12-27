@@ -295,7 +295,7 @@ Target: about 35 references, all read at least in the relevant part. "Checked" m
 | 12.6B (approved) | 3 Background, 4 Distractors and the control, 5 Protocol |
 | 12.6C (approved) | 6 Confirmatory results, 7 Exploratory results |
 | 12.6D (approved) | 8 Post-hoc analysis |
-| 12.6E | 9 Discussion, 10 Limitations, 11 Conclusion |
+| 12.6E (approved) | 9 Discussion, 10 Limitations, 11 Conclusion |
 | 12.6F | Abstract, appendices |
 
 Then: check of every number, claim and reference, and reading by both authors.

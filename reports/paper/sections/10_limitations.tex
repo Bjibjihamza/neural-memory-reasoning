@@ -1,3 +1,29 @@
 \section{Limitations}\label{sec:limitations}
-\plan{The most serious first: five seeds; \noRN{} is not the original recipe; synthetic data; one draw of distractors; no test with a random question; seeds change only the training; test files were read once for their sizes. List: L1 to L8, L16, L18 to L21 of the inventory.}
-\filler{650}
+We list the most serious limitations first.
+
+\paragraph{Few seeds and one draw of the data.}
+Each configuration has five seeds. The size of P depends strongly on them, and we do not know why. The seeds vary only the training: all runs share one data split and one draw of distractors, whose variation is not part of any interval. Our intervals are therefore likely to understate the total uncertainty.
+
+\paragraph{The reference condition is not the original recipe.}
+Our \noRN{} training omits the random noise of \citet{sukhbaatar2015end}, and our implementation differs from theirs in other ways (\cref{sec:differences}). The age contrast could be smaller with the original noise. The recipe was also selected so that multi-hop models learn the clean tasks, and we tested one embedding size.
+
+\paragraph{Synthetic data.}
+In bAbI, the anchor is always close to the end of the clean story. This property of the generator may itself create much of the effect that we observe. Data in which the relevant facts occur at varied positions may show a smaller effect or none. The three tasks also differ in length and in the share of distractors, so their drops should not be compared as if the difficulty were equal.
+
+\paragraph{One type of distractor.}
+Our distractors are movements of unrelated people. The small content contrasts hold for these sentences only. Distractors about the same person or object may be much more harmful.
+
+\paragraph{Contrasts, not independent causes.}
+The two contrasts depend on the order of the changes and may interact (\cref{sec:agecontrol}). We measured only one order. The comparison between them was not a hypothesis, and it is exploratory.
+
+\paragraph{A post-hoc and incomplete explanation.}
+The analyses of \cref{sec:posthoc} were chosen after the test results and use the same models and the same generator. They do not account for all losses, and \QA{3} fits them less well. The interventions change what the model receives, but the step from their results to what the model learned remains an interpretation.
+
+\paragraph{Hops and reasoning.}
+The \hop{1} model did not learn clean \QA{2} or \QA{3}, which leaves only one comparison between hop counts. We did not test the models with random questions, although \citet{kaushik2018much} show that another memory network still gives many correct answers on \QA{2} when the question is replaced with a random one. High accuracy does not show that our models follow the intended steps, and attention weights do not show it either.
+
+\paragraph{Access to data before the freeze.}
+The test files were read once for descriptive statistics, and a technical rehearsal produced validation scores with distractors for \QA{2} and \QA{3}. Our records state that these scores were not examined, but this cannot be verified from outside (\cref{sec:developmentphase}). The protocol was fixed in our own repository and not in a public registry.
+
+\paragraph{Selection in \QA{3}.}
+The 41 \QA{3} questions without an eligible distractor come from longer stories, and the memory limit cuts the story of more than a third of the \QA{3} test questions (\cref{sec:eligibility}). The \QA{3} results do not represent very long stories.

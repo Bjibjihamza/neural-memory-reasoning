@@ -1,17 +1,32 @@
 \section{Discussion}\label{sec:discussion}
 \input{floats/tab04_expectations}
 \paragraph{When does this memory fail?}
-\plan{Answer to the title (\cref{tab:expectations}).}
-\filler{250}
-\paragraph{Tests with distractors.}
-\plan{Report a control for position or age.}
-\filler{200}
-\paragraph{Hops.}
-\plan{What we can say and what we cannot.}
-\filler{200}
-\paragraph{Larger models.}
-\plan{A question for future work, not a conclusion. We tested no Transformer.}
-\filler{200}
-\paragraph{Next experiment.}
-\plan{Train the original RN; more seeds; the new hypothesis of the post-hoc analysis.}
-\filler{150}
+In our experiments with \noRN{} training, the memory fails when added sentences change the ages of the sentences it already holds, even if the added sentences themselves are left out. When they are included, accuracy falls further, but by less. This answer rests on results of different strength.
+
+\emph{Supported by the frozen protocol:} 20 distractors reduce the accuracy of the \hop{3} \noRN{} model on \QA{2} and \QA{3} (H2); on \QA{2}, part of the loss remains when the change of ages is controlled for (P, with substantial uncertainty in its size); and \extRN{} training raises the accuracy with 20 distractors on all three tasks (H4). \emph{Observed, but not predicted:} the age contrast exceeds the content contrast in every seed and at every budget, for all \noRN{} configurations that learned their task. \emph{Proposed:} the harm depends on whether an age carried the answer in training. This mechanism is consistent with \QA{1} and \QA{2}, fits \QA{3} less well, and leaves several findings unexplained (\cref{sec:unexplained}).
+
+\paragraph{How the question changed.}
+We began by asking whether more hops make a memory network more robust to distractors. Two problems changed the study before the final runs. The \hop{1} model did not learn clean \QA{2} or \QA{3}, so the planned comparison between one and three hops could not measure robustness there. In addition, we noticed that every inserted sentence also changes the ages of older sentences, so a drop in accuracy could not be attributed to irrelevant content. The first problem led to the \hop{2} condition on \QA{2}, the second to the age-only control. The control was intended as a check. Its result became the center of the paper, because it contradicted our own rationale (\cref{tab:expectations}).
+
+\paragraph{Why the question about hops remains open.}
+H5 is the only one of our hypotheses that tests the original question between models that both solve the clean task. The \hop{2} model lost more than the \hop{3} model on average, but the difference between them ranged from \res{H5.s45} to \res{H5.s43}\pp{} across five pairs of runs. With this variation, five seeds cannot distinguish a benefit of the predicted size from no benefit. The comparison also covers only one task and only two against three hops, and the total drops that it compares contain both the age contrast and the content contrast. We therefore conclude neither that additional hops help nor that they do not.
+
+\paragraph{The matched age-only control.}
+Our main methodological contribution is a control matched to each test question. It gives every original sentence the age that it has in the story with distractors, and changes nothing else. The idea of shifting positions while keeping the text is not ours \citep{sinha2022curious}, and \citet{levy2024same} already separate input length from irrelevant content. What the matching adds is that both contrasts refer to the same questions and to the gaps that the distractors actually create. In our study, this changed the interpretation. Without the control, we would have reported a loss of \res{total.QA2.3-hop.no.20}\pp{} on \QA{2} as sensitivity to irrelevant content. With it, \res{age.QA2.3-hop.no.20}\pp{} appear when only the ages change. The control requires no training and applies directly when positions are explicit inputs that can be set independently of the text. The two contrasts remain ordered comparisons, not a causal decomposition.
+
+\paragraph{Training with varied ages.}
+Our \extRN{} training is not a new method. It extends the random noise of \citet{sukhbaatar2015end} to a range of empty ages that matches our tests, and we use it to intervene on the ages. Because we omitted the original noise from \noRN{} training and did not evaluate the original RN condition, we do not know how much of the age contrast it would already remove. Our results are therefore not evidence that the published \memnn{} recipe has this weakness to the same extent.
+
+\paragraph{Beyond these models.}
+We tested one small architecture on synthetic stories, and we cannot say how often the same pattern occurs elsewhere. It seems most relevant to models that learn a separate vector for each position and whose training data place the answers at a narrow range of positions. Studies of pretrained Transformers report losses from shifted positions \citep{sinha2022curious} and from longer inputs without irrelevant content \citep{levy2024same}. These findings point in a similar direction, but they do not show a common cause: those models differ from ours in architecture, size, and training, and we tested none of them. Whether a matched position control would change conclusions about modern language models is an open question.
+
+\paragraph{Next experiments.}
+Five experiments would address the main gaps:
+\begin{enumerate}
+  \item \textbf{Original RN.} Train the original noise condition and several budgets between it and \extRN, and measure how the age contrast changes with the budget.
+  \item \textbf{A direct test of the mechanism.} Train on stories in which the oldest age of the anchor is set by design while the frequency of every age is kept constant. If our proposal is right, the drop in accuracy should move with this age.
+  \item \textbf{Hops.} Repeat H5 with new seeds and several draws of distractors. As a rough guide, a two-sided paired $t$-test at the 5\% level would need about 13 seeds to have 80\% power. This assumes a true difference of 5\pp, independent and normally distributed differences between seeds, and the standard deviation of our five runs (5.8\pp). That value is poorly estimated: over its 95\% interval, the number goes from 6 to 88 seeds. The test compares the difference with zero. Rejecting zero would not establish an effect of at least 5\pp, which would require an interval entirely above 5\pp, and it would not by itself satisfy all criteria that we applied to H5 (\cref{sec:statistics}).
+  \item \textbf{The other order.} Add distractors while the original sentences keep their ages, to measure whether content and ages interact.
+  \item \textbf{Harder content.} Use distractors about the same person or object, and test the models with random questions.
+\end{enumerate}
+The first three require new training. The hypotheses should be fixed before any new test data are examined.

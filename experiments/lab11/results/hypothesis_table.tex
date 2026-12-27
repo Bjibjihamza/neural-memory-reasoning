@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrrrrrl}
+\toprule
+ & Comparison & Predicted & Mean & 95\% seeds & 95\% stories & $p$ & $p$ (Holm) & Verdict \\
+\midrule
+P & Content part, 3-hop, QA2 & $\geq$ 5 & 5.4 & [0.7, 10.0] & [4.5, 6.3] & 0.032 & -- & supported \\
+H1a & 3-hop $-$ 1-hop, clean QA2 * & $\geq$ 20 & 60.7 & [60.3, 61.1] & [57.3, 64.1] & $<$ 0.001 & $<$ 0.001 & supported \\
+H1b & 3-hop $-$ 1-hop, clean QA3 * & $\geq$ 20 & 52.7 & [47.6, 57.9] & [49.4, 56.1] & $<$ 0.001 & $<$ 0.001 & supported \\
+H2a & Total drop, 3-hop, QA2 & $\geq$ 5 & 28.6 & [22.3, 35.0] & [26.2, 31.0] & $<$ 0.001 & 0.001 & supported \\
+H2b & Total drop, 3-hop, QA3 & $\geq$ 5 & 13.9 & [10.3, 17.5] & [12.2, 15.6] & $<$ 0.001 & 0.001 & supported \\
+H3 & Age part, QA1 $-$ QA2 & $\geq$ 10 & 7.8 & [6.4, 9.2] & [4.3, 11.4] & $<$ 0.001 & $<$ 0.001 & not supported \\
+H4a & Random-age gain, QA1 * & $\geq$ 5 & 32.3 & [31.3, 33.4] & [29.8, 34.8] & $<$ 0.001 & $<$ 0.001 & supported \\
+H4b & Random-age gain, QA2 & $\geq$ 5 & 25.2 & [19.0, 31.4] & [22.8, 27.7] & $<$ 0.001 & 0.001 & supported \\
+H4c & Random-age gain, QA3 & $\geq$ 5 & 12.7 & [9.1, 16.3] & [11.1, 14.3] & $<$ 0.001 & 0.001 & supported \\
+H5 & Total drop, 2-hop $-$ 3-hop, QA2 & $\geq$ 5 & 5.4 & [$-$1.7, 12.6] & [3.9, 7.0] & 0.102 & 0.102 & inconclusive \\
+\bottomrule
+\end{tabular}
+\caption{Hypotheses fixed before the test set was opened. Differences in percentage points, 5 seeds, 20 distractors unless clean. Seed intervals: Student, 4 degrees of freedom. Story intervals: bootstrap over 200 stories per task. P is the primary comparison; Holm correction over the nine others. *: confirmation of an effect already seen in development. Not supported: the seed interval lies below the predicted minimum.}
+\label{tab:hypotheses}
+\end{table*}

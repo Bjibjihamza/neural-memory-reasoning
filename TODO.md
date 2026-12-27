@@ -60,9 +60,9 @@ Notebook: `02_preprocessing_vocabulary.ipynb`
 
 Research implementation roadmap
 
-10 / 12 labs covered
+11 / 12 labs covered
 
-Labs 01–10 covered. The 85 final runs are finished and the test set was evaluated once: [results](experiments/lab09/RESULTS.md).
+Labs 01–11 covered. The 85 final runs are finished and the test set was evaluated once: [results](experiments/lab09/RESULTS.md).
 
 ## Final project structure
 
@@ -93,8 +93,8 @@ neural-memory-reasoning/
 └── reports/
 ```
 
-Notebooks 01 to 10 exist. The names of 11 and 12 are proposals.
+Notebooks 01 to 11 exist. The name of 12 is a proposal.
 
-Our next task is Lab 11 — Results & Statistical Analysis.
+Our next task is to decide the structure and the story of the paper together. Lab 12 starts after that.
 
 We'll continue with the same approach: simple code, clear scientific objectives, and no unnecessary verification cells.

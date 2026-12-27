@@ -2,7 +2,7 @@
 
 **CS 351 — Natural Language Processing | Research workstation**  
 **Team:** Bjibji Hamza · Elbouk Abderrahimane  
-**Status:** Labs 01–10 covered; final experiment finished ([results](experiments/lab09/RESULTS.md)), exploratory analysis in [Lab 10](experiments/lab10/README.md).
+**Status:** Labs 01–11 covered; final experiment finished ([results](experiments/lab09/RESULTS.md)), exploratory analysis in [Lab 10](experiments/lab10/README.md).
 
 > **Research question:** How does the number of memory hops affect multi-fact question answering as distracting facts are added?
 
@@ -38,6 +38,7 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 | `experiments/diagnostics/` | Development studies kept for the paper: data, scripts, figure |
 | `experiments/lab09/` | Final experiment: commands, results and figures |
 | `experiments/lab10/` | Exploratory analysis: attention, sentence ages, errors |
+| `experiments/lab11/` | Final statistics, tables and figures |
 | `configs/` | Experimental settings (frozen) |
 | `tests/` | Offline fixture and unit tests |
 | `outputs/` | Checkpoints, metrics and figures (ignored by Git) |
@@ -45,8 +46,8 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 
 ## What exists so far
 
-- **Done:** bAbI exploration, Bag-of-Words baseline, real-data pipeline, 1-hop / 3-hop MemN2N model, tests, notebooks for Labs 01–10, the 85 final runs and their [results](experiments/lab09/RESULTS.md).
-- **Not done yet:** final tables (Lab 11), final report (Lab 12).
+- **Done:** bAbI exploration, Bag-of-Words baseline, real-data pipeline, 1-hop / 3-hop MemN2N model, tests, notebooks for Labs 01–11, the 85 final runs and their [results](experiments/lab09/RESULTS.md).
+- **Not done yet:** final report (Lab 12).
 - **Decisions:** see [DECISIONS.md](docs/DECISIONS.md). The protocol was frozen on 2026-12-26, before the final runs.
 
 The bAbI benchmark is publicly available under CC BY 3.0: <https://huggingface.co/datasets/facebook/babi_qa>. Cite the dataset and original paper in all reports. Generated files and downloaded literature should stay outside the normal Git commit history.

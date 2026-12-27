@@ -9,7 +9,8 @@ Use notebooks for exploration and visual analysis; move reusable code to `src/me
 - `08_distractor_generation.ipynb`: 0, 5, 10 or 20 answer-preserving distractors for QA1–QA3 (validation stories).
 - `09_controlled_experiments.ipynb`: the 85-run experiment, with development seeds only. It was run before the freeze; the final results are in `experiments/lab09/RESULTS.md`.
 - `10_attention_error_analysis.ipynb`: exploratory analysis of the final models, why changed ages hurt. Findings: `experiments/lab10/README.md`.
+- `11_results_analysis.ipynb`: final statistics, tables and figures from the saved Lab 09 results. Summary: `experiments/lab11/README.md`.
 
-Labs 11 and 12 are listed in [TODO.md](../TODO.md).
+Lab 12 is listed in [TODO.md](../TODO.md).
 
 Before committing a notebook, clear outputs, remove local file paths/secrets and keep cells reproducible.

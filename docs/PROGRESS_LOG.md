@@ -126,6 +126,21 @@ Neither MemN2N model learns QA2 or QA3 with these settings, so the hop compariso
 **Finding:** The age of the supporting fact about the object matters, not the age of sentences in general. Part of the loss stays unexplained, and QA3 is less clear.  
 **Next:** Lab 11.
 
+## 2026-12-27 — Lab 11 prepared
+
+**Goal:** Prepare the statistical analysis of the final results.  
+**Changes:** `11_results_analysis.ipynb` with 11 empty code exercises and 3 written answers; plan in `experiments/lab11/README.md`.  
+**Evidence:** A temporary solved copy recomputes all 620 accuracies and the ten frozen verdicts independently, with the same results. Lab 09 files are unchanged.  
+**Next:** Complete Lab 11, then the report.
+
+## 2026-12-27 — Lab 11 finished
+
+**Goal:** Final statistics, without changing any verdict.  
+**Changes:** Lab 11 notebook solved; tables (CSV, LaTeX) and 2 figures in `experiments/lab11/results/`.  
+**Evidence:** All 620 accuracies and the ten verdicts are recomputed independently, with the same values. Lab 09 files are unchanged.  
+**Finding:** The primary result is supported but fragile: without seed 44, 45 or 46, its interval includes 0. More seeds are the first need of a future study.  
+**Next:** Inventory for the paper, then its structure, decided together.
+
 ---
 
 ## Template for future sessions

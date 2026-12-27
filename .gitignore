@@ -21,6 +21,7 @@ __pycache__/
 /outputs/predictions/
 /outputs/logs/
 /outputs/lab10/
+/outputs/lab11/
 !/outputs/metrics/.gitkeep
 /research/papers/*
 !/research/papers/.gitkeep

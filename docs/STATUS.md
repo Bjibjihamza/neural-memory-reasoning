@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-27  
 **Phase:** 4 — Research experiments  
-**Status:** Labs 01–10 covered. The final experiment is finished: [results](../experiments/lab09/RESULTS.md). Exploratory analysis: [Lab 10](../experiments/lab10/README.md).
+**Status:** Labs 01–11 covered. The final experiment is finished: [results](../experiments/lab09/RESULTS.md). Exploratory analysis: [Lab 10](../experiments/lab10/README.md).
 
 ## Completed
 - [x] Proposal approved; paper notes written; GitHub repository connected.
@@ -17,9 +17,11 @@
 - [x] Lab 08: distractors for QA1–QA3 validation stories; generator in `distractors.py`, tested on all of them.
 - [x] Lab 09: hypotheses written, protocol frozen, 85 runs completed, test set evaluated once.
 - [x] Lab 10: exploratory analysis of changed ages, with a post-hoc check on the test questions.
+- [x] Lab 11: final statistics, tables and figures. The ten verdicts are recomputed; the primary result is supported but fragile.
 
 ## Now / next
-- [ ] Labs 11 and 12: final tables, then the report.
+- [ ] Decide the structure and the story of the paper together.
+- [ ] Lab 12: the report. **Not started**, on purpose.
 
 ## Outstanding issues
 - **The test set is open.** Every new analysis of it is exploratory. The frozen method and the verdicts do not change.

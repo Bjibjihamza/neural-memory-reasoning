@@ -1,0 +1,6 @@
+task,role,train median,train p99,train max,20 distractors median,20 distractors p99,20 distractors max,older than all training
+QA1,anchor,1.0,4.0,4,6.0,22.0,23,0.62
+QA2,anchor,2.0,4.0,4,5.0,21.0,24,0.535
+QA2,other support,3.0,17.0,31,9.0,33.0,45,0.017
+QA3,anchor,2.0,4.0,4,3.0,17.360000000000014,23,0.3450777202072539
+QA3,other support,5.0,22.0,46,9.0,37.0,53,0.0025906735751295338

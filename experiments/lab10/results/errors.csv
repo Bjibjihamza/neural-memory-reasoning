@@ -1,0 +1,66 @@
+task,training,seed,error,count
+QA1,random_age,42,another place of the same person,8
+QA1,random_age,42,place of another person,1
+QA1,random_age,43,another place of the same person,7
+QA1,random_age,43,place of another person,1
+QA1,random_age,44,another place of the same person,9
+QA1,random_age,44,place of another person,1
+QA1,random_age,45,another place of the same person,10
+QA1,random_age,46,another place of the same person,9
+QA1,random_age,46,place of another person,1
+QA1,standard,42,another place of the same person,295
+QA1,standard,42,place of another person,2
+QA1,standard,43,another place of the same person,295
+QA1,standard,43,place of another person,3
+QA1,standard,44,another place of the same person,297
+QA1,standard,44,place of another person,1
+QA1,standard,45,another place of the same person,297
+QA1,standard,45,place of another person,3
+QA1,standard,46,another place of the same person,302
+QA1,standard,46,place of another person,2
+QA2,random_age,42,another place of the same person,24
+QA2,random_age,42,place of another person,3
+QA2,random_age,43,another place of the same person,24
+QA2,random_age,43,no place of the story,1
+QA2,random_age,43,place of another person,2
+QA2,random_age,44,another place of the same person,28
+QA2,random_age,44,place of another person,4
+QA2,random_age,45,another place of the same person,24
+QA2,random_age,45,no place of the story,2
+QA2,random_age,45,place of another person,3
+QA2,random_age,46,another place of the same person,24
+QA2,random_age,46,place of another person,3
+QA2,standard,42,another place of the same person,198
+QA2,standard,42,place of another person,58
+QA2,standard,43,another place of the same person,187
+QA2,standard,43,no place of the story,1
+QA2,standard,43,place of another person,52
+QA2,standard,44,another place of the same person,201
+QA2,standard,44,place of another person,75
+QA2,standard,45,another place of the same person,189
+QA2,standard,45,no place of the story,2
+QA2,standard,45,place of another person,80
+QA2,standard,46,another place of the same person,188
+QA2,standard,46,no place of the story,1
+QA2,standard,46,place of another person,74
+QA3,random_age,42,another place of the same person,74
+QA3,random_age,42,place of another person,1
+QA3,random_age,43,another place of the same person,86
+QA3,random_age,44,another place of the same person,72
+QA3,random_age,45,another place of the same person,66
+QA3,random_age,45,place of another person,4
+QA3,random_age,46,another place of the same person,58
+QA3,random_age,46,place of another person,1
+QA3,standard,42,another place of the same person,159
+QA3,standard,42,no place of the story,5
+QA3,standard,42,place of another person,13
+QA3,standard,43,another place of the same person,229
+QA3,standard,43,place of another person,11
+QA3,standard,44,another place of the same person,165
+QA3,standard,44,no place of the story,4
+QA3,standard,44,place of another person,16
+QA3,standard,45,another place of the same person,168
+QA3,standard,45,place of another person,5
+QA3,standard,46,another place of the same person,164
+QA3,standard,46,no place of the story,2
+QA3,standard,46,place of another person,8

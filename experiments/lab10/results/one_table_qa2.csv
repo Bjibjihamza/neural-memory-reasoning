@@ -1,0 +1,41 @@
+training,seed,ages,accuracy
+standard,42,normal ages,0.993
+standard,42,"shifted, both tables",0.744
+standard,42,shifted in T_A only,0.72
+standard,42,shifted in T_C only,0.861
+standard,43,normal ages,0.995
+standard,43,"shifted, both tables",0.76
+standard,43,shifted in T_A only,0.724
+standard,43,shifted in T_C only,0.853
+standard,44,normal ages,0.992
+standard,44,"shifted, both tables",0.724
+standard,44,shifted in T_A only,0.685
+standard,44,shifted in T_C only,0.843
+standard,45,normal ages,0.992
+standard,45,"shifted, both tables",0.729
+standard,45,shifted in T_A only,0.682
+standard,45,shifted in T_C only,0.83
+standard,46,normal ages,0.993
+standard,46,"shifted, both tables",0.737
+standard,46,shifted in T_A only,0.696
+standard,46,shifted in T_C only,0.84
+random_age,42,normal ages,1.0
+random_age,42,"shifted, both tables",0.973
+random_age,42,shifted in T_A only,0.808
+random_age,42,shifted in T_C only,0.754
+random_age,43,normal ages,0.997
+random_age,43,"shifted, both tables",0.973
+random_age,43,shifted in T_A only,0.811
+random_age,43,shifted in T_C only,0.741
+random_age,44,normal ages,0.998
+random_age,44,"shifted, both tables",0.968
+random_age,44,shifted in T_A only,0.812
+random_age,44,shifted in T_C only,0.739
+random_age,45,normal ages,1.0
+random_age,45,"shifted, both tables",0.971
+random_age,45,shifted in T_A only,0.805
+random_age,45,shifted in T_C only,0.731
+random_age,46,normal ages,1.0
+random_age,46,"shifted, both tables",0.973
+random_age,46,shifted in T_A only,0.809
+random_age,46,shifted in T_C only,0.747

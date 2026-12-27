@@ -1,0 +1,88 @@
+task,training,seed,condition,type,count
+QA1,standard,42,age shift 20,another place of the same person,295
+QA1,standard,42,age shift 20,place of another person,2
+QA1,standard,43,age shift 20,another place of the same person,295
+QA1,standard,43,age shift 20,place of another person,3
+QA1,standard,44,age shift 20,another place of the same person,297
+QA1,standard,44,age shift 20,place of another person,1
+QA1,standard,45,age shift 20,another place of the same person,297
+QA1,standard,45,age shift 20,place of another person,3
+QA1,standard,46,age shift 20,another place of the same person,302
+QA1,standard,46,age shift 20,place of another person,2
+QA1,random_age,42,age shift 20,another place of the same person,8
+QA1,random_age,42,age shift 20,place of another person,1
+QA1,random_age,43,age shift 20,another place of the same person,7
+QA1,random_age,43,age shift 20,place of another person,1
+QA1,random_age,44,age shift 20,another place of the same person,9
+QA1,random_age,44,age shift 20,place of another person,1
+QA1,random_age,45,age shift 20,another place of the same person,10
+QA1,random_age,46,age shift 20,another place of the same person,9
+QA1,random_age,46,age shift 20,place of another person,1
+QA2,standard,42,clean,another place of the same person,7
+QA2,standard,42,age shift 20,another place of the same person,198
+QA2,standard,42,age shift 20,place of another person,58
+QA2,standard,43,clean,another place of the same person,5
+QA2,standard,43,age shift 20,another place of the same person,187
+QA2,standard,43,age shift 20,place of another person,52
+QA2,standard,43,age shift 20,not a place of the story,1
+QA2,standard,44,clean,another place of the same person,8
+QA2,standard,44,age shift 20,another place of the same person,201
+QA2,standard,44,age shift 20,place of another person,75
+QA2,standard,45,clean,another place of the same person,8
+QA2,standard,45,age shift 20,another place of the same person,189
+QA2,standard,45,age shift 20,place of another person,80
+QA2,standard,45,age shift 20,not a place of the story,2
+QA2,standard,46,clean,another place of the same person,7
+QA2,standard,46,age shift 20,another place of the same person,188
+QA2,standard,46,age shift 20,place of another person,74
+QA2,standard,46,age shift 20,not a place of the story,1
+QA2,random_age,42,age shift 20,another place of the same person,24
+QA2,random_age,42,age shift 20,place of another person,3
+QA2,random_age,43,clean,another place of the same person,2
+QA2,random_age,43,clean,place of another person,1
+QA2,random_age,43,age shift 20,another place of the same person,24
+QA2,random_age,43,age shift 20,place of another person,2
+QA2,random_age,43,age shift 20,not a place of the story,1
+QA2,random_age,44,clean,another place of the same person,2
+QA2,random_age,44,age shift 20,another place of the same person,28
+QA2,random_age,44,age shift 20,place of another person,4
+QA2,random_age,45,age shift 20,another place of the same person,24
+QA2,random_age,45,age shift 20,place of another person,3
+QA2,random_age,45,age shift 20,not a place of the story,2
+QA2,random_age,46,age shift 20,another place of the same person,24
+QA2,random_age,46,age shift 20,place of another person,3
+QA3,standard,42,clean,another place of the same person,44
+QA3,standard,42,clean,place of another person,1
+QA3,standard,42,age shift 20,another place of the same person,159
+QA3,standard,42,age shift 20,not a place of the story,5
+QA3,standard,42,age shift 20,place of another person,13
+QA3,standard,43,clean,another place of the same person,143
+QA3,standard,43,clean,place of another person,2
+QA3,standard,43,age shift 20,another place of the same person,229
+QA3,standard,43,age shift 20,place of another person,11
+QA3,standard,44,clean,another place of the same person,44
+QA3,standard,44,age shift 20,another place of the same person,165
+QA3,standard,44,age shift 20,place of another person,16
+QA3,standard,44,age shift 20,not a place of the story,4
+QA3,standard,45,clean,another place of the same person,53
+QA3,standard,45,clean,place of another person,2
+QA3,standard,45,age shift 20,another place of the same person,168
+QA3,standard,45,age shift 20,place of another person,5
+QA3,standard,46,clean,another place of the same person,38
+QA3,standard,46,clean,place of another person,1
+QA3,standard,46,age shift 20,another place of the same person,164
+QA3,standard,46,age shift 20,place of another person,8
+QA3,standard,46,age shift 20,not a place of the story,2
+QA3,random_age,42,clean,another place of the same person,32
+QA3,random_age,42,age shift 20,another place of the same person,74
+QA3,random_age,42,age shift 20,place of another person,1
+QA3,random_age,43,clean,another place of the same person,33
+QA3,random_age,43,age shift 20,another place of the same person,86
+QA3,random_age,44,clean,another place of the same person,25
+QA3,random_age,44,age shift 20,another place of the same person,72
+QA3,random_age,45,clean,another place of the same person,33
+QA3,random_age,45,age shift 20,another place of the same person,66
+QA3,random_age,45,age shift 20,place of another person,4
+QA3,random_age,46,clean,another place of the same person,34
+QA3,random_age,46,age shift 20,another place of the same person,58
+QA3,random_age,46,age shift 20,place of another person,1

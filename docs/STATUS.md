@@ -18,12 +18,12 @@
 - [x] Lab 09: hypotheses written, protocol frozen, 85 runs completed, test set evaluated once.
 
 ## Now / next
-- [ ] Lab 10: attention and error analysis, with the saved predictions. First question: why do changed ages cost so much on QA2?
+- [ ] Complete `notebooks/10_attention_error_analysis.ipynb`: why do changed ages cost so much on QA2? Exploratory; plan and pilot in `experiments/lab10/`.
 - [ ] Labs 11 and 12: final tables, then the report.
 
 ## Outstanding issues
 - **The test set is open.** Every new analysis of it is exploratory. The frozen method and the verdicts do not change.
-- Checkpoints, predictions and attention weights are not in Git (about 110 MB in `outputs/`). Keep a second copy.
+- Checkpoints, predictions and attention weights are not in Git. A verified backup is on drive D of Hamza's computer (`lab09-final-backup-2026-12-27.zip`, SHA-256 `e27f271f…fe1123`). A copy outside this computer is still missing.
 - **1-hop fails on clean QA2 and QA3 (about 40%)**, so it cannot be compared with 3-hop for robustness there. 2-hop is added on QA2 only (ADR-017); on QA3 the question stays open.
 - **QA2 and QA3 are not learned with the settings used in the labs.** On clean validation data, `H` with the paper's SGD recipe solves this for 3 hops (10 of 10 runs on each task). These settings are approved for Lab 09 (ADR-013, ADR-014, ADR-016).
 - The default `python` on Hamza's machine is 3.13, which the project does not support. Use the conda environment `cenv` (3.12). It has a CPU-only PyTorch and no `pytest`.

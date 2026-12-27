@@ -1,0 +1,16 @@
+task,source,role,facts,median,p99,max,share_above_4
+QA1,"training, clean",anchor,9000,1.0,4.0,4,0.0
+QA1,"validation, clean",anchor,1000,1.0,4.0,4,0.0
+QA1,"validation, 20 distractors",anchor,1000,6.0,22.0,23,0.62
+QA2,"training, clean",anchor,9000,2.0,4.0,4,0.0
+QA2,"training, clean",other support,9000,3.0,17.0,31,0.4011111111111111
+QA2,"validation, clean",anchor,1000,2.0,4.0,4,0.0
+QA2,"validation, clean",other support,1000,3.0,17.0,26,0.358
+QA2,"validation, 20 distractors",anchor,1000,5.0,21.0,24,0.535
+QA2,"validation, 20 distractors",other support,1000,9.0,33.0,45,0.713
+QA3,"training, clean",anchor,9000,2.0,4.0,4,0.0
+QA3,"training, clean",other support,18000,5.0,22.0,46,0.5446666666666666
+QA3,"validation, clean",anchor,965,2.0,4.0,4,0.0
+QA3,"validation, clean",other support,1930,5.0,24.710000000000036,35,0.5316062176165803
+QA3,"validation, 20 distractors",anchor,965,3.0,17.360000000000014,23,0.3450777202072539
+QA3,"validation, 20 distractors",other support,1930,9.0,37.0,53,0.7227979274611399

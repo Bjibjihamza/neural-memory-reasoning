@@ -110,6 +110,14 @@ Neither MemN2N model learns QA2 or QA3 with these settings, so the hop compariso
 **Finding:** The primary hypothesis is supported, narrowly (content costs 3-hop 5.4 points on QA2). 7 of the 9 secondary hypotheses are supported, H3 is not supported, H5 is inconclusive. Unexpected: changed sentence ages cost 23.3 points on QA2, although we expected little.  
 **Next:** Lab 10.
 
+## 2026-12-27 — Backup, and Lab 10 prepared
+
+**Goal:** Protect the outputs, and prepare the analysis of the unexpected QA2 result.  
+**Changes:** Backup archive with checksums (490 files, 171 MB); `10_attention_error_analysis.ipynb` with 13 empty code exercises and 2 written answers; pilot in `experiments/lab10/`.  
+**Evidence:** A temporary solved copy runs on validation data. Nothing was trained, and the Lab 09 files are unchanged. The new test-set check (exercise 8.1) was not run.  
+**Finding:** Exploratory, validation data: see `experiments/lab10/README.md` (it contains the solution).  
+**Next:** Complete Lab 10.
+
 ---
 
 ## Template for future sessions

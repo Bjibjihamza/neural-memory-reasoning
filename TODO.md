@@ -93,8 +93,8 @@ neural-memory-reasoning/
 └── reports/
 ```
 
-Notebooks 01 to 09 exist. The names from 10 to 12 are proposals.
+Notebooks 01 to 10 exist. The names of 11 and 12 are proposals.
 
-Our next task is Lab 10 — Attention & Error Analysis, on the saved predictions and attention weights of Lab 09.
+Our next task is Lab 10 — Attention & Error Analysis: complete the exercises in `10_attention_error_analysis.ipynb`. It is exploratory and trains nothing.
 
 We'll continue with the same approach: simple code, clear scientific objectives, and no unnecessary verification cells.

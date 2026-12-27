@@ -7,7 +7,7 @@ Use notebooks for exploration and visual analysis; move reusable code to `src/me
 - `06_training_pipeline.ipynb`: training on real QA1 data.
 - `07_baseline_evaluation.ipynb`: Bag-of-Words vs. 1-hop vs. 3-hop on clean QA1–QA3 (validation data, one seed).
 - `08_distractor_generation.ipynb`: 0, 5, 10 or 20 answer-preserving distractors for QA1–QA3 (validation stories).
-- `09_controlled_experiments.ipynb`: the 85-run experiment, prepared and tested with development seeds; exercises to complete.
+- `09_controlled_experiments.ipynb`: the 85-run experiment, with development seeds only. It was run before the freeze; the final results are in `experiments/lab09/RESULTS.md`.
 
 Labs 10 to 12 are listed in [TODO.md](../TODO.md).
 

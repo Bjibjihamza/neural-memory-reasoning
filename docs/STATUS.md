@@ -1,8 +1,8 @@
 # Status — single source of truth
 
-**Last updated:** 2026-12-26  
-**Phase:** 2 — MemN2N implementation  
-**Status:** Labs 01–08 covered. Lab 09 is prepared, exercises not solved. Scores so far are diagnostic. **No scientific experiment has been run yet.**
+**Last updated:** 2026-12-27  
+**Phase:** 4 — Research experiments  
+**Status:** Labs 01–09 covered. The final experiment is finished: [results](../experiments/lab09/RESULTS.md).
 
 ## Completed
 - [x] Proposal approved; paper notes written; GitHub repository connected.
@@ -15,13 +15,15 @@
 - [x] Rule-based story reader in `world.py`, used to check that distractors never change an answer.
 - [x] All Lab 09 settings approved (ADR-007 to ADR-016) and written in `configs/`.
 - [x] Lab 08: distractors for QA1–QA3 validation stories; generator in `distractors.py`, tested on all of them.
+- [x] Lab 09: hypotheses written, protocol frozen, 85 runs completed, test set evaluated once.
 
 ## Now / next
-- [ ] Finish the freeze checklist of the [protocol](EXPERIMENT_PROTOCOL.md). Nothing is frozen yet; `freeze_problems()` lists what is missing.
-- [ ] Complete `notebooks/09_controlled_experiments.ipynb` (development seeds only) and write the hypotheses **before** any final run.
-- [ ] Approve the launch time of the 85 final runs (`experiments/lab09/README.md`).
+- [ ] Lab 10: attention and error analysis, with the saved predictions. First question: why do changed ages cost so much on QA2?
+- [ ] Labs 11 and 12: final tables, then the report.
 
 ## Outstanding issues
+- **The test set is open.** Every new analysis of it is exploratory. The frozen method and the verdicts do not change.
+- Checkpoints, predictions and attention weights are not in Git (about 110 MB in `outputs/`). Keep a second copy.
 - **1-hop fails on clean QA2 and QA3 (about 40%)**, so it cannot be compared with 3-hop for robustness there. 2-hop is added on QA2 only (ADR-017); on QA3 the question stays open.
 - **QA2 and QA3 are not learned with the settings used in the labs.** On clean validation data, `H` with the paper's SGD recipe solves this for 3 hops (10 of 10 runs on each task). These settings are approved for Lab 09 (ADR-013, ADR-014, ADR-016).
 - The default `python` on Hamza's machine is 3.13, which the project does not support. Use the conda environment `cenv` (3.12). It has a CPU-only PyTorch and no `pytest`.

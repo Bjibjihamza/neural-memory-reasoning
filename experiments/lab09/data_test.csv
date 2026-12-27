@@ -1,0 +1,4 @@
+task,split,questions,eligible,mean_sentences_eligible,mean_sentences_removed,stories_cut_to_memory,also_in_training
+QA1,test,1000,1000,6.0,,0,13
+QA2,test,1000,1000,15.426,,6,0
+QA3,test,1000,959,48.57768508863399,106.8780487804878,387,0

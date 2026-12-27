@@ -60,9 +60,9 @@ Notebook: `02_preprocessing_vocabulary.ipynb`
 
 Research implementation roadmap
 
-8 / 12 labs covered
+9 / 12 labs covered
 
-Labs 01–08 covered. Lab 09 is prepared; its exercises are not solved yet. Scores so far are diagnostic. No scientific experiment has been run.
+Labs 01–09 covered. The 85 final runs are finished and the test set was evaluated once: [results](experiments/lab09/RESULTS.md).
 
 ## Final project structure
 
@@ -95,6 +95,6 @@ neural-memory-reasoning/
 
 Notebooks 01 to 09 exist. The names from 10 to 12 are proposals.
 
-Our next task is Lab 09 — Controlled Experiments: write the hypotheses and complete the exercises in `09_controlled_experiments.ipynb`. The final runs start only after the protocol is frozen.
+Our next task is Lab 10 — Attention & Error Analysis, on the saved predictions and attention weights of Lab 09.
 
 We'll continue with the same approach: simple code, clear scientific objectives, and no unnecessary verification cells.

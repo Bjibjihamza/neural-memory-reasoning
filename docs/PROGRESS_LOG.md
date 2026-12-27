@@ -102,6 +102,14 @@ Neither MemN2N model learns QA2 or QA3 with these settings, so the hop compariso
 **Problem found:** NumPy (conda) and PyTorch (pip) each load an OpenMP library, and a script can crash if PyTorch starts first. scikit-learn hides this. Training is not affected: the weights are equal with and without scikit-learn. `analyze.py` starts NumPy first.  
 **Next:** Freeze, then the 85 final runs.
 
+## 2026-12-27 — Final experiment finished
+
+**Goal:** Train the 85 runs, open the test set once, apply the frozen analysis.  
+**Changes:** `RESULTS.md`, result tables and figures in `experiments/lab09/`. No change of method, code or settings.  
+**Evidence:** Protocol frozen at `66c95f6`, runs trained at `a1bee59` in 1 h 54 min. 85 completed, 0 failed. All 620 accuracies recomputed from the saved predictions: 0 differences.  
+**Finding:** The primary hypothesis is supported, narrowly (content costs 3-hop 5.4 points on QA2). 7 of the 9 secondary hypotheses are supported, H3 is not supported, H5 is inconclusive. Unexpected: changed sentence ages cost 23.3 points on QA2, although we expected little.  
+**Next:** Lab 10.
+
 ---
 
 ## Template for future sessions

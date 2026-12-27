@@ -1,8 +1,6 @@
 # Lab 09 — Final runs
 
-**Not launched. The protocol is not frozen.** 85 training runs, listed by `configs/experiment_grid.yaml` and trained by `src/memn2n/experiment.py`.
-
-> `experiment.py` contains a solution of the Lab 09 exercises. Finish the notebook first.
+**Finished on 2026-12-27: 85 runs completed, test set evaluated once. Results: [RESULTS.md](RESULTS.md).** The runs are listed by `configs/experiment_grid.yaml` and trained by `src/memn2n/experiment.py`.
 
 Run from the project folder, with the `cenv` environment.
 
@@ -34,5 +32,7 @@ Measured on 2026-12-26 with 2 epochs per kind of run, one thread, low priority, 
 | Graphics card | not used |
 | Disk | less than 0.1 GB |
 | 85 runs | **about 2.7 hours**; plan 2.5 to 4 hours |
+
+The real launch took 1 h 54 min with 2 runs at a time.
 
 Two epochs are a small sample, and other programs change the speed. Run the benchmark again just before the launch. More jobs help only if cores are free: one more job needs one free core and about 0.6 GB.

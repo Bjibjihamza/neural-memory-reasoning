@@ -31,7 +31,10 @@
 - [x] Lab 12.9: follow-up results integrated in the paper, approved.
 - [x] Lab 12.10: reproducibility package ([report](../artifact/VERIFICATION_REPORT.md)), approved. Not published, no license yet.
 - [x] Lab 12.11: shorter manuscript and editorial review ([report](EDITORIAL_REPORT.md)), provisionally approved.
-- [ ] Lab 12.12A: [author review](AUTHOR_REVIEW.md) and [check on another computer](VERIFY_ON_ANOTHER_COMPUTER.md); waiting for both authors.
+- [x] Lab 12.12A: preparation of the publication; instructions for an optional [check on another computer](VERIFY_ON_ANOTHER_COMPUTER.md).
+- [ ] Lab 12.12B to D: publication decisions, final check, package, Zenodo. Nothing is published yet.
+- [ ] Lab 13: Interactive Research Explorer.
+- [ ] Lab 14: CS 351 academic report.
 - [ ] Zenodo package ([plan](ARTIFACT_PLAN.md)), after the review. Not to be published yet.
 
 ## Outstanding issues

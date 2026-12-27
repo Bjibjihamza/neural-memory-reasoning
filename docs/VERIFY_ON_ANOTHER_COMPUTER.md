@@ -72,7 +72,6 @@ Then compare with **Table A1 of the PDF, column P**, and compute the mean. Look 
 ## 5. Read
 - The PDF, `reports\paper\main.pdf`, completely.
 - `docs\FOLLOWUP_PROTOCOL.md` and `docs\FOLLOWUP_CORRIGENDUM.md`.
-- `docs\AUTHOR_REVIEW.md`, and fill in your part.
 
 Questions to keep in mind:
 1. Does the text claim more than the tables show?

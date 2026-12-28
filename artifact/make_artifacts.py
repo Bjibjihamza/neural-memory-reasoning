@@ -24,8 +24,8 @@ OUT = ROOT / "outputs/artifact"
 DOCUMENTS = ["README.md", "THIRD_PARTY.md", "CONTENTS.csv", "requirements.txt", "requirements-tested.txt", "environment.yml", "verify_artifacts.py"]
 # AI-assisted illustration of the proposal: not our model, and not used in the paper
 LEFT_OUT = [":(exclude)reports/proposal/*.png"]
-# course documents, and the older draft of the manuscript (the final one is in reports/public)
-LEFT_OUT_PUBLIC = [":(exclude)reports/proposal", ":(exclude)reports/paper/main.pdf", ":(exclude)docs/VERIFY_ON_ANOTHER_COMPUTER.md"]
+# course documents, and the PDFs and title page of the long working version (the published article is reports/article)
+LEFT_OUT_PUBLIC = [":(exclude)reports/proposal", ":(exclude)reports/paper/main.pdf", ":(exclude)reports/public", ":(exclude)docs/VERIFY_ON_ANOTHER_COMPUTER.md"]
 DATA = ["predictions_core.zip", "stories.zip", "checkpoints.zip", "predictions_attention.zip"]
 LICENSES = ["LICENSE", "LICENSES.md", "CITATION.cff"]
 STORIES_NOTE = """Test stories of bAbI tasks QA1 to QA3 (version 1.2, folder en-10k), changed: some sentences were removed or added.

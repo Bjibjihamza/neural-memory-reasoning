@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the manuscript below."
+message: "If you use this work, please cite the article below."
 title: "Reproducibility package for \"When Does Neural Memory Fail? Investigating Distractors in Multi-Hop Reasoning\""
 type: software
 authors: &author
@@ -16,4 +16,4 @@ preferred-citation:
   authors: *author
   year: 2026
   notes: "Preprint, not peer reviewed"
-  # PENDING: doi of the manuscript
+  # PENDING: doi of the article

@@ -9,11 +9,11 @@ authors: &author
     orcid: "https://orcid.org/0009-0006-5906-9805"
 repository-code: "https://github.com/Bjibjihamza/neural-memory-reasoning"
 license: MIT
-# PENDING: doi of the package
+doi: 10.5281/zenodo.25701730
 preferred-citation:
   type: generic
   title: "When Does Neural Memory Fail? Investigating Distractors in Multi-Hop Reasoning"
   authors: *author
   year: 2026
   notes: "Preprint, not peer reviewed"
-  # PENDING: doi of the article
+  doi: 10.5281/zenodo.25701679

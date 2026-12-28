@@ -4,7 +4,7 @@ Data, models and checks of *When Does Neural Memory Fail? Investigating Distract
 
 **License:** MIT for the original code, CC BY 4.0 for the original models, predictions, figures and texts. Third-party material keeps its own license. Details: `LICENSES.md` and `THIRD_PARTY.md`.
 
-**DOI:** PENDING
+**DOI of this package:** [10.5281/zenodo.25701730](https://doi.org/10.5281/zenodo.25701730). **DOI of the article:** [10.5281/zenodo.25701679](https://doi.org/10.5281/zenodo.25701679).
 
 **Limit:** verified only on the computer of the experiments, in fresh copies and new environments ([report](VERIFICATION_REPORT.md), in `code.zip`). No other person or computer has repeated it, and the training was not repeated.
 

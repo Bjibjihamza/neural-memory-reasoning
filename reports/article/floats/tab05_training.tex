@@ -1,0 +1,13 @@
+\begin{widetable}
+  \caption{\textbf{Models and training.} The settings are the same for all tasks, models, and seeds. Supplement~S1 gives the complete list.}
+  \label{tab:setup}
+  \centering\tablefont
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{25mm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Embedding size & 32 & Optimizer & SGD, batches of 32 questions \\
+    Memory & 50 sentences and the distractors & Learning rate & 0.01, halved every 25 epochs \\
+    Learned ages & 0 to 69 & Epochs & 60; gradient norm at most 40 \\
+    Training seeds & 42 to 46 & Selected epoch & lowest clean validation loss \\
+    \bottomrule
+  \end{tabularx}
+\end{widetable}

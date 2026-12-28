@@ -1,0 +1,14 @@
+\begin{widetable}
+  \caption{\textbf{Three test conditions.} From one row to the next, exactly one thing changes.}
+  \label{tab:conditions}
+  \centering\tablefont
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+    \toprule
+    Condition & Sentences in the memory & Age of sentence $i$ & Accuracy \\
+    \midrule
+    Clean story & original & $\age_i$ & $\acc{clean}$ \\
+    Age-only control & original & $\age_i(\budget)$ & $\acc{age}(\budget)$ \\
+    Distractors added & original and $\budget$ distractors & $\age_i(\budget)$ & $\acc{dist}(\budget)$ \\
+    \bottomrule
+  \end{tabular*}
+\end{widetable}

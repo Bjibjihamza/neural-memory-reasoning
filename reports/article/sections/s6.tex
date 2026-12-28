@@ -1,0 +1,29 @@
+\section{Follow-Up Experiments: Noise and New Draws}\label{s:followup}
+The questions, rules, and seeds of the follow-up experiments were fixed before any of their runs, but after all results of the main study were known. They use the same test questions, data split, and training seeds. No run failed, and no draw, seed, or assignment was left out. They neither confirm the first results independently nor change any of the ten verdicts.
+
+\paragraph{Original noise.}
+Each of the 15 runs has the same initial weights and the same order of training batches as the run without noise with the same seed. The fixed answers about the size of the age contrast are \emph{at least 5\pp} if both 95\% intervals lie entirely above 5\pp, \emph{below 5\pp} if both lie entirely below, and \emph{inconclusive} otherwise. \Cref{stab:originalnoise} contains the fixed questions and \cref{stab:noisebudgets} every number of distractors. The mean of the 20 new draws leads to the same nine answers as the original draw. On \QA{3}, seed 43 has the smallest age contrast (\res{O1.QA3.s43}\pp) and the lowest clean accuracy (\res{seedacc.QA3.3-hop.orig.0.s43}\%).
+
+\input{floats/supplement/tabA9_original_rn}
+\input{floats/supplement/tabA10_original_rn_budgets}
+
+\paragraph{Correction of a count.}
+The fixed protocol motivates its predictions with the oldest age of the anchor in training with the original noise, and gives age 6 for \QA{2} and 7 for \QA{3}. Replaying the exact noise of the 15 runs shows that ages up to \res{ages.QA2.oldest} and \res{ages.QA3.oldest} occur, although very rarely: beyond age~6, in \res{ages.QA2.beyond6}\% and \res{ages.QA3.beyond6}\% of the training presentations. No rule or answer depends on this count. The protocol is unchanged, and a dated corrigendum in the repository records the correction.
+
+\paragraph{Twenty new draws.}
+The new distractors come from the same program with 20 other seeds. The draws are averaged inside each training seed, and the rules of the article are applied to the five resulting values. A verdict is called \emph{stable} if the averaged label equals the original one and at least 16 of the 20 draws, taken alone, also give it. The number 16 was our choice.
+
+All eight hypotheses that involve distractors keep their label (\cref{sfig:draws,stab:draws}). P keeps it in exactly \res{D.P.same} draws, H3 in \res{D.H3.same}, and H5 in \res{D.H5.same}. In the four draws that do not support P, the mean is \res{D.P.failed.min} to \res{D.P.failed.max}\pp, which makes them inconclusive. For H4a, the original draw was favorable: its \res{H4a.mean}\pp{} is above every new draw (\res{D.H4a.min} to \res{D.H4a.max}\pp). For P and H5, training seeds vary more than draws, but this is not a general rule: H4a varies more between draws.
+
+The protocol also planned a bootstrap that draws seeds, distractor draws, and stories together, and warned that it is probably too narrow with five seeds. For H5, it gives [\res{D.H5.crossed_low}, \res{D.H5.crossed_high}], which excludes zero, unlike the seed interval. We do not base any reading on it.
+
+\input{floats/supplement/fig14_draws}
+\input{floats/supplement/tabA8_draws}
+
+\paragraph{Age of the anchor (post-hoc and unplanned).}
+\Cref{sfig:anchorages,stab:anchorages} group the questions of the follow-up experiments by the age of the anchor. For a new question, the anchor is the last event in which the object was taken or dropped or, in \QA{1}, the last movement of the person. The original noise moves the anchor beyond age~4 in only \res{ages.QA1.older}\%, \res{ages.QA2.older}\%, and \res{ages.QA3.older}\% of the training presentations of \QA{1}, \QA{2}, and \QA{3}, almost always to age 5 or 6.
+
+In the \QA{2} control, it raises accuracy from \res{U.QA2.no.5-7}\% to \res{U.QA2.orig.5-7}\% when the anchor has an age of 5 to 7, but only from \res{U.QA2.no.8+}\% to \res{U.QA2.orig.8+}\% when it is older. This may explain why the noise helps with 5 distractors and much less with 20. Several values do not fit. On \QA{3}, the noise also helps at ages of 8 and more, where it placed almost no anchor in training. On \QA{1}, it helps little at ages 5 to 7 (\res{U.QA1.no.5-7}\% to \res{U.QA1.orig.5-7}\%). For new \QA{2} questions with a recent anchor, about \res{UQ.QA2.wrong.min}\% to \res{UQ.QA2.wrong.max}\% of the answers are wrong with every training condition, so these errors need another explanation.
+
+\input{floats/supplement/figA9_anchor_followup}
+\input{floats/supplement/tabA12_anchor_followup}

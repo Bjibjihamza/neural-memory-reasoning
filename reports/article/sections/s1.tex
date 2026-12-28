@@ -1,0 +1,39 @@
+\section{Model and Training}\label{s:model}
+\paragraph{Data.}
+bAbI tasks, version 1.2, folder \texttt{en-10k}, license CC BY 3.0. The SHA-256 checksum of the archive starts with \texttt{84f5296ab9a1ad0d} and ends with \texttt{75e0fb81573c}. The 2{,}000 training stories of each task are split by story into 1{,}800 for training and 200 for validation (\texttt{train\_test\_split} of scikit-learn, \texttt{random\_state=42}), and each story contains five questions. Words are lowercased, final punctuation is removed, and sentences are split at spaces. The vocabulary comes from the training split and has 21, 35, and 36 entries for \QA{1}, \QA{2}, and \QA{3}, including symbols for padding and unknown words.
+
+\paragraph{Settings.}
+\Cref{stab:setup} lists all settings, and \cref{sfig:training} shows the runs. The models are trained with stochastic gradient descent without momentum or weight decay. The learning rate is 0.01 for epochs 1--25, 0.005 for epochs 26--50, and 0.0025 for epochs 51--60. All weights are drawn from $\mathcal{N}(0,0.1^2)$, padding vectors are fixed at zero, and no layer has a bias. The loss is the cross-entropy summed over a batch. If the norm of the gradient of all parameters together exceeds 40, the gradient is rescaled to this norm. The epoch with the lowest mean validation loss is kept, and the earliest one in case of a tie. The softmax over the memory covers the sentences only, and empty slots of a batch are masked. With vocabulary size $V$, embedding size $d$, and 70 ages, \memnn{} has $4Vd+140d+d^2$ parameters.
+
+\input{floats/supplement/tab02_setup}
+
+\paragraph{Baseline.}
+The \BoW{} has one embedding table for stories and questions. It averages the vectors of all word occurrences in the story, $\bar{\vect{e}}_x$, and in the question, $\bar{\vect{e}}_q$, and predicts
+\begin{equation}
+  \yhat=\softmax\bigl(\matW'[\bar{\vect{e}}_x;\bar{\vect{e}}_q]\bigr),\qquad \matW'\in\mathbb{R}^{V\times 2d}. \label{seq:bow}
+\end{equation}
+It has $3Vd$ parameters and represents neither the order nor the age of sentences. Two stories with the same words in a different order receive the same prediction. It should not be confused with the ``BoW'' sentence encoding of \citet{sukhbaatar2015end}, which is the word sum that our \memnn{} also uses.
+
+\paragraph{Differences from the original recipe.}
+Our implementation follows \citet{sukhbaatar2015end} in the initialization, the initial learning rate, the batch size, the summed loss, the memory of 50 sentences, and the gradient norm limit. It differs as follows.
+\begin{itemize}
+  \item Sentences are sums of word vectors, without position encoding of the words.
+  \item We do not use linear start, a first training phase without the softmax in the hops.
+  \item We use layer-wise weight sharing with the matrix $\matH$. Most bAbI results of the original paper use adjacent sharing instead.
+  \item The reference condition omits random noise. The original noise is added in a follow-up experiment.
+  \item We train for 60 epochs instead of 100, with $d=32$ instead of 20.
+  \item We report all five seeds. The original study repeats each training ten times and keeps the run with the lowest training error.
+\end{itemize}
+
+\paragraph{The two forms of noise.}
+\emph{Original noise} follows the released code of \citet{sukhbaatar2015end}. A story of $n$ sentences receives between 0 and $\lceil0.1n\rceil$ empty positions, and its sentences take an ordered random subset of the longer range of ages. Ages beyond the memory size (10 sentences in \QA{1}, 50 in \QA{2} and \QA{3}) are replaced by the largest one, so that no sentence receives an age that does not also occur without noise.
+
+\emph{Extended noise} draws the number of empty ages uniformly from 0 to 20 for each question at each epoch, whatever the length of the story. Each empty age is assigned independently and uniformly to one of the $n+1$ gaps before, between, or after the sentences. Neither form adds a sentence or a memory slot.
+
+\paragraph{Random generators.}
+The training seed $s\in\{42,\dots,46\}$ initializes the generator that draws the weights and a second one that shuffles the training questions. The empty ages come from a separate generator with seed $s+1000$ (extended noise) or $s+2000$ (original noise). The distractors of a question depend only on a fixed number and on the question, not on the model or the training seed. The 20 new draws use the numbers 101 to 120 in place of the original 42, the five assignments of random questions use 201 to 205, and the bootstrap uses seed 0.
+
+\paragraph{Software and hardware.}
+Python 3.12.15, PyTorch 2.14.1 (CPU version), NumPy 2.5.4, scikit-learn 1.9.1, and pandas 3.1.0 on Windows 11. All training and evaluation ran on the CPU only, an Intel Core i5-10300H; no GPU was used. With two runs at a time and one thread each, the 85 runs took 1 hour and 54 minutes. The 15 runs with the original noise took 36 minutes, and the evaluation of the 20 new draws took 94 minutes.
+
+\input{floats/supplement/figA1_training}

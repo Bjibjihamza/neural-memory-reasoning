@@ -1,0 +1,49 @@
+\section{Most of the Loss Appears with Ages Alone}\label{sec:results}
+\subsection{Accuracy Falls as Distractors Are Added}\label{sec:accuracy}
+\status{Planned secondary hypotheses for the total loss on \QA{2} and \QA{3}; otherwise descriptive}
+\earlyfloat{fig04_contrasts}%
+We first ask how much accuracy is lost in total. On clean stories, the \hop{3} model is almost perfect on \QA{1} and \QA{2} and answers \res{acc.QA3.3-hop.no.0}\% of the \QA{3} questions. With every additional group of distractors, it loses accuracy on all three tasks (solid lines in \cref{fig:accuracy}). With 20 distractors, the total loss is \res{total.QA2.3-hop.no.20}\pp{} on \QA{2} and \res{total.QA3.3-hop.no.20}\pp{} on \QA{3}. Both losses were predicted (H2a and H2b, supported). On \QA{2}, the model still answers \res{acc.QA2.3-hop.no.20}\% of these questions, so its memory is impaired and not destroyed.
+
+\herefloat{fig03_accuracy}
+
+Read alone, the solid lines would suggest a model that is easily distracted. The dashed lines show the same stories \emph{without a single distractor}, with only the ages changed. For the \hop{3} model, they stay close to the solid lines, and on \QA{3} the two nearly coincide.
+
+\subsection{The Age Contrast Is Larger than the Content Contrast}\label{sec:agesversuscontent}
+\status{Exploratory: this comparison was not one of our hypotheses}
+How is the loss divided between the two steps? \Cref{fig:contrasts} shows both contrasts with 20 distractors. For the \hop{3} model on \QA{2}, accuracy falls by \res{age.QA2.3-hop.no.20}\pp{} when only the ages change, and by a further \res{P.mean}\pp{} when the distractors are added.
+
+\herefloat{fig04_contrasts}
+
+The same order appears in all five configurations that learned their task: the age contrast is larger than the content contrast in every seed, and also with 5 and with 10 distractors. Its margin is not always large. The smallest is \res{age_minus_content.min}\pp, for the weakest \QA{3} model with 10 distractors.
+
+We had expected the opposite. With 20 distractors, only \res{new.QA2}\% of the original \QA{2} sentences receive an age that never occurs in training, against \res{new.QA1}\% in \QA{1}. We concluded that ages would matter little on \QA{2}. The count was correct, but the conclusion was not. A related hypothesis failed as well: we had predicted that the age contrast would be at least 10\pp{} larger on \QA{1} than on \QA{2}, and it was \res{H3.mean}\pp{} larger [\res{H3.seed_low}, \res{H3.seed_high}]. By our rule, the predicted size is not supported (H3), although the interval over test stories, [\res{H3.story_low}, \res{H3.story_high}], does contain it. In these models, counting unfamiliar ages was a poor guide to the loss. \Cref{sec:whichages} returns to the question of what makes an age harmful.
+
+Two limits apply. All these comparisons share test questions, distractors, and, for different values of $\budget$, the same trained models, so we do not count them as independent successes and give no $p$-value. The small content contrasts also describe \emph{these} distractors, which mention only unrelated people. Sentences that compete with the evidence may cost much more \citep{gao2026first,liu2026length}.
+
+\subsection{Content Has a Cost, but Its Size Is Uncertain}\label{sec:primary}
+\status{Planned primary hypothesis, followed by post-hoc sensitivity checks}
+\earlyfloat{fig05_primary}%
+A smaller contrast is not an absent one. Does the content of the distractors cost anything beyond the ages? This was our primary hypothesis.
+
+\begin{plannedtest}{Result: supported by the planned rule}
+The mean content contrast is \res{P.mean}\pp, above the predicted minimum of 5\pp. It is positive in all five seeds, and both 95\% intervals lie above zero: [\res{P.seed_low}, \res{P.seed_high}] over training seeds and [\res{P.story_low}, \res{P.story_high}] over test stories ($p=\res{P.p}$, paired $t$-test over seeds).
+\end{plannedtest}
+
+The direction of the effect is consistent, but its size is not. \Cref{fig:primary}a shows why. The five trained models lose \res{P.s42}, \res{P.s43}, \res{P.s44}, \res{P.s45}, and \res{P.s46}\pp. Two are far above the predicted minimum and three are below it. The seed interval accordingly runs from almost nothing to twice the predicted loss.
+
+\herefloat{fig05_primary}
+
+Because of this spread, we examined after the test how much the result depends on single runs. Without seed 44 or seed 45, the mean falls to \res{P.without44.mean}\pp, and without any one of the seeds 44, 45, and 46, the interval includes zero. A sign-flip test, which does not assume normally distributed differences, gives $p=0.0625$. This is the smallest value that its two-sided form can reach with five seeds. These checks do not change the planned verdict, but they limit what it can carry. We read the result as a \emph{positive estimated cost of content whose size is poorly known}.
+
+\subsection{The Results Are Stable across New Distractors}\label{sec:stability}
+\status{Follow-up: rules fixed before running, after the results above were known}
+All results so far use one random draw of distractors. Would other distractors have led to other conclusions? We generated 20 new sets and tested the same trained models on them. Nothing was trained again, so the new sets are repeated measurements of the same models.
+
+The comparison of ages and content does not depend on the draw. In all five configurations, in every seed, and for every number of distractors, the age contrast remains the larger one in each of the 20 draws.
+
+The primary result is stable by a narrow margin. Averaged over the new draws, the content contrast is \res{D.P.mean}\pp{} [\res{D.P.seed_low}, \res{D.P.seed_high}], practically the original value. Taken one at a time, \res{D.P.same} of the 20 draws give the verdict ``supported,'' which is exactly the minimum that we had required in order to call it stable. In the other four, the mean lies just below 5\pp{} (\cref{fig:primary}b).
+
+The new draws also show where the uncertainty comes from. The content contrast varies much more between training seeds (standard deviation \res{D.P.sd_seed}\pp) than between draws of distractors (\res{D.P.sd_draw}\pp). Testing the same five models on more distractors cannot settle its size. Only new training runs could.
+
+\paragraph{Summary.}
+In these models, trained without noise, a test with distractors measures to a large extent how the network responds to older sentences. Added content has a further cost, which is smaller for our distractors and uncertain in size. The next sections ask how much of the sensitivity to ages depends on training, and which ages are responsible.

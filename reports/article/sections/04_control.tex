@@ -1,0 +1,41 @@
+\section{Separating Ages from Content}\label{sec:control}
+\subsection{Why Inserted Sentences Change the Original Ones}\label{sec:confound}
+\earlyfloat{tab01_conditions}%
+In \cref{eq:input,eq:output}, a sentence is represented by its words and by its age. An added sentence leaves the words of the others unchanged, but not their ages.
+
+Suppose that we insert $\budget$ distractors into a story, and let $g_i(\budget)$ be the number of them that fall after sentence $i$. The age of this sentence becomes
+\begin{equation}
+  \age_i(\budget)=\age_i+g_i(\budget). \label{eq:shift}
+\end{equation}
+The order of the original sentences is preserved, but the older ones usually move further, and the distances between them grow. Through $\ageA$ and $\ageC$, the original sentences are now represented by other vectors, although not a word of them has changed. An ordinary test with distractors mixes this effect with that of the added content.
+
+\subsection{The Age-Only Control}\label{sec:agecontrol}
+The control lets the model see the first change without the second. For each question and each number of distractors, we take the longer story, read the age of every original sentence in it, and present the \emph{clean} story with these ages. \Cref{tab:conditions} compares the three conditions.
+
+\herefloat{tab01_conditions}
+
+In the example of \cref{fig:control}, the four original sentences have ages 3, 2, 1, and 0. In the control, they have ages 6, 5, 3, and 0, exactly as in the story with five distractors. The gaps are uneven, because the distractors fall at different places. A constant shift of all ages would not reproduce this.
+
+This comparison is especially clean in a memory network. The vector $\vect{m}_i$ depends only on the words and the age of sentence $i$. The original sentences therefore have \emph{identical} vectors in the control and in the story with distractors. What differs between the two is the presence of the additional memory entries, and nothing else. In models whose tokens interact in every layer, this would not hold in general.
+
+\subsection{Two Contrasts, Read in Order}\label{sec:contrasts}
+Let $\acc{clean}$, $\acc{age}(\budget)$, and $\acc{dist}(\budget)$ be the accuracies in the three conditions, always on the same questions. We define
+\begin{align}
+  \dage(\budget) &= \acc{clean}-\acc{age}(\budget), \label{eq:age}\\
+  \dcontent(\budget) &= \acc{age}(\budget)-\acc{dist}(\budget). \label{eq:content}
+\end{align}
+The first is the \emph{age contrast}, the second the \emph{content contrast}. Together they give the total loss, $\dtotal(\budget)=\acc{clean}-\acc{dist}(\budget)$. All differences are in percentage points (pp).
+
+The two contrasts answer two questions in a fixed order: how much accuracy is lost when only the ages change, and how much more is lost when the distractors are then added? \textbf{They are not two independent causes.} Content is added when the ages have already shifted, and we did not test the opposite order, so the two changes may interact. The content contrast also contains everything that comes with an additional entry: its words, its own age vector, and its share of the attention. That the two values add up to the total loss follows from their definition and proves nothing about separate mechanisms. For the same reason, the ratio of the two contrasts is not the share of the loss that is caused by ages.
+
+One objection deserves attention. A story whose ages jump from 5 to 3 never occurs in training, and \citet{liu2026length} argues that such gaps can be a source of error in themselves. In our \memnn{} models, no parameter represents the gap between two sentences: each sentence carries only the vector of its own age. The gaps are, moreover, the same ones that the distractors create. This answers the objection only in part. The sentences still compete for attention, so an unusual combination of ages can matter even if each age is familiar, and without noise the models were never trained on such combinations. The age contrast therefore measures how \emph{these trained models} respond to the shifted ages of our test stories. It does not measure an effect of age in general.
+
+\subsection{Three Training Conditions}\label{sec:conditions}
+\earlyfloat{tab04_noise}%
+The sensitivity of a model to ages should depend on the ages that it meets in training. The original recipe of \memnn{} takes a step in this direction: it adds about 10\% of empty memories to the training stories, in order to regularize the age vectors \citep{sukhbaatar2015end}. An empty memory contains no sentence. Its only effect is to make the sentences before it older. We call this \emph{random noise} and compare three conditions (\cref{tab:noise}).
+
+\herefloat{tab04_noise}
+
+\emph{No noise} is the reference condition of our planned hypotheses. \emph{Original noise} repeats the noise of the published code within our implementation. It adds at most one empty position to a \QA{1} story and at most five in \QA{2} and \QA{3}. \emph{Extended noise} is a stronger form of the same technique: between 0 and 20 empty ages are placed at random in every training story, which is the range of our largest test. We cannot say what happens beyond this range.
+
+The sentences and their order are identical in the three conditions, and only the ages differ. For the same model and seed, the initial weights and the order of the training examples are also the same. Validation and testing always start from normal ages.

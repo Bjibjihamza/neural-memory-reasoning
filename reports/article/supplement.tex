@@ -1,0 +1,22 @@
+% Supplementary materials. Compile with pdfLaTeX and BibTeX. It uses the same numbers, tables and commands as the article.
+\documentclass[11pt]{article}
+\usepackage[supplement]{style/article}
+\input{style/notation}
+\input{tables/numbers}
+\input{tables/extra}
+
+\title{Supplementary Materials\\{\fontsize{14}{18}\selectfont\mdseries When Does Neural Memory Fail?\\Investigating Distractors in Multi-Hop Reasoning}}
+\authorblock{{\large Hamza Bjibji}\\[1.5mm]
+  ENSA T\'etouan, Abdelmalek Essa\^adi University, Morocco\\
+  ORCID: \href{https://orcid.org/0009-0006-5906-9805}{0009-0006-5906-9805}}
+\hypersetup{pdftitle={Supplementary Materials: When Does Neural Memory Fail?}, pdfauthor={Hamza Bjibji}}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\theequation}{S\arabic{equation}}
+
+\begin{document}
+\maketitle
+These materials contain the details that the article summarizes. Terms are those of the article: \emph{planned}, \emph{exploratory}, \emph{post-hoc}, and \emph{follow-up} results, and the training conditions \emph{no noise}, \emph{original noise}, and \emph{extended noise}. The protocol, the code, and the saved files call these conditions no-RN, original RN, and extended-RN.
+\begingroup\setcounter{tocdepth}{1}\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\foreach \n in {1,...,8}{\FloatBarrier\input{sections/s\n}}
+\FloatBarrier
+\bibliography{references}
+\end{document}

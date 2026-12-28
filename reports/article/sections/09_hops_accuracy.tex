@@ -1,0 +1,26 @@
+\section{Hops and Clean Accuracy}\label{sec:hopsaccuracy}
+\subsection{Do More Hops Make the Memory More Robust?}\label{sec:hops}
+\status{Planned secondary hypotheses, with a follow-up check on new distractors}
+\earlyfloat{fig12_hops}%
+This was our original question. On clean stories, additional hops are clearly useful: the \hop{3} model is \res{H1a.mean}\pp{} more accurate than the \hop{1} model on \QA{2} and \res{H1b.mean}\pp{} on \QA{3} (H1a and H1b, supported). Both results repeat what we had seen in development. A \hop{1} model that does not learn the task, however, cannot tell us anything about robustness. The only fair comparison is between two and three hops on \QA{2}, where both models are almost perfect on clean stories.
+
+We predicted that the \hop{2} model would lose at least 5\pp{} more than the \hop{3} model with 20 distractors (H5). It loses \res{total.QA2.2-hop.no.20}\pp{} against \res{total.QA2.3-hop.no.20}\pp. The mean difference of \res{H5.mean}\pp{} reaches the predicted size, but its seed interval, [\res{H5.seed_low}, \res{H5.seed_high}], includes zero, and in seed~45 the \hop{3} model loses more (\cref{fig:hops}). The verdict is \textbf{inconclusive}.
+
+\herefloat{fig12_hops}
+
+The interval over test stories, [\res{H5.story_low}, \res{H5.story_high}], excludes zero. The two intervals answer different questions. For \emph{these} five pairs of trained models, the difference would probably persist on other stories. Whether it would persist for \emph{newly trained} models is what we do not know. The intervals are not a decomposition of the total variance.
+
+New distractors do not resolve the question. Averaged over 20 new draws, the difference is \res{D.H5.mean}\pp{} [\res{D.H5.seed_low}, \res{D.H5.seed_high}], and \res{D.H5.same} of the 20 draws give the same verdict. The uncertainty lies between training runs. We conclude neither that a third hop helps nor that it does not.
+
+\subsection{What High Clean Accuracy Does Not Show}\label{sec:questions}
+\status{Follow-up: rules fixed before running, after the first results were known}
+\earlyfloat{fig13_questions}%
+A model could answer many bAbI questions without using the question at all \citep{kaushik2018much}. If ours did, our comparisons would say little about finding a relevant fact. We therefore kept each clean story and replaced its question with that of another example. A new question is informative if it has an answer in the story that differs from the original one. A model that uses the question should then change its answer.
+
+The models do react to the question. By the reading that we had fixed, no configuration \emph{mostly ignores} it. On \QA{1}, the \hop{3} model gives the new answer in \res{Q.QA1.3-hop.no.new}\% of the informative cases (\cref{fig:questions}).
+
+\herefloat{fig13_questions}
+
+On \QA{2}, the result is weaker. The \hop{3} model without noise is almost perfect on the usual test, but it gives the correct new answer in only \res{Q.QA2.3-hop.no.new}\% of the cases and keeps the old one in \res{Q.QA2.3-hop.no.old}\%. Training noise raises the share of new answers to \res{Q.QA2.3-hop.orig.new}\% with the original and \res{Q.QA2.3-hop.ext.new}\% with the extended form. On \QA{3}, no model gives the new answer in more than half of the cases in every seed.
+
+This does \emph{not} show that the models do not reason, just as their success on the usual questions did not show that they do. bAbI asks its questions at particular moments, and the new pairs of story and question are unusual inputs. On \QA{3}, moreover, the informative cases are few and not representative (Supplement~S7). The result supports a narrower statement: accuracy on the standard test questions does not describe how well these models answer questions about a story in general.

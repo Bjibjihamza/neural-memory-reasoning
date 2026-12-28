@@ -1,0 +1,14 @@
+\begin{widetable}
+  \caption{\textbf{Three training conditions.} $n$ is the number of sentences in the story. The names in our protocol were no-RN, original RN, and extended-RN.}
+  \label{tab:noise}
+  \centering\tablefont
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{39mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{35mm}@{}}
+    \toprule
+    Condition & Empty ages in a story & Origin & Models \\
+    \midrule
+    No noise & none & our reference condition & all \\
+    Original noise & 0 to $\lceil 0.1n\rceil$ & code of \citet{sukhbaatar2015end}; follow-up experiment & \hop{3} \\
+    Extended noise & 0 to 20 & stronger form of the same technique & \hop{1}, \hop{2}, \hop{3} \\
+    \bottomrule
+  \end{tabularx}
+\end{widetable}

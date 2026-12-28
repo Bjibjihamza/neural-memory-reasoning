@@ -1,0 +1,20 @@
+\section{Development and Published Results}\label{s:development}
+\paragraph{Choice of the recipe.}
+\Cref{sfig:development,stab:development} summarize how the model and the recipe were chosen, on clean stories and validation questions only. On \QA{2}, the \hop{3} model did not learn without the matrix $\matH$ in any of 9 runs, with either of the two optimizers tried. With $\matH$, all 44 runs learned the task, in both training conditions. On \QA{3}, $\matH$ was not necessary: with the SGD recipe, the three runs without it reached \res{devH.QA3.no}\% on average, against \res{devH.QA3.yes}\% for the ten with it. We kept $\matH$ in all \memnn{} models so that they differ only in the number of hops. The SGD recipe was selected because all its \hop{3} runs with $\matH$ learned \QA{2} and \QA{3}.
+
+The \hop{1} model learned neither \QA{2} nor \QA{3} with either optimizer. Comparing it with the \hop{3} model therefore cannot measure robustness on these tasks, and we added the \hop{2} model before the final runs. In six further runs, all three seeds of this model learned \QA{2} (\res{dev2.QA2.min}\% to \res{dev2.QA2.max}\%), but only two of three learned \QA{3} (\res{dev2.QA3.list}), so it is limited to \QA{2}. The age-only control and the training with extended noise were also added to the original design during development, before the hypotheses were fixed.
+
+Six more runs of the \hop{3} model, with $\matH$ initialized as the identity matrix, are mentioned in our notes, but their results were not saved. We cannot report their values, and the final models do not use this initialization.
+
+\input{floats/supplement/figA7_development}
+\input{floats/supplement/tabA6_development}
+
+\paragraph{What had been seen before the hypotheses were fixed.}
+We had examined the effects of distractors and of shifted ages on \QA{1} validation questions. At the start of the project, the test files had been read to compute descriptive statistics: the numbers of stories and questions, and the mean numbers of sentences and supporting facts. No model was run on them.
+
+A technical rehearsal of the complete pipeline, with two epochs for each run and other seeds, produced validation scores with distractors for \QA{2} and \QA{3}. It ended \emph{minutes before} the hypotheses were first recorded. The rehearsal used seeds other than those of the final runs. Three of the final seeds, 42 to 44, had been used earlier in the project, but never with the final recipe. Our records state that the rehearsal scores were not examined, but this cannot be verified from outside. The planned status of the hypotheses about distractors on \QA{2} and \QA{3} depends on this record.
+
+\paragraph{Published errors.}
+\Cref{stab:published} places our clean test errors next to those of \citet{sukhbaatar2015end} as a check of plausibility. The settings differ in too many ways to say which model is better. The \hop{1} model also fails on \QA{2} and \QA{3} in the original study.
+
+\input{floats/supplement/tabA7_published}

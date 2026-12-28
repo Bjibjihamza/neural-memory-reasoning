@@ -1,0 +1,39 @@
+\section{Training Noise Reduces the Sensitivity}\label{sec:noise}
+The results so far come from models that were trained on stories with normal ages only. The original recipe of \memnn{} adds a little noise to these ages. Is our main result simply a consequence of leaving it out? And how far does the loss shrink when the noise covers the whole range of the test?
+
+\subsection{The Original Noise Helps, but Most of the Effect Remains}\label{sec:originalnoise}
+\status{Follow-up: rules fixed before running, after the first results were known}
+\earlyfloat{fig06_noise}%
+We trained the \hop{3} model again with the original noise. The first question was whether the age contrast on \QA{2} with 20 distractors would still be at least 5\pp. This time, we required \emph{both} 95\% intervals to lie entirely above 5\pp, a stricter rule than the one for the primary hypothesis.
+
+The answer is yes. The age contrast is \res{O1.QA2.mean}\pp{} [\res{O1.QA2.seed_low}, \res{O1.QA2.seed_high}], smaller than the \res{age.QA2.3-hop.no.20}\pp{} without noise but far from zero (\cref{fig:noise}e). On \QA{1}, the answer is the same, and the noise changes little: the contrast is still \res{O1.QA1.mean}\pp. On \QA{3}, it is \res{O1.QA3.mean}\pp{} [\res{O1.QA3.seed_low2}, \res{O1.QA3.seed_high}]. Its lower limit lies just below 5\pp, so the answer there is \emph{inconclusive}. The contrast is positive in every seed, but its size remains open.
+
+\herefloat{fig06_noise}
+
+Two secondary questions were fixed in advance as well. The noise reduces the age contrast on all three tasks and in every seed (corrected $p=\res{O2.QA2.holm}$ on each task). And with 20 distractors, the age contrast is still larger than the content contrast on every task and in every seed. In our implementation, omitting the noise thus \emph{enlarges} the sensitivity to ages, but it does not create it.
+
+This experiment adds the original noise to our implementation. It does not reproduce the complete published recipe, whose sensitivity we cannot state.
+
+\subsection{Its Benefit Depends on the Number of Distractors}\label{sec:budget}
+\status{Follow-up data, described without a decision rule}
+\earlyfloat{tab07_three_conditions}%
+With few distractors, the original noise removes much of the loss (\cref{fig:noise}a--c). On \QA{2} with 5 distractors, the total loss is \res{total.QA2.3-hop.orig.5}\pp{} instead of \res{total.QA2.3-hop.no.5}\pp. With 20 distractors, it is still \res{total.QA2.3-hop.orig.20}\pp.
+
+This is plausible, because the original noise adds at most a few empty ages. It was designed as a regularizer and not to prepare the model for much longer stories. Its limits are not the same on every task, however. As a share of the reduction that extended noise achieves in the age contrast with 20 distractors, the original noise reaches \res{share.QA2.20}\% on \QA{2}, only \res{share.QA1.20}\% on \QA{1}, and \res{share.QA3.20}\% on \QA{3}. We had predicted much smaller shares, which was wrong for \QA{3}.
+
+The content contrast behaves differently. On \QA{2}, it is \res{content.QA2.3-hop.orig.20}\pp{} with the original noise and \res{content.QA2.3-hop.no.20}\pp{} without, and it varies just as widely between seeds. At smaller numbers of distractors, there is one exception to the usual order: on \QA{2} with 5 distractors, one seed has a content contrast slightly larger than its age contrast.
+
+\subsection{Extended Noise Removes Most of the Loss}\label{sec:extended}
+\status{Planned secondary hypotheses for the accuracy; other observations exploratory}
+When the training ages cover the range of the test, most of the loss disappears (\cref{tab:threeconditions}). With 20 distractors, extended noise raises the accuracy of the \hop{3} model by \res{H4a.mean}\pp{} on \QA{1}, \res{H4b.mean}\pp{} on \QA{2}, and \res{H4c.mean}\pp{} on \QA{3} (H4a to H4c, all supported). All three seed intervals lie above the predicted 5\pp. The \QA{1} value is probably somewhat too high, because each of the 20 new draws of distractors gives a smaller one.
+
+\herefloat{tab07_three_conditions}
+
+Three further observations were not planned. First, \emph{both} contrasts shrink, not only the age contrast: on \QA{2}, the content contrast falls to \res{content.QA2.3-hop.ext.20}\pp. The two are therefore not separate parts of the loss that can be repaired one at a time. The order of the contrasts is also no longer consistent.
+
+Second, the five seeds become more alike. On \QA{2} with 20 distractors, the standard deviation of their accuracy falls from \res{sd.QA2.3-hop.no.20}\pp{} to \res{sd.QA2.3-hop.ext.20}\pp. On clean stories, the same models without noise had been almost identical. Clean accuracy gave no hint of how differently they would react to longer stories.
+
+Third, we see no cost on clean stories. The mean clean accuracy is not lower in any of the three tasks.
+
+\paragraph{Summary.}
+In our experiments, the sensitivity to ages is not a fixed property of the architecture. It depends on the ages seen in training, and most of it disappears when they cover the range of the test. The original noise covers part of this range and helps accordingly. This still leaves a puzzle. On \QA{2}, almost every age of the test occurs in training even \emph{without} noise. Why, then, do these ages do harm?

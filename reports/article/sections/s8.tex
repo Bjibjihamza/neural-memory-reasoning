@@ -1,0 +1,13 @@
+\section{Record of the Protocol and Verification}\label{s:protocol}
+\paragraph{Record.}
+The rules are recorded in the Git history of our repository, \url{https://github.com/Bjibjihamza/neural-memory-reasoning}. No third party registered them. The hypotheses, rules, and analysis code of the main study are in commit \texttt{66c95f6}. The next commit, \texttt{a1bee59}, marks the protocol as frozen, changes only status notes, and is the version that trained the 85 runs. The seven post-hoc claims are in commit \texttt{8e702a4}, and the rules and programs of the follow-up experiments in commit \texttt{f205c18}. The unplanned analysis of anchor ages was added later, together with its results (commit \texttt{9995810}).
+
+After the hypotheses were fixed, the 85 selected models were evaluated once on the test questions, the \emph{first formal test}. All later analyses reuse these test questions or validation questions, so none of them is an independent confirmation.
+
+\paragraph{Verification.}
+All accuracies were recomputed from the saved predictions without a difference. Separate programs computed the accuracies, contrasts, intervals, $p$-values, bootstraps, and verdicts a second time from the raw predictions, with the same results. They were written with the same AI assistance as the original programs. In a fresh copy of the project with a new Python environment, the 100 saved models gave the same 16.5 million predictions.
+
+For the follow-up experiments, we verified before the runs that our version of the original noise has the same age distribution as a direct translation of the released code, that the training gives exactly the weights of the main study when the noise is drawn but not used, and that the original draw of distractors reproduces the saved predictions. During the runs, the predictions on clean stories were identical to the saved ones for every new draw. A test also confirmed that a run that is interrupted and continued gives the same weights as an uninterrupted one.
+
+\paragraph{Limits.}
+All verification took place on the computer that ran the experiments. No other person and no other computer repeated it, and we did not repeat the training. The commands for every step are in the reproducibility package.

@@ -1,0 +1,22 @@
+\begin{widetable}
+  \caption{\textbf{The planned hypotheses and their verdicts.} P is the primary one. With 20 distractors except H1, and without noise except H4; \hop{3} model unless stated. Mean difference and 95\% interval over seeds, in percentage points. $^*$: repeats an effect already seen on validation questions. The last column gives the section that discusses the result; Supplement~S3 contains all intervals, $p$-values, and seeds.}
+  \label{tab:hypotheses}
+  \centering\tablefont
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xrr@{\hspace{2mm}}llc@{}}
+    \toprule
+     & Prediction & Minimum & \multicolumn{2}{c}{Observed} & Verdict & Section \\
+    \midrule
+    P & content contrast, \QA{2} & 5 & \res{P.mean} & [\res{P.seed_low}, \res{P.seed_high}] & supported & \labelcref{sec:primary} \\
+    \midrule
+    H1a$^*$ & clean accuracy, \hop{3} above \hop{1}, \QA{2} & 20 & \res{H1a.mean} & [\res{H1a.seed_low}, \res{H1a.seed_high}] & supported & \labelcref{sec:hops} \\
+    H1b$^*$ & the same, \QA{3} & 20 & \res{H1b.mean} & [\res{H1b.seed_low}, \res{H1b.seed_high}] & supported & \labelcref{sec:hops} \\
+    H2a & total loss, \QA{2} & 5 & \res{H2a.mean} & [\res{H2a.seed_low}, \res{H2a.seed_high}] & supported & \labelcref{sec:accuracy} \\
+    H2b & total loss, \QA{3} & 5 & \res{H2b.mean} & [\res{H2b.seed_low}, \res{H2b.seed_high}] & supported & \labelcref{sec:accuracy} \\
+    H3 & age contrast, \QA{1} above \QA{2} & 10 & \res{H3.mean} & [\res{H3.seed_low}, \res{H3.seed_high}] & \textbf{not supported} & \labelcref{sec:agesversuscontent} \\
+    H4a$^*$ & accuracy, extended above no noise, \QA{1} & 5 & \res{H4a.mean} & [\res{H4a.seed_low}, \res{H4a.seed_high}] & supported & \labelcref{sec:extended} \\
+    H4b & the same, \QA{2} & 5 & \res{H4b.mean} & [\res{H4b.seed_low}, \res{H4b.seed_high}] & supported & \labelcref{sec:extended} \\
+    H4c & the same, \QA{3} & 5 & \res{H4c.mean} & [\res{H4c.seed_low}, \res{H4c.seed_high}] & supported & \labelcref{sec:extended} \\
+    H5 & total loss, \hop{2} above \hop{3}, \QA{2} & 5 & \res{H5.mean} & [\res{H5.seed_low}, \res{H5.seed_high}] & \textbf{inconclusive} & \labelcref{sec:hops} \\
+    \bottomrule
+  \end{tabularx}
+\end{widetable}

@@ -1,0 +1,38 @@
+\section{Memory Networks and Sentence Ages}\label{sec:model}
+\subsection{The Tasks}\label{sec:tasks}
+The bAbI tasks are short generated stories in which people move between six locations and take or drop objects \citep{weston2015towards}. \QA{1} asks where a person is and needs one supporting fact. \QA{2} asks where an object is and needs two: who last held it, and where that person went. \QA{3} asks where an object was before a given location and needs three. Every answer is a location. For example, the story ``Mary got the milk there. John moved to the bedroom. Sandra went back to the kitchen. Mary travelled to the hallway.'' answers the question ``Where is the milk?'' with \emph{hallway}.
+
+\earlyfloat{fig02_model}%
+We use the English data with 10{,}000 training questions for each task. We split the training stories, not the questions, into 90\% for training and 10\% for validation, and keep the official test files (\cref{tab:data}). \QA{1} stories are so short that 13 test questions also occur in our training split with an identical story, and 3 others in the validation split. We kept them, since they belong to the official data. The annotations of supporting facts serve our analyses and are never an input of the model.
+
+\herefloat{tab03_data}
+
+\subsection{The Model}\label{sec:memnn}
+\Cref{fig:architecture} shows \memnn{} \citep{sukhbaatar2015end}. Its memory holds the sentences $x_1,\dots,x_n$ of a story in their order, so that $x_n$ is the most recent. The \emph{age} of a sentence is the number of sentences after it, $\age_i=n-i$, and the last sentence has age~0. Each sentence is stored twice, once to be found and once to be read:
+\begin{align}
+  \vect{m}_i &= \textstyle\sum_j \matA x_{ij} + \ageA(\age_i), \label{eq:input}\\
+  \vect{c}_i &= \textstyle\sum_j \matC x_{ij} + \ageC(\age_i). \label{eq:output}
+\end{align}
+Here $x_{ij}$ is the one-hot vector of word $j$ in sentence $i$, and $\matA$ and $\matC$ are matrices of word embeddings with $d$ rows. The tables $\ageA$ and $\ageC$ contain one learned vector of size $d$ for each age.
+
+\herefloat{fig02_model}
+
+The words $q_j$ of the question give the first state, $\vect{u}^1=\sum_j\matB q_j$. In each hop $k=1,\dots,K$, the model compares its state with the input memory, reads a weighted sum of the output memory, and updates the state:
+\begin{align}
+  p_i^k &= \softmax_i\bigl(\vect{u}^k\cdot\vect{m}_i\bigr), \label{eq:attention}\\
+  \vect{o}^k &= \textstyle\sum_i p_i^k\,\vect{c}_i, \label{eq:readout}\\
+  \vect{u}^{k+1} &= \matH\vect{u}^k+\vect{o}^k. \label{eq:update}
+\end{align}
+The weights $p_i^k$ are the \emph{attention}. After the last hop, the model gives a probability for every word of the vocabulary and answers with the most probable one:
+\begin{equation}
+  \yhat=\softmax\bigl(\matW\vect{u}^{K+1}\bigr),\quad \ahat=\argmax_w \hat{y}_w. \label{eq:answer}
+\end{equation}
+All hops share the same parameters. For a given task, models with one, two, and three hops therefore have the same number of parameters and differ only in how often they read.
+
+\subsection{Each Age Is Learned Separately}\label{sec:separateages}
+One property of \cref{eq:input,eq:output} is central to this study. The vectors of two ages are separate parameters, and nothing tells the model that age~10 is similar to age~9. If an age never occurs in training, its vectors receive no gradient and keep their random initial values, as we confirmed in the trained models. What the model knows about an age is only what the training stories have shown at that age.
+
+\subsection{Relation to the Published Recipe}\label{sec:differences}
+Our implementation is not a full reproduction of the best published model. Three differences matter for the interpretation. The reference condition omits the random noise of the original recipe, which we study separately in \cref{sec:noise}. Sentences are plain sums of word vectors, without an encoding of word positions, and training has no initial phase without the softmax. Finally, the original study selects the best of ten runs, whereas we report all five of ours. Supplement~S1 lists every difference, and Supplement~S5 compares the clean errors with the published ones, next to which they are plausible.
+
+As a simple baseline, we also train a bag-of-words classifier, which averages the word vectors of the story and those of the question. It has neither attention nor ages, and it does not learn any of the three tasks. Its results are in Supplement~S3.

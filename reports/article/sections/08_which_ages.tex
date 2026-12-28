@@ -1,0 +1,81 @@
+\section{Which Ages Matter?}\label{sec:whichages}
+All analyses in this section were chosen after the test results. They use the same trained models, mainly the \hop{3} model without noise. We first explored validation questions, then wrote down seven claims, and only then checked these claims on the test questions, where all seven held (Supplement~S4). This order protects against some errors, but it does not turn the claims into planned tests. We give no $p$-values here, and we keep apart what we observed and what we propose as an explanation.
+
+\subsection{Where the Answer Was in Training}\label{sec:anchor}
+\status{Post-hoc}
+\earlyfloat{fig07_anchor_ages}%
+Counting unfamiliar ages treats all sentences of a story alike, although only a few of them carry the answer. We therefore follow a single sentence, the \emph{anchor}. In \QA{2} and \QA{3}, it is the supporting fact about the object, that is, the event in which the object was last taken or dropped. In \QA{1}, it is the only supporting fact.
+
+In all 27{,}000 training questions, the anchor of a clean story is \emph{never older than age~4} (\cref{fig:anchorages}a--c). The simulator asks its questions soon after the relevant event. With 20 distractors, the anchor is older than that in 62\%, 54\%, and 37\% of the test questions of \QA{1}, \QA{2}, and \QA{3}. On \QA{2}, only \res{new.QA2}\% of all sentences receive an age that is new to the model, but more than half of the anchors stand at an age where \emph{no anchor ever stood}.
+
+\herefloat{fig07_anchor_ages}
+
+Does accuracy fall at this boundary? We made the anchor older by adding one to three empty ages just after it, and grouped the \QA{2} questions by the new age (\cref{fig:anchorages}d). With the anchor at age~4, accuracy is at least \res{step.gap3.age4}\%. At age~5, it is at most \res{step.gap3.age5}\%. The drop lies where the training ages of the anchor end. After a gap of five, however, accuracy at age~5 is still \res{step.gap5.age5}\%, so the age of the anchor alone does not determine the answer.
+
+\subsection{One Gap at Two Places}\label{sec:gap}
+\status{Post-hoc}
+\earlyfloat{fig08_gap}%
+The groups in \cref{fig:anchorages}d contain different questions, which could differ in difficulty. A stricter comparison uses the same questions twice. We place the same gap of empty ages either just \emph{after} the anchor or just \emph{before} it (\cref{fig:gap}a). In both cases, all sentences older than the anchor are shifted equally, and all more recent ones keep their ages. The two stories differ in the age of exactly one sentence, the anchor.
+
+This one difference is enough to change many answers. With a gap of five after the anchor, accuracy falls to \res{gap.QA2.no.after.5}\% on \QA{2}. With the same gap before it, accuracy stays at \res{gap.QA2.no.before.5}\%. The difference is \res{gapdiff.QA1.no.5}\pp{} on \QA{1}, \res{gapdiff.QA2.no.5}\pp{} on \QA{2}, and \res{gapdiff.QA3.no.5}\pp{} on \QA{3}. It is positive in every seed, although on \QA{3} it ranges from \res{gapdiff.QA3.no.5.min} to \res{gapdiff.QA3.no.5.max}\pp. With extended noise, it is at most \res{gapdiff.QA2.ext.5}\pp{} on average.
+
+\herefloat{fig08_gap}
+
+One caution applies. A gap before the anchor also separates it from older sentences with which it could be confused. This may help the model, so the differences may overstate the effect of the anchor's new age.
+
+\subsection{A Familiar Age Can Be Worse than an Unknown One}\label{sec:scores}
+\status{Post-hoc, validation questions}
+How does a trained model treat the ages themselves? In the first hop, the attention score of a sentence is a sum of two parts. By \cref{eq:input,eq:attention},
+\begin{equation}
+  \vect{u}^1\cdot\vect{m}_i=\underbrace{\textstyle\sum_j\vect{u}^1\cdot\matA x_{ij}}_{\text{words}}+\underbrace{\vect{u}^1\cdot\ageA(\age_i)}_{\text{age}}. \label{eq:score}
+\end{equation}
+\earlyfloat{fig09_age_scores}%
+The state $\vect{u}^1$ depends only on the question, so this separation is exact. We call the second part the \emph{age score}. A high score means that the model gives more attention to the same sentence at this age.
+
+\herefloat{fig09_age_scores}
+
+If ages did harm only because they were rarely trained, the age that was never trained should be the worst. \QA{1} contradicts this (\cref{fig:scores}a). Ages 5 to 9 occur in its training stories, but never on the supporting fact, and their mean score is \res{score.QA1.no.5to9}. Ages from 10 on never occur and keep their random initial vectors, and their mean score is \res{score.QA1.no.10to29}. Accuracy shows the same order. A gap of five after the anchor is more harmful on \QA{1} than a gap of ten (\res{gap.QA1.no.after.5}\% against \res{gap.QA1.no.after.10}\%).
+
+\QA{2} gives a second argument. The age score falls from \res{score.QA2.no.4} at age~4 to \res{score.QA2.no.5} at age~5, where accuracy falls as well. Yet the two ages are equally familiar: each occurs in \res{count.QA2.4} of the 9{,}000 training questions. They differ in their role. The anchor stands at age~4 in \res{anchorcount.QA2.4} questions and at age~5 in none. The frequency of an age, which \citet{tao2023frustratingly} propose as the cause of weak late positions, therefore cannot be the whole explanation in these models.
+
+\paragraph{A proposed mechanism.}
+These observations suggest that training without noise does more than leave some ages untrained. It may teach the model that sentences at certain ages are \emph{not} the relevant ones, because in training they never were. This resembles the position bias that \citet{ko2020look} describe for models whose training answers always lie in the same place. The proposal agrees with \QA{1} and \QA{2}, but we have not tested it directly.
+
+\QA{3} fits less well. Its age scores fall more gradually, the seeds differ more, and the later hops follow no common pattern in \QA{2} and \QA{3} (Supplement~S4).
+
+\subsection{Attention Moves to an Older Event}\label{sec:attention}
+\status{Post-hoc, validation questions except where stated}
+\earlyfloat{fig10_attention}%
+\Cref{fig:attention} shows what a failure can look like. The question was selected by a fixed rule, not for its clarity. With normal ages, the first hop reads the anchor, ``John left the football,'' and the answer is correct. In the age-only control, the anchor moves from age~2 to age~6, and the first hop reads an older event about the same object, ``John got the football there.'' The later hops then follow John to the wrong place.
+
+\herefloat{fig10_attention}
+
+The same shift appears on average. On the \QA{2} test questions, the attention of the first hop on the anchor falls from \res{atttest.0}\% to \res{atttest.20}\% in the control with 20 distractors. On validation questions, attention on other events about the same object rises from \res{att.QA2.no.0.same}\% to \res{att.QA2.no.20.same}\%. In this control, \res{found.yes}\% of the answers are correct when the anchor receives the most attention, and \res{found.no}\% when it does not. This is an association. Attention shows where the model reads and does not prove why it answers as it does.
+
+The errors point in the same direction. On \QA{1} and \QA{2}, the wrong answer is usually another place of the \emph{same} person, more often than a random wrong location would be (Supplement~S4). The model often seems to follow the right person at the wrong moment.
+
+\subsection{Old Facts Are Also Difficult in Unchanged Stories}\label{sec:oldfacts}
+\status{Post-hoc and unplanned, from data of the follow-up experiments}
+\earlyfloat{fig11_old_facts}%
+Every analysis so far changed the ages artificially. Do old facts also cause errors when all sentences keep their normal ages? One of our follow-up experiments allows a look at this question. It pairs clean stories with the question of another example (\cref{sec:questions}), and such a question can concern a fact that lies further back than in the original data.
+
+\herefloat{fig11_old_facts}
+
+The pattern is similar (\cref{fig:oldfacts}b). When the anchor of the new \QA{2} question has an age of 0 to 4, the model without noise answers \res{UQ.QA2.no.0-4}\% correctly. At ages 5 to 7, it answers \res{UQ.QA2.no.5-7}\%. The two forms of noise raise the latter value to \res{UQ.QA2.orig.5-7}\% and \res{UQ.QA2.ext.5-7}\%. The original noise places about \res{ages.QA2.older}\% of the training anchors beyond age~4, almost always at age 5 or~6. At ages of 8 and more, it brings almost no gain.
+
+The difficulty with old facts is thus not limited to ages that we changed by hand. The comparison is not controlled, however: the groups contain different questions, and the new questions are unusual inputs for these models.
+
+\subsection{What Remains Unexplained}\label{sec:unexplained}
+\status{Post-hoc, validation questions except where stated}
+The age of the anchor is one part of the account and not all of it. Six findings lie outside it.
+
+\emph{Losses with a familiar anchor age.} (1)~In the \QA{2} control with 20 distractors, accuracy falls to \res{newage.QA2.no}\% when the anchor becomes older than age~4, but also to \res{knownage.QA2.no}\% when it does not. (2)~A gap of ten \emph{before} the anchor, which leaves its age unchanged, still lowers test accuracy from \res{gap.QA2.no.before.0}\% to \res{gap.QA2.no.before.10}\% on \QA{2} and from \res{gap.QA3.no.before.0}\% to \res{gap.QA3.no.before.10}\% on \QA{3}. (3)~An anchor at the same new age gives different accuracies after different gaps (\cref{fig:anchorages}d).
+
+\emph{Errors after a correct first step.} (4)~Even when the first hop reads the anchor, about 12\% of the \QA{2} answers in the control are wrong.
+
+\emph{\QA{3}.} (5)~Here the attention of the first hop on the anchor hardly reacts to the ages: it falls only from \res{att.QA3.no.0.anchor}\% to \res{att.QA3.no.20.anchor}\%. With extended noise, the models read the anchor less in the first hop and are still more accurate. Reading it first is not the only way to succeed on this task.
+
+\emph{Input or output ages.} (6)~We tried to find out whether the harm comes from $\ageA$, which affects where the model looks, or from $\ageC$, which affects what it reads. The test was not valid, because shifting only one of them also disturbed the models that resist the joint shift (Supplement~S4).
+
+\paragraph{Summary.}
+We \emph{observed} that the anchor is never older than age~4 in training, that moving it to another age changes many answers while all other ages stay fixed, and that the first hop then often reads another event about the same object. We \emph{propose} that training without noise ties the relevance of a sentence to the ages at which the answer was found. This account fits \QA{1} and \QA{2} better than \QA{3}, and it is incomplete for all three.

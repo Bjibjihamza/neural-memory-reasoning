@@ -1,0 +1,16 @@
+\begin{widetable}
+  \caption{\textbf{The three tasks.} Each has 9{,}000 training, 1{,}000 validation, and 1{,}000 test questions. The memory keeps the 50 most recent sentences of a story. Questions used in the test: those whose story contains a person unrelated to the question, so that distractors can be built.}
+  \label{tab:data}
+  \centering\tablefont
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+    \toprule
+     & \QA{1} & \QA{2} & \QA{3} \\
+    \midrule
+    Supporting facts needed & 1 & 2 & 3 \\
+    Mean number of sentences before a question, training & 6.0 & 15.6 & 52.0 \\
+    \midrule
+    Questions used in the test & 1{,}000 & 1{,}000 & 959 \\
+    Test questions with more than 50 sentences & 0 & 6 & 387 \\
+    \bottomrule
+  \end{tabular*}
+\end{widetable}

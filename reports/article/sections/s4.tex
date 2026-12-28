@@ -1,0 +1,43 @@
+\section{Further Post-Hoc Analyses}\label{s:posthoc}
+All analyses in this section were chosen after the test results and use the same trained models.
+
+\paragraph{Seven claims.}
+After exploring validation questions, we wrote the claims of \cref{stab:claims} with their limits, recorded them, and then evaluated them on the test questions. All held. Most of them were based on the comparison of one gap at two places. On the validation questions, a gap of five after the anchor reduced the accuracy of the \hop{3} model without noise to \res{valgap.QA1.no.after.5}\%, \res{valgap.QA2.no.after.5}\%, and \res{valgap.QA3.no.after.5}\% on \QA{1}, \QA{2}, and \QA{3}, against \res{valgap.QA1.no.before.5}\%, \res{valgap.QA2.no.before.5}\%, and \res{valgap.QA3.no.before.5}\% for the same gap before it.
+
+\input{floats/supplement/tabA4_claims}
+
+\paragraph{One gap at two places, with extended noise.}
+\Cref{sfig:gap} adds the models trained with extended noise. For a gap of ten, which is within their training range, a difference of \res{gapdiff.QA2.ext.10}\pp{} remains on \QA{2}.
+
+\input{floats/supplement/fig10_gap}
+
+\paragraph{Groups in the test of older anchors.}
+In the experiment that adds a gap after the anchor on \QA{2}, the points along each line contain the same 265, 223, 202, 179, and 131 questions, whose anchor had age 0, 1, 2, 3, and 4 before the change. Points at the same new age on different lines therefore contain different questions, and they also differ in the ages of the other sentences.
+
+\paragraph{Age scores at every hop.}
+\Cref{sfig:agescores} extends the age scores to hops 2 and 3. These curves describe average behavior on clean stories and are harder to interpret. On \QA{1}, the three hops without noise have a similar shape. On \QA{2} and \QA{3}, they do not: at hop~3, for example, the highest mean score on \QA{2} is at age~2 and not at age~0.
+
+\input{floats/supplement/figA4_recency_all}
+
+\paragraph{A question that stays correct.}
+\Cref{sfig:success} is the counterpart of the attention example in the article. The anchor moves from age 1 to 7, and hop~1 divides its attention between the anchor (0.55) and an older event about the same object (0.45). Both concern the same person, and the later hops still read the movement that gives the answer. Accuracy is higher when hop~1 reads the anchor most, in every seed. This is an association and not evidence of a cause.
+
+\input{floats/supplement/figA6_attention_success}
+
+\paragraph{Attention by kind of sentence.}
+\Cref{stab:attention} gives the averages for every task and hop. With shifted ages, the later hops without noise on \QA{2} also put less attention on the other supporting fact. On \QA{3} with extended noise, hop~1 gives the anchor only \res{att.QA3.ext.0.anchor}\% of its attention on clean stories, and this share \emph{rises} to \res{att.QA3.ext.20.anchor}\% with shifted ages.
+
+\input{floats/supplement/tabA5_attention}
+
+\paragraph{Attention to the distractors.}
+On validation questions with 20 distractors, the last hop gives \res{ondistractors.s44}\% and \res{ondistractors.s45}\% of its attention to the distractors in seeds 44 and 45, which have the largest content contrasts, against \res{ondistractors.s42}\%, \res{ondistractors.s43}\%, and \res{ondistractors.s46}\% in seeds 42, 43, and 46 (\QA{2}, no noise). With five models, this is only a pattern that a new study could examine.
+
+\paragraph{A test that was not valid.}
+We shifted the ages only in $\ageA$ or only in $\ageC$ to locate the effect. On \QA{2} validation questions, this also reduced the models with extended noise, which resist the joint shift, from \res{onetable.ext.both}\% to \res{onetable.ext.A}\% and \res{onetable.ext.C}\%. We draw no conclusion from it.
+
+\paragraph{Wrong answers.}
+\Cref{sfig:errors}a classifies the wrong answers in the age-only control: \res{err.QA1.total} errors on \QA{1}, \res{err.QA2.total} on \QA{2}, and \res{err.QA3.total} on \QA{3}, five seeds together. The first category, another place where the person of the anchor has been, contains \res{err.QA1.same}\%, \res{err.QA2.same}\%, and \res{err.QA3.same}\% of them. If each of the five wrong locations were equally likely, it would contain \res{err.QA1.reference}\%, \res{err.QA2.reference}\%, and \res{err.QA3.reference}\%. The observed shares are far above this reference on \QA{1} and \QA{2}. On \QA{3}, the reference is already high, so the observed share says little. The reference is an average over all questions and not a significance test.
+
+\Cref{sfig:errors}b compares questions by the age of their anchor in the control. When it stays between 0 and 4, the models without noise reach \res{knownage.QA1.no}\%, \res{knownage.QA2.no}\%, and \res{knownage.QA3.no}\% on \QA{1}, \QA{2}, and \QA{3}. When it becomes older, they reach \res{newage.QA1.no}\%, \res{newage.QA2.no}\%, and \res{newage.QA3.no}\%. The two groups contain different questions.
+
+\input{floats/supplement/figA8_errors}

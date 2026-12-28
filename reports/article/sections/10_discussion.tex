@@ -1,0 +1,47 @@
+\section{Discussion}\label{sec:discussion}
+\subsection{When Does This Memory Fail?}\label{sec:when}
+In our models trained without noise, the memory begins to fail before it contains a single distractor. It is enough to give the original sentences the ages that distractors would create. When the distractors are then added, accuracy falls further, but by less. The failure is partial, and it is not inevitable, since models trained with ages of the tested range resist most of it.
+
+These statements do not all rest on the same evidence. The \emph{planned} tests support a loss with distractors on \QA{2} and \QA{3}, a content contrast on \QA{2} whose size is uncertain, and a gain from extended noise. That ages cost more than content was \emph{observed} in every seed but not predicted. In fact, we had expected the opposite, and the control was intended only as a check. The follow-up experiments show that the pattern survives new distractors and, on \QA{1} and \QA{2}, the original noise. The explanation through the ages of the anchor is a \emph{proposal}.
+
+\subsection{Why the Obvious Explanation Is Not Enough}\label{sec:obvious}
+A reader may object that a model with one vector for every position can be expected to fail at positions that it has never seen. This may contribute to the losses on \QA{1} and \QA{3}, where more sentences receive an unseen age. It is unlikely to account for most of what we observe on \QA{2}, where almost all ages of the test occur in training. In our \hop{3} models without noise, the harmful ages there seem to be mainly familiar ones at which the decisive fact never stood. On \QA{1}, these models even give such ages a lower mean score than ages without any training.
+
+This reading rests on a post-hoc analysis, fits \QA{3} less well, and leaves the findings of \cref{sec:unexplained} open. If it is right, it would have a practical consequence for models of this kind. Checking that all positions of a test occur in the training data would not be sufficient, and one should also ask whether the \emph{relevant information} occurred there. In the three bAbI tasks that we used, the anchor always lies within the last five sentences of a clean training story. A model can come to depend on such a regularity without any sign of it in clean accuracy.
+
+\subsection{What the Control Adds to an Evaluation}\label{sec:whatadds}
+Without the age-only control, we would have reported a loss of \res{total.QA2.3-hop.no.20}\pp{} on \QA{2} and called it sensitivity to irrelevant content. With it, we find that \res{age.QA2.3-hop.no.20}\pp{} already appear when no content is added.
+
+The control needs no additional training. It can be used directly when positions are an explicit input that can be set independently of the text. In a memory network, it is also exact in one respect: the original sentences have the same vectors with and without the distractors. In a Transformer, whose tokens influence each other in every layer, a similar control is possible but harder to interpret \citep{du2025context,liu2026length}. In both cases, it compares conditions in a fixed order and does not divide the loss into independent causes.
+
+\subsection{Beyond These Models}\label{sec:beyond}
+We tested one small architecture on synthetic stories and do not know how often the same pattern occurs elsewhere. It seems most relevant to models that learn a separate vector for each position and whose training data place the answers in a narrow range.
+
+Studies of pretrained Transformers report losses from shifted positions \citep{sinha2022curious}, from longer inputs without irrelevant content \citep{levy2024same}, and when distractors are masked \citep{du2025context}. These findings point in a similar direction without showing a common cause. Other results point elsewhere: statements that compete with the evidence can cause most of the loss \citep{liu2026length,gao2026first}. Our distractors are easy, and our small content contrasts may be compatible with this. The \emph{order} that we find between ages and content should not be expected in general. The need to measure them separately may be.
+
+\subsection{Limitations}\label{sec:limitations}
+\emph{Few seeds and one data split.} Each configuration has five training seeds, and the size of the primary effect depends strongly on them. We do not know why. The planned intervals include neither the data split nor the draw of distractors, so they probably understate the total uncertainty.
+
+\emph{Not the original recipe.} Our reference condition omits the original noise, and our implementation differs from the published one in other ways. We tested the original noise only for the \hop{3} model. The recipe was selected so that multi-hop models learn the clean tasks, and we used one embedding size.
+
+\emph{Synthetic data.} The narrow range of answer positions is a property of the bAbI simulator and may itself create much of the effect. The three tasks also differ in length and in the share of distractors, so their losses should not be compared as if they were equally difficult. On \QA{3}, the 41 questions that we could not use come from longer stories, and the memory cuts more than a third of the test stories, so our results do not represent very long stories.
+
+\emph{One type of distractor.} The small content contrasts hold for movements of unrelated people. Sentences about the same person or object may do much more harm.
+
+\emph{Contrasts, not causes.} We measured the two changes in one order only, and they may interact. For models trained without noise, their comparison was not a planned hypothesis.
+
+\emph{An incomplete explanation.} The analyses of \cref{sec:whichages} were chosen after the results and leave several findings open, above all on \QA{3}. The experiments change what the model receives. What the model has \emph{learned} remains an interpretation.
+
+\emph{Hops and reasoning.} Only one comparison between hop counts was possible. Neither high accuracy, nor a reaction to the question, nor attention weights show that a model follows the intended steps.
+
+\emph{Records and reuse of the data.} Our hypotheses were not registered publicly, and the test files had been read once for descriptive statistics (\cref{sec:knownbefore}). The follow-up experiments had fixed rules, but we wrote them with the first results in view, and they use the same test questions and training seeds. They are not an independent replication, which would need new data, new seeds, and preferably other authors.
+
+\subsection{Next Experiments}\label{sec:next}
+Five experiments would address the main gaps:
+\begin{enumerate}
+  \item \emph{A direct test of the mechanism.} Train on stories in which the oldest age of the anchor is set by design while the frequency of every age stays the same. If our proposal is right, the drop in accuracy should move with this age.
+  \item \emph{The amount of noise.} Test several ranges between the original and the extended noise and beyond them, also in a complete reproduction of the published recipe.
+  \item \emph{The opposite order.} Add distractors while the original sentences keep their ages, to measure how content and ages interact.
+  \item \emph{Harder content.} Use distractors about the same person or object, and train on questions asked at varied moments of a story.
+  \item \emph{Hops.} Repeat the comparison of two and three hops with new training seeds. A rough calculation suggests about 13, with a wide margin (Supplement~S3).
+\end{enumerate}

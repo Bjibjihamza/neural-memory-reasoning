@@ -1,0 +1,28 @@
+\section{Introduction}\label{sec:introduction}
+A reader who wants to know where the milk is needs two facts from a story: who took the milk, and where that person went. Everything else can be ignored. Memory networks were designed for such questions. They store the sentences of a story in an external memory and learn which of them to read \citep{weston2015memory}. The end-to-end memory network (\memnn) reads its memory in several steps, called \emph{hops}, so that one fact can lead to the next \citep{sukhbaatar2015end}.
+
+What happens when irrelevant sentences are added to the story? This is a common test of robustness, and it has an apparently simple reading: if accuracy falls, the model was distracted. We began this study with that reading in mind, and asked whether a model with more hops resists distractors better.
+
+\paragraph{One insertion, two changes.}
+The simple reading overlooks something. A memory network must know the order of events, since only the \emph{last} movement of a person tells where that person is. \memnn{} represents this order by the \emph{age} of each sentence, that is, the number of sentences that follow it, and learns a separate vector for every age. A distractor therefore changes the memory in two ways. It adds irrelevant content, and it makes every earlier sentence older. In \cref{fig:control}, five distractors move the fact ``Mary grabbed the milk there'' from age~2 to age~5. Its words have not changed, but its representation in the memory has.
+
+\input{floats/fig01_control}
+
+A drop in accuracy may thus come from the content of the distractors, from the new ages of the original sentences, or from both. Similar confounds between content, length, and position are known for language models \citep{sinha2022curious,levy2024same,du2025context}. A small memory network offers an unusual opportunity to study them. Its positions are explicit, they can be changed without touching the text, and the model can be trained many times.
+
+\paragraph{Separating them.}
+We introduce an \emph{age-only control} matched to each test question. The model reads the original story without any distractor, but every sentence receives the age that it would have in the longer story. The loss from the clean story to this control is the \emph{age contrast}. The further loss when the distractors are added is the \emph{content contrast}.
+
+We trained 100 small models, among them memory networks with one to three hops, on the bAbI tasks \QA{1} to \QA{3} \citep{weston2015towards}. Each configuration has five training seeds, and our hypotheses were fixed before the first formal test. The results changed our view of the question.
+
+\paragraph{What we find.}
+In every memory network configuration that learned its task without training noise, the larger part of the loss appears when \emph{only the ages change}. For the three-hop model on \QA{2} with 20 distractors, the age contrast is \res{age.QA2.3-hop.no.20} percentage points and the content contrast \res{P.mean}. The content contrast was our primary hypothesis. It is supported by the rule that we had fixed, but its 95\% interval, [\res{P.seed_low}, \res{P.seed_high}], leaves its size open. The size of the age contrast was a surprise, because only \res{new.QA2}\% of the \QA{2} sentences receive an age that never occurs in training.
+
+Part of this sensitivity depends on training. The original recipe of \memnn{} adds a little random noise to the ages, which our reference condition, \emph{no noise}, leaves out. With this noise, the age contrast on \QA{2} falls to \res{O1.QA2.mean} points. With noise that covers the whole tested range, it falls to \res{age.QA2.3-hop.ext.20}.
+
+Why do ages matter so much, when nearly all of them are familiar? An analysis made after these results suggests an answer. In the training stories, the supporting fact about the object, which we call the \emph{anchor}, is never older than age~4. On \QA{2}, distractors often move it to ages that the model has seen thousands of times, but \emph{never on such a fact}. We show evidence that is consistent with this explanation, and also findings that it does not cover.
+
+Our original question remains open. On \QA{2}, the two-hop model lost more than the three-hop model on average, but the difference varied too much between training runs to support a conclusion.
+
+\paragraph{Contribution and scope.}
+Changing positions while keeping the text, and adding noise to positions in training, are ideas of earlier work. Our contribution is to match such a control to every test question of a memory network, and to report what it shows: the size of both contrasts, how they depend on training, how stable they are, and which of our predictions failed. The evidence comes from small models, synthetic stories, and one type of distractor. The practical message is correspondingly modest, but we believe that it is relevant beyond these models: when an evaluation inserts text and thereby moves the existing text, the effect of the new positions should be measured before the loss is attributed to the new content.

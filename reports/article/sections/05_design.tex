@@ -1,0 +1,54 @@
+\section{Experimental Design}\label{sec:design}
+\subsection{Distractors}\label{sec:distractors}
+A distractor is a sentence such as ``Sandra travelled to the office,'' about a person who is \emph{unrelated} to the question. In \QA{1}, this is anyone except the person asked about. In \QA{2} and \QA{3}, it is anyone who never takes or drops the object asked about. We insert $\budget=5$, 10, or 20 such sentences at random places of each test story. The smaller sets are contained in the larger ones.
+
+Distractors must not change the correct answer. The generator therefore avoids contradictions with later events and uses only words of the training vocabulary, and a separate program that follows written rules verified the answer to every changed story. This program shares its sentence parser with the generator (Supplement~S2). A distractor may still mention the location that is the correct answer.
+
+The memory keeps the 50 most recent original sentences and adds the distractors to them, so a distractor never pushes an original sentence out. Every condition uses the same questions. All 1{,}000 test questions of \QA{1} and \QA{2} can be used, and 959 of \QA{3}. The other 41 offer no unrelated person. They come from longer stories, and more than a third of the \QA{3} test stories are cut to 50 sentences. Our \QA{3} results therefore say little about very long stories.
+
+\subsection{Models and Training}\label{sec:training}
+\earlyfloat{tab05_training}%
+We train the \hop{1} and \hop{3} models on every task, and the \hop{2} model on \QA{2}. Each configuration is trained on clean stories with five seeds (\cref{tab:setup}). With the baseline, this gives 85 runs without noise or with extended noise. The original noise was added later, in 15 further runs of the \hop{3} model. No run failed, and none was repeated or left out.
+
+\herefloat{tab05_training}
+
+After each epoch, we compute the loss on clean validation questions with normal ages, and we test the epoch with the lowest loss. Distractors, changed ages, and test questions never influence this choice. We measure accuracy, the share of questions with the correct answer.
+
+We say that a model has \emph{learned} a task if it answers at least 60\% of the clean training questions. This is the case for the \hop{3} model on all tasks, the \hop{2} model on \QA{2}, and the \hop{1} model on \QA{1}. The \hop{1} model stays near 40\% on \QA{2} and \QA{3}. A small loss of such a model is not robustness, since it has little to lose, and we do not interpret it.
+
+The recipe was chosen beforehand on training and validation questions of clean stories, with other seeds, so that multi-hop models learn the tasks (Supplement~S5).
+
+\subsection{The Planned Hypotheses}\label{sec:primaryrule}
+Before the first formal test, we fixed one primary and nine secondary hypotheses together with the rules for judging them. The primary hypothesis concerns the content contrast, because we expected irrelevant content to be the main difficulty.
+
+\begin{plannedtest}{Primary hypothesis}
+For the \hop{3} model without noise on \QA{2}, the content of 20 distractors costs at least 5\pp{} beyond the change of ages: $\dcontent(20)\ge 5$\pp.
+
+\textbf{Supported} if the mean over the five seeds is at least 5\pp, the difference is positive in every seed, and two 95\% intervals lie above zero: one over training seeds and one over test stories.
+
+\textbf{Not supported} if the upper limit of the seed interval is below 5\pp. \textbf{Inconclusive} in all other cases.
+\end{plannedtest}
+
+\earlyfloat{tab06_hypotheses}
+The rule compares the \emph{mean} with 5\pp, but the \emph{intervals} with zero. ``Supported'' therefore means that the effect has a consistent direction and that its observed mean reaches the predicted size. It does not establish an effect of at least 5\pp{} in the population of training runs. That would require an interval entirely above 5\pp.
+
+The \emph{seed interval} describes how much the result varies when the model is trained again. For the differences $\delta_1,\dots,\delta_S$ of the $S=5$ seeds, with mean $\bar\delta$ and standard deviation $\hat\sigma$, it is
+\begin{equation}
+  \bar\delta\pm t_{0.975,\,S-1}\,\hat\sigma/\sqrt{S}. \label{eq:interval}
+\end{equation}
+The \emph{story interval} is a bootstrap with 10{,}000 draws of whole test stories, since the five questions of a story are related. Neither interval includes the choice of the data split or of the distractors.
+
+The secondary hypotheses follow the same rule with their own minimum sizes (\cref{tab:hypotheses}). In addition, a verdict of ``supported'' requires $p<0.05$ in a paired $t$-test over seeds, corrected for nine tests \citep{holm1979simple}. The minimum sizes are our own judgments and not values from earlier work.
+
+\herefloat{tab06_hypotheses}
+
+\subsection{What Was Known Before}\label{sec:knownbefore}
+\earlyfloat{fig03_accuracy}\earlyfloat{tab02_evidence}%
+The value of a planned test depends on what its authors had already seen. Before we fixed the hypotheses, we had examined distractors and changed ages on \QA{1} validation questions only. Three secondary hypotheses (H1a, H1b, and H4a) repeat effects from this development phase and are marked in \cref{tab:hypotheses}.
+
+Two further facts limit the claim. We had read the test files once to count stories and sentences, although no model had been run on them. A technical rehearsal of the pipeline had also produced validation scores with distractors for \QA{2} and \QA{3}, from other seeds and barely trained models. Our records state that these scores were not examined, but this cannot be verified from outside. The hypotheses are recorded in the history of our own repository and not in a public registry (Supplements~S5 and~S8).
+
+\subsection{Planned and Unplanned Results}\label{sec:evidence}
+Not all results in this article have the same standing. \Cref{tab:evidence} defines the terms that we use, and each result section states its status below the heading.
+
+\herefloat{tab02_evidence}

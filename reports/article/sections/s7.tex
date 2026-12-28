@@ -1,0 +1,15 @@
+\section{Follow-Up Experiment: Random Questions}\label{s:questions}
+\paragraph{Design.}
+Each test question is replaced by the question of another test example, and the clean story is kept, with five random assignments. The rule-based reader gives the answer to the new question. A new question is informative only if its answer exists and differs from the original one. This \emph{main group} contains 534 to 587 questions on \QA{1}, 325 to 341 on \QA{2}, and 212 to 233 on \QA{3}. On \QA{3}, many new questions do not fit the story, so the group is small and not representative.
+
+By our fixed reading, a configuration \emph{mostly follows} the question if it gives the new answer to more than half of the group in every seed, \emph{mostly ignores} it if it keeps the original answer in more than half in every seed, and is \emph{mixed} otherwise.
+
+\paragraph{Results.}
+\Cref{sfig:questions,stab:questions} show all models. No configuration mostly ignores the question. All models that learned \QA{1} mostly follow it. On \QA{2}, the \hop{3} model without noise gives the new answer to \res{Q.QA2.3-hop.no.new}\% of the group (\res{Q.QA2.3-hop.no.new.min}\% to \res{Q.QA2.3-hop.no.new.max}\% over seeds), against \res{Q.QA2.3-hop.no.acc}\% correct answers to the original questions of the same group. The \hop{2} model without noise gives \res{Q.QA2.2-hop.no.new}\% new answers, which is mixed. On \QA{3}, all models are mixed.
+
+A model can give the new answer by chance. In the models that learned their task, they give it to the original question in at most \res{Q.chance.max}\% of the cases. On \QA{2}, the \BoW{} and the \hop{1} model give the new answer about as often as by chance.
+
+These numbers differ in kind from the 86\% of \citet{kaushik2018much}, who trained and tested their model on random questions. Our test does not measure what a model trained without useful questions could learn.
+
+\input{floats/supplement/fig15_questions}
+\input{floats/supplement/tabA11_questions}

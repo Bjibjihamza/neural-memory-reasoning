@@ -1,0 +1,36 @@
+\section{Complete Results}\label{s:results}
+\paragraph{All models.}
+\Cref{sfig:accuracy,stab:accuracy} give the accuracy of every configuration, and \cref{sfig:contrasts,stab:contrasts} the two contrasts. By our criterion, \res{runs.notlearned} of the \res{runs.completed} runs did not learn their clean task: all 15 runs of the \BoW{} and all 20 runs of the \hop{1} model on \QA{2} and \QA{3}. They remain in all tables.
+
+For comparison, always answering with the last location mentioned in the story is correct for \res{last.QA1.0}\%, \res{last.QA2.0}\%, and \res{last.QA3.0}\% of the clean questions of \QA{1}, \QA{2}, and \QA{3}. On \QA{2}, the \hop{1} model is about as accurate as this rule and gives the same answer for \res{lastshare.QA2.0}\% of the questions.
+
+On \QA{3}, the seeds of the \hop{3} model without noise are not equally good. Seed 43 reaches \res{seedacc.QA3.3-hop.no.0.s43}\% on clean stories, against \res{seedacc.QA3.3-hop.no.0.s44}\% to \res{seedacc.QA3.3-hop.no.0.s42}\% for the others. It learned the task by our criterion and is part of every mean. With extended noise, the same seed reaches \res{seedacc.QA3.3-hop.ext.0.s43}\%, which explains most of the higher mean clean accuracy of this condition on \QA{3}.
+
+The content contrast of the \hop{3} model without noise is close to zero on \QA{3} and slightly negative in one seed (\cref{stab:contrasts}). With extended noise, the order of the two contrasts is not consistent: for the \hop{1} model on \QA{1}, the content contrast is the larger one (\res{content.QA1.1-hop.ext.20} against \res{age.QA1.1-hop.ext.20}\pp). The \hop{1} models that did not learn \QA{2} and \QA{3} have age contrasts near zero. This is not robustness, since they have little of the relevant skill to lose.
+
+\input{floats/supplement/fig06_accuracy}
+\input{floats/supplement/tab03_accuracy}
+\input{floats/supplement/fig07_contrasts}
+\input{floats/supplement/tabA2_contrasts}
+
+\paragraph{The ten hypotheses.}
+\Cref{sfig:hypotheses,stab:hypotheses} show every hypothesis, interval, $p$-value, and seed. For all hypotheses, we compute the difference inside each training seed. The seed interval assumes approximately normal differences, which five values cannot verify, and the number of seeds was not based on a power analysis. The story interval is a percentile bootstrap that draws whole stories; its results are averaged over the five trained models, and for H3, stories of the two tasks are drawn separately. P is a single test at the 5\% level; the nine secondary tests are corrected together. With five seeds, the $t$-test has little power, which is why we show the value of every seed.
+
+Two rules set in advance did not come into effect. P and H5 would have been declared not interpretable if the clean accuracy of the \hop{3} model on \QA{2} had been below 80\%, and a hypothesis with a failed run could not have been more than inconclusive. The protocol also required the same analysis without the runs that did not learn their task. H1a and H1b then cannot be computed, because no \hop{1} run remains, and the other eight verdicts do not change.
+
+\input{floats/supplement/fig04_hypotheses}
+\input{floats/supplement/tabA1_hypotheses}
+
+\paragraph{Why ages were expected to matter little on \QA{2}.}
+The written rationale for P was that 20 additional sentences dilute the attention at every hop and resemble the movements that \QA{2} requires, whereas new ages are rare in \QA{2}. The first part is compatible with the observed content contrast, but no experiment tests it. The second part was wrong. H3 relied on the same reasoning. It compares two tasks that also differ in story length and in the share of distractors, so it does not isolate the role of unseen ages. Its prediction failed because the age contrast on \QA{2} was much larger than we had assumed, not because the one on \QA{1} was small.
+
+\paragraph{Sensitivity of the primary result.}
+\Cref{stab:sensitivity} contains the analyses of P. The interval over seeds and stories draws both with replacement. The lines without one seed repeat the planned analysis on the four others.
+
+\input{floats/supplement/tabA3_sensitivity}
+
+\paragraph{Scope of the comparison of hops.}
+H5 covers one task and only two against three hops, and the total losses that it compares contain both contrasts. Seed 45 favors the \hop{2} model in \res{D.H5.seed45_negative} of the 20 new draws. H1 shows that a single reading step was not enough to learn \QA{2} and \QA{3} with our recipe. It does not show that several steps correspond to the intended reasoning.
+
+\paragraph{Number of seeds for the comparison of hops.}
+As a rough guide, a two-sided paired $t$-test at the 5\% level would need about 13 seeds to have 80\% power for H5. This assumes a true difference of 5\pp, independent and normally distributed differences between seeds, and the standard deviation of our five runs (\res{H5.sd}\pp). That value is poorly estimated: over its 95\% interval, the number goes from 6 to 88 seeds. The test compares the difference with zero. Rejecting zero would not establish an effect of at least 5\pp, and it would not by itself satisfy all criteria that we applied to H5.

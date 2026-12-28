@@ -1,0 +1,44 @@
+\section{Distractors, Control, and Checks}\label{s:distractors}
+\paragraph{Generation.}
+A distractor combines one of four names (Daniel, John, Mary, Sandra), one of five verbs (\emph{went to}, \emph{went back to}, \emph{moved to}, \emph{journeyed to}, \emph{travelled to}), and one of six locations (bathroom, bedroom, garden, hallway, kitchen, office). For each question, 20 distractors are inserted one after another:
+\begin{enumerate}
+  \item Draw a position uniformly among all gaps of the current story, including the gap after the last sentence. In a story of more than 50 sentences, use only gaps next to or between its 50 most recent original sentences.
+  \item Choose an unrelated person at random among those whose next event after this gap, if any, is a movement. This prevents a contradiction with a later action on an object. If there is no such person, draw another gap.
+  \item Choose at random a verb and a location that differs from those of the person's previous and next movements.
+\end{enumerate}
+If no valid gap were found in 10{,}000 draws, the program would stop instead of returning a story with fewer distractors. This never happened. The stories after 5, 10, and 20 insertions are the test stories. \Cref{sfig:data} shows the length of the stories, the depth of the supporting facts, and the places of the distractors. The same number of distractors fills a larger share of the memory in a short story than in a long one.
+
+\input{floats/supplement/figA3_data}
+
+\paragraph{Age-only control.}
+For each question and each number of distractors $\budget$:
+\begin{enumerate}
+  \item Build the memory of the clean story and the memory of the same story with $\budget$ distractors, after the limit of 50 original sentences has been applied.
+  \item Identify each clean sentence in the longer memory by its line number in the story, not by its words, since the same sentence can occur twice.
+  \item Read its age $\age_i(\budget)$ there.
+  \item Present the clean sentences to the model with $\age_i(\budget)$ in place of $\age_i$ in both memories.
+\end{enumerate}
+The words, the order, and the number of sentences in the softmax are those of the clean story. The control does not apply to the \BoW, which has no ages. With 20 distractors, \res{new.QA1}\%, \res{new.QA2}\%, and \res{new.QA3}\% of the original sentences of \QA{1}, \QA{2}, and \QA{3} receive an age that never occurs in training without noise. These are the ages above 9 in \QA{1}, whose longest training story has 10 sentences, and above 49 in \QA{2} and \QA{3}, where the memory limit applies.
+
+\paragraph{Rule-based reader.}
+A separate program with written rules and no learned component follows where each person is and who holds each object. It answers the three types of questions and reports contradictions: a person who moves to the place where they already are, who takes an object that is already held or is somewhere else, or who drops an object that they do not hold. It shares the function that parses a sentence with the generator, so an error in this function could affect both.
+
+\paragraph{Checks.}
+Before any accuracy was computed, the following properties were verified for every usable question and every number of distractors, and all held for the 2{,}959 test questions:
+\begin{itemize}
+  \item the story contains exactly $\budget$ distractors, and every word belongs to the training vocabulary;
+  \item the rule-based reader still finds the annotated answer and no contradiction;
+  \item all supporting facts and all distractors are in the memory;
+  \item the memory contains the same original sentences, in the same order, as in the clean condition;
+  \item the age of each sentence in the control equals its age in the story with distractors.
+\end{itemize}
+The checks show that the answer is unchanged, not that the stories remain natural. Added movements can make a story repetitive, and we did not evaluate this.
+
+\paragraph{Questions that are not used.}
+The 41 \QA{3} test questions without an unrelated person come from longer stories, with 107 sentences on average against 49 for the others. They are left out of all conditions. On all 1{,}000 \QA{3} questions, the \hop{3} model without noise reaches \res{allq.QA3.3-hop.no}\% on clean stories, so the selection has little effect on clean accuracy.
+
+\paragraph{Cut stories.}
+The limit of 50 sentences cuts the stories of 6 test questions in \QA{2} and 387 in \QA{3}, of which 347 are used. No supporting fact is lost, and the rule-based reader still finds the answer to all cut test questions that are used. In training, it finds no answer for 11 of the 3{,}731 cut \QA{3} questions. In each of them, the cut removed the sentence in which the object was last taken. This sentence is not annotated as a supporting fact, but the reader needs it. We kept these questions and did not test whether they affected training.
+
+\paragraph{Ages covered by extended noise.}
+Every individual age used in our tests occurs in this training, but not equally often. In \QA{2}, age~69 is presented only \res{cov.oldest.QA2.min} to \res{cov.oldest.QA2.max} times in 60 epochs, depending on the seed. Complete \emph{patterns} of ages, that is, the ages of all sentences of a story together, are mostly new: with 20 distractors, only \res{cov.pattern.QA1}\%, \res{cov.pattern.QA2}\%, and \res{cov.pattern.QA3}\% of the test patterns of \QA{1}, \QA{2}, and \QA{3} occurred in training. The empty ages are also placed by another random procedure than the distractors.

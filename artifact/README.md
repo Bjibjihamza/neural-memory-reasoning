@@ -12,7 +12,7 @@ Data, models and checks of *When Does Neural Memory Fail? Investigating Distract
 
 | File | Content | Size | Needed for |
 |---|---|---|---|
-| `code.zip` | the project at the commit in `COMMIT.txt`: code, protocols, results tables, article with its LaTeX source | SIZE | everything, or use the same commit from GitHub |
+| `code.zip` | the project at the commit in `COMMIT.txt`: code, protocols, results tables, article with its LaTeX source | 17.0 MB | everything, or use the same commit from GitHub |
 | `predictions_core.zip` | answers, predictions and probabilities of the 100 final models on the first distractor draw; predictions on the 20 new draws and the 5 random question sets | 9.7 MB | level 1 |
 | `stories.zip` | the test stories with 0, 5, 10 and 20 distractors, with the identity of each sentence | 1.1 MB | level 1 |
 | `checkpoints.zip` | the 100 final models: 85 of the main study, 15 with the original random noise | 6.7 MB | level 2 |
@@ -65,6 +65,8 @@ python experiments/lab12_followup/followup.py train --jobs 2
 ```
 
 Level 3 was not repeated for this package. The study itself trained every run once.
+
+**Unit tests**, optional: install `pytest`, set the environment variable `PYTHONPATH=src`, and run `python -m pytest -q`.
 
 ## How to read the results
 - `reports/article/`: the published article in two layouts and its supplement, with their source. `reports/paper/` is the longer working version from which it was made. Its tables, numbers, figure data and checks are used by the article; its text is superseded. One phrase there, "without a graphics card", is not exact: the computer has a GPU, but it was not used.

@@ -55,6 +55,7 @@ for table in {t for data in list(files.values()) for t in re.findall(rb"\\input\
     files[f"tables/{table.decode()}.tex"] = text.encode()
 files["tables/extra.tex"], files["README.txt"] = NAMES.encode(), README.encode()
 project = HERE.parents[1] / "outputs/share/article_overleaf.zip"
+project.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(project, "w", zipfile.ZIP_DEFLATED) as z:
     for name in sorted(files, key=lambda n: (n != "main_twocolumn.tex", n)):
         z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), files[name], zipfile.ZIP_DEFLATED)

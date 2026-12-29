@@ -3,7 +3,8 @@
 **Author of the article:** Hamza Bjibji  
 **Origin:** group project of the course CS 351, Natural Language Processing. Original project members: Hamza Bjibji and Elbouk Abderrahimane  
 **DOI:** article [10.5281/zenodo.25701679](https://doi.org/10.5281/zenodo.25701679), reproducibility package [10.5281/zenodo.25701730](https://doi.org/10.5281/zenodo.25701730)  
-**Status:** article version 1.0 ([PDF](reports/article/article_twocolumn.pdf), [supplement](reports/article/supplement.pdf)), preprint, not peer reviewed; [audit](docs/PAPER_AUDIT.md) done; final experiment finished ([results](experiments/lab09/RESULTS.md)), exploratory analysis in [Lab 10](experiments/lab10/README.md).
+**Explorer:** [memnet.bjibjihamza.tech](https://memnet.bjibjihamza.tech), interactive companion of the article ([code](https://github.com/Bjibjihamza/neural-memory-explorer))  
+**Status:** article version 1.0, published on Zenodo on 2026-12-28 ([PDF](reports/article/article_twocolumn.pdf), [supplement](reports/article/supplement.pdf)), preprint, not peer reviewed; [audit](docs/PAPER_AUDIT.md) done; final experiment finished ([results](experiments/lab09/RESULTS.md)), exploratory analysis in [Lab 10](experiments/lab10/README.md).
 
 > **Research question:** How does the number of memory hops affect multi-fact question answering as distracting facts are added?
 
@@ -51,7 +52,8 @@ A real GPU-enabled PyTorch installation is **not** part of the lightweight works
 
 - **Done:** bAbI exploration, Bag-of-Words baseline, real-data pipeline, 1-hop / 3-hop MemN2N model, tests, notebooks for Labs 01–11, the 85 final runs and their [results](experiments/lab09/RESULTS.md).
 - **Done:** the [follow-up experiments](experiments/lab12_followup/RESULTS.md) and the [reproducibility package](artifact/README.md).
-- **Next:** interactive explorer and course report.
+- **Done:** the article and the package are published on Zenodo; the [interactive Explorer](https://memnet.bjibjihamza.tech) is online.
+- **Next:** the CS 351 academic report (Lab 14), not started.
 - **Decisions:** see [DECISIONS.md](docs/DECISIONS.md). The protocol was frozen on 2026-12-26, before the final runs.
 
 ## License
